@@ -8089,12 +8089,7 @@ run();
 const API=(window.API_URL||'').trim(); let NOTAS={}, RAR={};
 const RN2={N:'Normal',S:'Especial',R:'Rara',E:'Épica',L:'Legendaria'};
 function rarTop(id){const v=RAR[id]; if(!v)return null; let best=null,n=0,tot=0; for(const k of ['L','E','R','S','N']){tot+=v[k]||0; if((v[k]||0)>n){n=v[k];best=k}} return best?{r:best,n:n,tot:tot}:null}
-let INF={}, MEZ=[];
-function rarOf(id){const c=document.querySelector(`.card[data-id="${id}"]`); if(c&&c.dataset.k)return c.dataset.k; if(INF[id])return 'L'; const t=rarTop(id); return t?t.r:null}
-function inferL(){INF={}; const byN=new Map(); cards.forEach(c=>byN.set(c.querySelector('h4').textContent.trim().toLowerCase(),c.dataset.id));
- let ch=true; while(ch){ch=false; MEZ.forEach(m=>{if(rarOf(m.u1_id)!=='L'||rarOf(m.u2_id)!=='L')return; (m.resultados||[]).forEach(r=>{const id=String(r.id||byN.get(String(r.n).trim().toLowerCase())||''); if(!id||INF[id])return; const c=document.querySelector(`.card[data-id="${id}"]`); if(!c||(c.dataset.k&&c.dataset.k!=='L')||c.dataset.k==='L')return; INF[id]=m.u1+' + '+m.u2; ch=true})})}}
 function paintRar(){cards.forEach(c=>{const id=c.dataset.id, conf=c.dataset.k, tg=c.querySelector('.tags'); if(!tg)return; let s=tg.querySelector('.rg');
- if(!conf&&INF[id]){if(!s){s=document.createElement('span');tg.appendChild(s)} s.className='tag rg L'; s.textContent='Legendaria (mezcla)'; s.title='Salió de mezclar dos Legendarias ('+INF[id]+'): dos padres Legendarios siempre dan Legendaria.'; c.dataset.kv='L'; return}
  const t=conf?null:rarTop(id); if(!t){if(s)s.remove(); if(!conf)c.dataset.kv=''; return}
  if(!s){s=document.createElement('span');s.className='tag rg';tg.appendChild(s)} s.className='tag rg '+t.r; s.textContent=RN2[t.r]+' ('+t.n+')'; s.title='Rareza votada por el gremio: '+t.n+' de '+t.tot+' votos (sin confirmar)'; c.dataset.kv=t.r})}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -8102,7 +8097,7 @@ cards.forEach(c=>{const b=document.createElement('button');b.className='nb';b.da
 function paint(){document.querySelectorAll('.nb').forEach(b=>{const n=(NOTAS[b.dataset.id]||[]).length;b.textContent=n?`📝 Notas (${n}) · ★ Rareza`:'📝 Nota · ★ Rareza';b.classList.toggle('has',!!n)})}
 async function loadNotas(){if(!API){paint();return}
  try{const d=await (await fetch(API)).json(); NOTAS={}; (d.notas||[]).forEach(n=>(NOTAS[n.unidad_id]=NOTAS[n.unidad_id]||[]).push(n));
-  RAR={}; (d.rarezas||[]).forEach(v=>{const o=RAR[v.unidad_id]=RAR[v.unidad_id]||{N:0,S:0,R:0,E:0,L:0,by:{}}; if(o[v.rareza]!==undefined){o[v.rareza]++; o.by[String(v.jugador).toLowerCase()]=v.rareza}}); MEZ=d.mezclas||[]; inferL();}catch(e){} paint(); paintRar(); if(cur)openNotes(cur)}
+  RAR={}; (d.rarezas||[]).forEach(v=>{const o=RAR[v.unidad_id]=RAR[v.unidad_id]||{N:0,S:0,R:0,E:0,L:0,by:{}}; if(o[v.rareza]!==undefined){o[v.rareza]++; o.by[String(v.jugador).toLowerCase()]=v.rareza}});}catch(e){} paint(); paintRar(); if(cur)openNotes(cur)}
 let cur=null;
 const nm=document.createElement('div'); nm.id='nm'; nm.hidden=true; document.body.appendChild(nm);
 function openNotes(id){cur=id; const c=document.querySelector(`.card[data-id="${id}"]`), n=c.querySelector('h4').textContent, L=(NOTAS[id]||[]).slice().reverse();
