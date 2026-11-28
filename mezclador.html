@@ -144,18 +144,19 @@ section::before{left:8px}section::after{right:8px}
 @media(max-width:700px){.hd h1{font-size:23px}.emb{width:62px}.navw .pen{display:none}.hd nav{padding-top:0}}
 </style></head><body>
 <div class="guard l" aria-hidden="true"><img alt=""></div><div class="guard r" aria-hidden="true"><img alt=""></div><script>(function(){var G=[["guardian_izq.webp",0,0],["guardian_der.webp",1,0],["guardian_guadana.webp",0,1],["guardian_cruzado.webp",0,1],["guardian_carnicero.webp",0,1]];var L=document.querySelector(".guard.l img"),R=document.querySelector(".guard.r img");if(!L||!R)return;function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}var cur=sh(G).slice(0,2);function put(p){L.src=p[0][0];L.style.transform=p[0][1]?"scaleX(-1)":"";R.src=p[1][0];R.style.transform=p[1][2]?"scaleX(-1)":"";}put(cur);var gs=document.querySelectorAll(".guard");function next(){var n;do{n=sh(G).slice(0,2);}while(n[0][0]===cur[0][0]&&n[1][0]===cur[1][0]);var c=0;n.forEach(function(g){var im=new Image();im.onload=im.onerror=function(){if(++c===2)swap(n);};im.src=g[0];});}function swap(n){gs.forEach(function(g){g.style.opacity="0";});setTimeout(function(){put(n);cur=n;gs.forEach(function(g){g.style.opacity="";});},1300);}if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!document.hidden)next();},25000);})();</script><header class="hd"><div class="hdin"><div class="hdl"><img class="emb" src="emblema.png" alt="Emblema del gremio Necros"><div><h1>Soul Mixer Necros</h1><p>Simulador · mezclas del gremio · ruta a los dragones</p></div></div><div class="navw" style="gap:0"><div class="navw"><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg><nav><a href="./">Inicio</a><a href="codice.html">Códice</a><a class="on" href="mezclador.html">Soul Mixer</a><a href="tiers.html">Tiers</a><a href="manual.html">Manual</a></nav><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg></div><button id="ses" class="mus" type="button">👤 Iniciar sesión</button><button id="musica" class="mus" type="button" title="Música de fondo" aria-pressed="false">🔇 Música</button></div></div></header>
-<main><section id="mix"><div class="ban">Ruta a un dragón</div>
-<p class="note">Elige el dragón que quieres y anota tus Legendarias: el Códice calcula qué pareja lo puede dar y, si aún no llegas, la escalera de mezclas para alcanzarlo.</p>
+<main><section id="mix"><div class="ban">Planificador de mezclas</div>
+<p class="note">Elige cualquier tropa que quieras conseguir y anota las tropas que tienes: el Códice busca el camino más corto de mezclas para llegar, y te dice qué pasa si la suerte te da resultados más débiles o más fuertes.</p>
 <div class="cols">
  <div>
-  <h5>1. Dragón objetivo</h5>
-  <input id="tg" list="dl" placeholder="Escribe un dragón o draggy…" style="width:100%">
-  <h5 style="margin-top:14px">2. Mis Legendarias (★★★★★)</h5>
+  <h5>1. Tropa objetivo</h5>
+  <input id="tg" list="dla" placeholder="Escribe cualquier tropa…" style="width:100%">
+  <h5 style="margin-top:14px">2. Mis tropas para mezclar</h5>
   <div style="display:flex;gap:6px"><input id="addu" list="dla" placeholder="Agregar unidad…" style="flex:1"><button class="b" id="addb">Agregar</button></div>
   <div class="chips" id="inv"></div>
+  <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13.5px"><input type="checkbox" id="cry" checked> Usaré cristales de almas (no pierdo las tropas que mezclo)</label>
   <div class="rules">Reglas del Soul Mixer: sale 1 tropa al azar, más fuerte que la mejor de las dos (entre el 55 % y el 78 % del poder sumado; si una de las dos es muy débil, hasta 1,26 veces la más fuerte) · solo se mezclan tropas de escalones vecinos (≤100 · 100–300 · 300–1000 · 1000–2000 · 2000+) · dos Normales dan una Especial · dos Legendarias dan 100 % Legendaria · las dos tropas se pierden, salvo que pongas un cristal de almas (1 a 8, según la generación); sin cristal: 14 % de recuperar una y 6 % las dos · espera de 5 a 106 h según la generación · los jinetes de dragón sí entran: mezclan con el poder de su dragón sin jinete + 20 % (no con su poder real).</div>
  </div>
- <div><h5>3. Cómo conseguirlo</h5><div class="out" id="res">Elige un dragón para ver la ruta.</div></div>
+ <div><h5>3. Cómo conseguirlo</h5><div class="out" id="res">Elige una tropa para ver el plan.</div></div>
 </div>
 <datalist id="dl"></datalist><datalist id="dla"></datalist></section><section id="sim"><div class="ban">Simulador del Soul Mixer</div>
 <p class="note">Elige dos unidades y mira si se pueden mezclar y qué podría salir.</p>
@@ -195,35 +196,67 @@ let inv; try{inv=JSON.parse(localStorage.getItem('codice_leg')||'null')}catch(e)
 const save=()=>{try{localStorage.setItem('codice_leg',JSON.stringify(inv))}catch(e){}};
 const f=n=>Math.round(n).toLocaleString('es');
 const tier=p=>p<100?0:p<300?1:p<1000?2:p<2000?3:4, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
-function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin Legendarias</i>';
+function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
-function pairs(list,lo,hi){const r=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const a=list[i],b=list[j],s=a.pw+b.pw;if(comp(a.pw,b.pw)&&s>=lo&&s<=hi&&!r.some(q=>q[0].n===a.n&&q[1].n===b.n))r.push([a,b,s])}return r}
-function route(){
- const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige un dragón para ver la ruta.';return}
- const P=t.pw, lo=P/0.78, hi=P/0.55;
- let h=`<div class="big">${t.n} · poder ${f(P)}</div><div>Necesitas dos Legendarias compatibles que sumen entre <b>${f(lo)}</b> y <b>${f(hi)}</b> (lo ideal, cerca de <b>${f(P/0.72)}</b>).</div>`;
- let list=inv.map(id=>U.get(id)).filter(u=>u).map(u=>({n:u.n,pw:u.pw}));
- const best=ps=>ps.sort((x,y)=>Math.abs(x[2]*0.72-P)-Math.abs(y[2]*0.72-P));
- let d=best(pairs(list,lo,hi));
- if(d.length){h+=`<p class="ok">Ya puedes intentarlo:</p><ol>`+d.slice(0,5).map(p=>`<li>${p[0].n} + ${p[1].n} (suma ${f(p[2])})</li>`).join('')+'</ol>';}
- else{
-  const steps=[]; let k=0;
-  while(!d.length&&k<80){
-   let c=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const a=list[i],b=list[j],s=a.pw+b.pw;if(comp(a.pw,b.pw)&&s<=hi)c.push([a,b,s])}
-   if(!c.length)break; c.sort((x,y)=>y[2]-x[2]); const [a,b,s]=c[0], nw={n:'Resultado '+(k+1),pw:Math.round(s*0.72)};
-   if(list.some(u=>u.pw>=nw.pw)&&steps.length&&nw.pw<=steps[steps.length-1].pw)break;
-   list.push(nw); steps.push({a:a.n,b:b.n,s,pw:nw.pw}); k++; d=best(pairs(list,lo,hi));
-  }
-  if(d.length){
-   h+=`<p class="ok">Te falta${steps.length>1?"n":""} ${steps.length} mezcla${steps.length>1?"s":""} antes de poder intentarlo (siempre Legendaria + Legendaria, con cristales de almas para no perderlas):</p><ol>`+steps.map((x,i)=>(steps.length>10&&i>=5&&i<steps.length-3)?(i===5?`<li style="list-style:none">… ${steps.length-8} mezclas más, siempre con tus dos Legendarias más fuertes …</li>`:''):`<li value="${i+1}"><b>${x.a} + ${x.b}</b> (suma ${f(x.s)}) → Legendaria de ~${f(x.s*0.55)}–${f(x.s*0.9)}, esperado ~${f(x.pw)} = <i>Resultado ${i+1}</i></li>`).join('')+`<li value="${steps.length+1}"><b>${d[0][0].n} + ${d[0][1].n}</b> (suma ${f(d[0][2])}) → aquí ya puede salir <b>${t.n}</b></li></ol>`;
-   const m=steps.length+1; h+=`<div>Total: ${m} mezclas · de 1 a 8 cristales de almas por mezcla (según la generación) · de 5 a 106 horas por mezcla (según la generación de lo que salga).</div>`;
-  } else h+=`<p class="warn">Con tus Legendarias actuales no se llega a una pareja compatible para este dragón. Agrega Legendarias más fuertes o elige un dragón menor.</p>`;
+function rng(x,y){const S=x+y,mx=Math.max(x,y),lo=Math.max(S*0.55,mx+1),hi=Math.max(S*0.78,mx*1.26);return {S,lo,hi,ex:Math.min(hi,Math.max(S*0.72,lo))}}
+function gres(a,b){if(!a.id||!b.id||typeof GUILD==='undefined')return null; const k=[a.id,b.id].sort().join('+'), R=new Map();
+ GUILD.filter(m=>m.pareja===k).forEach(m=>(m.resultados||[]).forEach(r=>{const u=r.id?U.get(String(r.id)):byName.get(String(r.n).trim().toLowerCase()); if(u)R.set(u.id,u)})); return R.size?[...R.values()]:null}
+function out1(a,b,mode){const g=gres(a,b); if(g){const ps=g.map(u=>u.pw), v=mode==='worst'?Math.min(...ps):mode==='best'?Math.max(...ps):ps.reduce((s,x)=>s+x,0)/ps.length; return {pw:v,lo:Math.min(...ps),hi:Math.max(...ps),known:g}}
+ const r=rng(a.pw,b.pw); return {pw:mode==='worst'?r.lo:mode==='best'?r.hi:r.ex,lo:r.lo,hi:r.hi,known:null}}
+function finals(items,t,needL){const P=t.pw,R=[];
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!comp(a.pw,b.pw)||a.id===t.id||b.id===t.id)continue;
+  const g=gres(a,b); let sc;
+  if(g){if(!g.some(u=>u.id===t.id))continue; sc=-1} else {const r=rng(a.pw,b.pw); if(P<r.lo||P>r.hi)continue; sc=Math.abs(r.ex-P)/P}
+  if(needL&&!(a.L&&b.L))sc+=5; R.push({a,b,sc,known:!!g})}
+ return R.sort((x,y)=>x.sc-y.sc)}
+function hdist(items,P){let d=9;const L=P/0.78,H=P/0.55;
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!comp(a.pw,b.pw))continue; const S=a.pw+b.pw, x=S<L?Math.log(L/S):S>H?Math.log(S/H):0; if(x<d)d=x}
+ return d}
+function plan(start,t,mode,cry,needL){
+ const P=t.pw; let beam=[{items:start,steps:[]}], seen=new Set();
+ for(let depth=0;depth<=9;depth++){
+  const done=beam.map(s=>({s,f:finals(s.items,t,needL)})).filter(x=>x.f.length).sort((x,y)=>x.f[0].sc-y.f[0].sc);
+  if(done.length)return {steps:done[0].s.steps,fin:done[0].f.slice(0,5)};
+  const next=[];
+  beam.forEach(s=>{const it=s.items;
+   for(let i=0;i<it.length;i++)for(let j=i+1;j<it.length;j++){const a=it[i],b=it[j]; if(!comp(a.pw,b.pw)||a.pw>=P||b.pw>=P)continue;
+    const o=out1(a,b,mode); if(o.lo>=P)continue;
+    const nw={n:'Resultado '+(s.steps.length+1),pw:Math.round(o.pw),L:a.L&&b.L,gen:true};
+    const items=(cry?it.slice():it.filter((_,k)=>k!==i&&k!==j)); items.push(nw);
+    const key=items.map(x=>x.id||Math.round(x.pw/50)).sort().join(','); if(seen.has(key))continue; seen.add(key);
+    next.push({items,steps:s.steps.concat([{a,b,o,nw}]),h:hdist(items,P)})}});
+  if(!next.length)return null;
+  next.sort((x,y)=>x.h-y.h); beam=next.slice(0,140);
  }
- h+=`<div class="warn">Es una estimación. Cada pareja tiene una lista fija que no incluye todas las unidades de su franja: antes de confirmar, mira «Posibles resultados» y comprueba que ${t.n} aparezca. Si aparece, el primer cash puede subir bastante su probabilidad. Los escalones por encima de 2000 aún no están confirmados.</div>`;
+ return null}
+function route(){
+ const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige una tropa para ver el plan.';return}
+ const P=t.pw; if(!P){$('res').innerHTML=`<div class="big">${t.n}</div><p class="warn">Esta tropa no tiene poder conocido, así que no se puede planear.</p>`;return}
+ const cry=$('cry')?$('cry').checked:true, needL=KR[t.id]==='L';
+ const start=inv.map(id=>U.get(id)).filter(u=>u&&u.pw>0).map(u=>({id:u.id,n:u.n,pw:u.pw,L:KR[u.id]==='L'}));
+ let h=`<div class="big">${t.n} · poder ${f(P)}${needL?' · <span style="color:#d8323c">Legendaria</span>':''}</div><div>Necesitas dos tropas compatibles que sumen entre <b>${f(P/0.78)}</b> y <b>${f(P/0.55)}</b> (lo ideal, cerca de <b>${f(P/0.72)}</b>).</div>`;
+ if(!start.length){$('res').innerHTML=h+'<p class="warn">Agrega tus tropas en el paso 2 para calcular el plan.</p>';return}
+ const E=plan(start,t,'exp',cry,needL);
+ if(!E){$('res').innerHTML=h+`<p class="warn">Con tus tropas actuales no encontré un camino (hasta 9 mezclas) que llegue a ${t.n}. Agrega tropas más fuertes o elige una meta menor.</p>`;return}
+ const nm=u=>u.gen?`<i>${u.n}</i>`:u.n, fin=E.fin[0];
+ if(!E.steps.length){h+=`<p class="ok">¡Ya puedes intentarlo!</p><ol>`+E.fin.map(x=>`<li>${x.known?'✅ ':''}<b>${x.a.n} + ${x.b.n}</b>${x.known?' (registrada por el gremio: '+t.n+' sale en su lista)':` (suma ${f(x.a.pw+x.b.pw)})`}${needL&&!(x.a.L&&x.b.L)?' · <span style="color:#e08a3c">no son dos Legendarias: solo 3 % de Legendaria</span>':''}</li>`).join('')+'</ol>'}
+ else{
+  h+=`<p class="ok">Plan óptimo: ${E.steps.length+1} mezcla${E.steps.length?'s':''} en total.</p><ol>`+E.steps.map((x,i)=>`<li><b>${nm(x.a)} + ${nm(x.b)}</b> → ${x.o.known?`✅ registrada por el gremio: sale una de ${x.o.known.map(u=>u.n+' ('+f(u.pw)+')').join(', ')}`:`sale una tropa de <b>${f(x.o.lo)}</b> a <b>${f(x.o.hi)}</b> de poder (lo esperado, ~${f(x.nw.pw)})`} = <i>${x.nw.n}</i>${x.nw.L?' · Legendaria':''}</li>`).join('')
+   +`<li><b>${nm(fin.a)} + ${nm(fin.b)}</b> → aquí ya puede salir <b>${t.n}</b>${needL&&!(fin.a.L&&fin.b.L)?' · <span style="color:#e08a3c">ojo: no son dos Legendarias, solo 3 % de Legendaria</span>':''}</li></ol>`;
+  const W=plan(start,t,'worst',cry,needL), B=plan(start,t,'best',cry,needL), n=E.steps.length+1;
+  const cnt=x=>x?(x.steps.length+1)+' mezcla'+(x.steps.length?'s':''):'no alcanza con tus tropas';
+  h+=`<div class="pkbar" style="margin-top:10px"><b>¿Y si la suerte varía?</b> Cada resultado puede salir más débil o más fuerte de lo esperado:<ul style="margin:6px 0 0 18px;padding:0">
+   <li>😣 <b>Si siempre te toca lo más débil:</b> ${cnt(W)}${W&&W.steps.length+1>n?` (${W.steps.length+1-n} más que el plan)`:''}.</li>
+   <li>🙂 <b>Lo esperado:</b> ${n} mezcla${n>1?'s':''}.</li>
+   <li>🤩 <b>Si siempre te toca lo más fuerte:</b> ${cnt(B)}.</li></ul>
+   <div style="font-size:12.5px;opacity:.85;margin-top:6px">Después de cada mezcla, agrega en el paso 2 lo que te salió de verdad: el plan se recalcula con eso.</div></div>`;
+  h+=`<div>Cada mezcla pide de 1 a 8 cristales de almas y de 5 a 106 horas (según la generación).</div>`;
+ }
+ h+=`<div class="warn">Es una estimación por rango de poder. Las parejas con ✅ ya las registró el gremio y son seguras. En las demás, cada pareja tiene una lista fija: antes de mezclar, mira «Posibles resultados» y comprueba qué puede salir.</div>`;
  $('res').innerHTML=h;
 }
-$('tg').addEventListener('input',route);
+$('tg').addEventListener('input',route); if($('cry')){try{$('cry').checked=localStorage.getItem('necros_cry')!=='0'}catch(e){} $('cry').addEventListener('change',()=>{try{localStorage.setItem('necros_cry',$('cry').checked?'1':'0')}catch(e){} route()})}
 const hr=location.hash.match(/ruta=(\d+)/); if(hr&&U.get(hr[1])){setTimeout(()=>{$('tg').value=U.get(hr[1]).n;route();$('mix').scrollIntoView()},0)}
 drawInv(); route();
 
@@ -303,7 +336,7 @@ async function loadGuild(){
   {const V={}; (d.rarezas||[]).forEach(v=>{const o=V[v.unidad_id]=V[v.unidad_id]||{}; o[v.rareza]=(o[v.rareza]||0)+1});
    Object.keys(V).forEach(id=>{if(KR[id])return; let b=null,n=0; ['L','E','R','S','N'].forEach(k=>{if((V[id][k]||0)>n){n=V[id][k];b=k}}); if(b)KR[id]=b});}
   const pj=new Set(GUILD.map(m=>m.pareja)).size, js=new Set(GUILD.map(m=>m.jugador)).size;
-  if(typeof hist==='function')hist();
+  if(typeof hist==='function')hist(); if(typeof route==='function')route();
   $('gst').textContent=`Base del gremio: ${GUILD.length} mezcla${GUILD.length!==1?'s':''} registrada${GUILD.length!==1?'s':''} (${pj} pareja${pj!==1?'s distintas':''}, ${js} jugador${js!==1?'es':''}).`;
   sim();
  }catch(e){$('gst').textContent='No se pudo leer la base del gremio. Revisa la conexión o la URL de config.js.'}
