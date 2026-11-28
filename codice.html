@@ -227,7 +227,7 @@ section::before{left:8px}section::after{right:8px}
  <select id="hb"><option value="">Cualquier habilidad</option><option value="a">Con habilidad activa ⚡</option><option value="p">Con habilidad pasiva ◆</option><option value="n">Sin habilidad</option></select>
  <label class="chk"><input id="fl" type="checkbox"> Solo voladoras</label>
  <span class="rng">Poder <input id="pmin" type="number" min="0" placeholder="mín."> – <input id="pmax" type="number" min="0" placeholder="máx."></span>
- <select id="so"><option value="">Orden del juego</option><option value="pw">Mayor poder</option><option value="a">Mayor ataque</option><option value="l">Mayor vida</option><option value="r">Mayor alcance</option><option value="v">Mayor velocidad</option><option value="n">Nombre (A-Z)</option></select>
+ <select id="so"><option value="pwa" selected>Menor poder</option><option value="pw">Mayor poder</option><option value="">Orden del juego</option><option value="a">Mayor ataque</option><option value="l">Mayor vida</option><option value="r">Mayor alcance</option><option value="v">Mayor velocidad</option><option value="n">Nombre (A-Z)</option></select>
  <span id="cnt"></span><button id="rs">Limpiar</button>
 </div>
 <main><section><div class="ban">Colección de unidades</div><div class="row" data-c="ESPADAS"><div class="lab">ESPADAS<small>5 unidades</small></div><div class="grid"><div class="card" data-id="509" data-n="lancero" data-pw="32" data-a="8" data-l="40" data-r="1" data-v="3" data-t="c" data-g="Infantry" data-k="" data-f="0" data-h="n" data-ht="">
@@ -8069,7 +8069,8 @@ function run(){
  const flatMode = true; // sin agrupar por colecciones
  if(flatMode){
   const sel=cards.filter(ok).filter(c=>{if(seen.has(c.dataset.id))return false;seen.add(c.dataset.id);return true});
-  if(so) sel.sort((x,y)=>so==='n'?x.dataset.n.localeCompare(y.dataset.n):(+y.dataset[so])-(+x.dataset[so]));
+  if(so==='pwa') sel.sort((x,y)=>((+x.dataset.pw)||1e15)-((+y.dataset.pw)||1e15));
+  else if(so) sel.sort((x,y)=>so==='n'?x.dataset.n.localeCompare(y.dataset.n):(+y.dataset[so])-(+x.dataset[so]));
   fg.replaceChildren(...sel); n=sel.length; col.hidden=true; flat.hidden=!n;
  } else {
   fg.replaceChildren(); flat.hidden=true; col.hidden=false;
