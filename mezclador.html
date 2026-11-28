@@ -154,6 +154,7 @@ section::before{left:8px}section::after{right:8px}
   <h5 style="margin-top:14px">2. Mis tropas para mezclar</h5>
   <div style="display:flex;gap:6px"><input id="addu" list="dla" placeholder="Agregar unidad…" style="flex:1"><button class="b" id="addb">Agregar</button></div>
   <div class="chips" id="inv"></div>
+  <div style="font-size:12.5px;opacity:.85;margin-top:4px">Atajo: en el Códice toca <b>«＋ La tengo»</b> en cada tropa que tengas y aparecerá aquí.</div>
   <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13.5px"><input type="checkbox" id="cry" checked> Usaré cristales de almas (no pierdo las tropas que mezclo)</label>
   <details class="rules" open><summary style="cursor:pointer;font-weight:700">📜 Reglas del Soul Mixer</summary><ol style="margin:6px 0 0 18px;padding:0">
 <li><b>Qué sale:</b> metes 2 tropas y sale <b>1 tropa nueva al azar</b>, siempre más fuerte que la mejor de las dos.</li>
@@ -249,13 +250,13 @@ function topPairs(t){
  const own=new Set((typeof inv!=='undefined'?inv:[]).map(String)), R=[];
  // confirmadas por el gremio
  const seen=new Set();
- (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b)R.push({a,b,known:true,n:g.length,sc:-1+1/g.length})}});
+ (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b)R.push({a,b,known:true,n:g.length,sc:-10+1/g.length})}});
  for(let i=0;i<A.length;i++){const a=A[i]; if(a.pw>=P)break;
   for(let j=i;j<A.length;j++){const b=A[j]; if(b.pw>=P)break; if(i===j)continue; if(!comp(a.pw,b.pw))continue;
    const S=a.pw+b.pw, mx=b.pw, lo=Math.max(S*0.55,mx+1), hi=Math.max(S*0.78,mx*1.26); if(P<lo||P>hi)continue;
    const k=[a.id,b.id].sort().join('+'); if(seen.has(k))continue;
    const c=Math.min(hi,Math.max(S*0.72,lo)), n=cnt(lo,hi), Lok=!needL||(KR[a.id]==='L'&&KR[b.id]==='L');
-   R.push({a,b,known:false,n,sc:(1/ n)*-1+Math.abs(P-c)/P*0.02+(Lok?0:1)+(own.has(a.id)?-0.05:0)+(own.has(b.id)?-0.05:0),Lok})}}
+   R.push({a,b,known:false,n,sc:(1/ n)*-1+Math.abs(P-c)/P*0.02+(Lok?0:1)+(own.has(a.id)?-0.6:0)+(own.has(b.id)?-0.6:0),Lok})}}
  R.sort((x,y)=>x.sc-y.sc);
  // variedad: que una misma tropa no repita más de 2 veces en la lista
  const uses=new Map(), D=[], rest=[];
