@@ -154,7 +154,16 @@ section::before{left:8px}section::after{right:8px}
   <div style="display:flex;gap:6px"><input id="addu" list="dla" placeholder="Agregar unidad…" style="flex:1"><button class="b" id="addb">Agregar</button></div>
   <div class="chips" id="inv"></div>
   <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13.5px"><input type="checkbox" id="cry" checked> Usaré cristales de almas (no pierdo las tropas que mezclo)</label>
-  <div class="rules">Reglas del Soul Mixer: sale 1 tropa al azar, más fuerte que la mejor de las dos (entre el 55 % y el 78 % del poder sumado; si una de las dos es muy débil, hasta 1,26 veces la más fuerte) · solo se mezclan tropas de escalones vecinos (≤100 · 100–300 · 300–1000 · 1000–2000 · 2000+) · dos Normales dan una Especial · dos Legendarias dan 100 % Legendaria · las dos tropas se pierden, salvo que pongas un cristal de almas (1 a 8, según la generación); sin cristal: 14 % de recuperar una y 6 % las dos · espera de 5 a 106 h según la generación · los jinetes de dragón sí entran: mezclan con el poder de su dragón sin jinete + 20 % (no con su poder real).</div>
+  <details class="rules" open><summary style="cursor:pointer;font-weight:700">📜 Reglas del Soul Mixer</summary><ol style="margin:6px 0 0 18px;padding:0">
+<li><b>Qué sale:</b> metes 2 tropas y sale <b>1 tropa nueva al azar</b>, siempre más fuerte que la mejor de las dos.</li>
+<li><b>Qué tan fuerte:</b> suma el poder de las dos; el resultado suele quedar entre el <b>55 % y el 78 %</b> de esa suma. <i>Ej.: King Kong (9.500) + Araña espinosa (6.600) = 16.100 → sale entre ~9.500 y ~12.560.</i></li>
+<li><b>Tropa muy débil:</b> si una de las dos es muy débil, el resultado puede llegar hasta <b>1,26 veces la más fuerte</b>. <i>Ej.: Caballero arquero poderoso (180) + Valquiria (845) dio tropas de ~1.050.</i></li>
+<li><b>Con quién se mezcla:</b> solo tropas del mismo escalón de poder o de uno vecino: hasta 100 · 100–300 · 300–1.000 · 1.000–2.000 · más de 2.000.</li>
+<li><b>Rareza:</b> dos Normales dan una Especial; dos Legendarias dan siempre una Legendaria.</li>
+<li><b>Pierdes las dos tropas</b>, salvo que uses <b>cristales de almas</b> (de 1 a 8, según la tropa). Sin cristal: 14 % de que te devuelva una y 6 % de que te devuelva las dos.</li>
+<li><b>Espera:</b> de 5 a 106 horas, según la tropa.</li>
+<li><b>Jinetes de dragón:</b> sí se mezclan, pero cuentan como <b>su dragón sin jinete + 20 %</b>, no con su poder real. <i>Ej.: Jinete de Bahamut rojo (20.825) cuenta 16.200.</i></li>
+</ol></details>
  </div>
  <div><h5>3. Cómo conseguirlo</h5><div class="out" id="res">Elige una tropa para ver el plan.</div></div>
 </div>
