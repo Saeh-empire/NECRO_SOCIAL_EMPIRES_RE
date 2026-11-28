@@ -8195,10 +8195,13 @@ var au=new Audio(),useFile=true,fadeT=null,playing=false;au.src='musica.mp3';au.
 function fade(to,ms,done){clearInterval(fadeT);var from=au.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);if(done)done();}},50);}
 au.addEventListener('error',function(){if(useFile){useFile=false;if(playing)sStart();}});
 function ui(v){playing=v;btn.textContent=v?'🔊 Música':'🔇 Música';btn.classList.toggle('on',v);btn.setAttribute('aria-pressed',v?'true':'false');}
-function start(){ui(true);if(!useFile){sStart();return;}var p=au.play();if(p&&p.then)p.then(function(){fade(.45,2000);}).catch(function(e){if(e&&e.name==='NotAllowedError'){ui(false);return;}useFile=false;sStart();});else fade(.45,2000);}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
+function seek(){var t=parseFloat(ss('necros_mt'));if(t>0){var go=function(){try{au.currentTime=t%(au.duration||1e9);}catch(e){}};if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true});}}
+function start(resume,blocked){ui(true);if(!useFile){sStart();return;}if(resume){au.preload='auto';seek();}var p=au.play();if(p&&p.then)p.then(function(){fade(.45,resume?700:2000);}).catch(function(e){if(e&&e.name==='NotAllowedError'){ui(false);if(blocked)blocked();return;}useFile=false;sStart();});else fade(.45,2000);}
+window.addEventListener('pagehide',function(){if(playing&&useFile)ss('necros_mt',String(au.currentTime));});
 function stop(){ui(false);if(useFile)fade(0,800,function(){if(!playing)au.pause();});else sStop();}
 btn.addEventListener('click',function(e){e.stopPropagation();if(playing){stop();pref('0');}else{start();pref('1');}});
-if(pref()==='1'){var first=function(){document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!playing)start();};document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);btn.textContent='🔈 Música (toca la página)';}
+if(pref()==='1'){start(true,function(){var first=function(){document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!playing)start(true);};document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);btn.textContent='🔈 Música (toca la página)';});}
 })();
 </script>
 <script>
