@@ -258,6 +258,7 @@ function sim(){
  let h=`<div class="big">${a.n} + ${b.n}</div>`;
  if(jin.length) h+=`<div class="leg">🐉 ${jin.map(u=>u.n+(u.dr?`: poder real <b>${f(u.pc)}</b>, pero en el Soul Mixer cuenta <b>${f(u.pw)}</b> (su dragón ${u.dr} + 20 %)`:'')).join(' · ')}.</div>`;
  if(!comp(a.pw,b.pw)){h+=`<p class="warn">Las almas se rechazan: no se pueden mezclar. ${a.n} está en el escalón ${TN[tier(a.pw)]} y ${b.n} en el ${TN[tier(b.pw)]}. Solo se mezclan escalones vecinos.</p>`;$('sres').innerHTML=h;return}
+ [a,b].forEach(u=>{if(u.g==='DragonRider'&&!u.dr) h+=`<div class="leg">🐉 <b>${u.n}</b>: no encontramos su dragón sin jinete, así que aquí usamos su poder real (${u.pw.toLocaleString('es')}). Su valor de mezcla está pendiente.</div>`});
  h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder (centro ~${f(c)}).</div>`;
  const mode=$('sr').value, LL= mode==='LL' || (mode==='auto' && ra==='L' && rb==='L');
  const known = ra&&rb;
