@@ -153,7 +153,7 @@ section::before{left:8px}section::after{right:8px}
   <h5 style="margin-top:14px">2. Mis Legendarias (★★★★★)</h5>
   <div style="display:flex;gap:6px"><input id="addu" list="dla" placeholder="Agregar unidad…" style="flex:1"><button class="b" id="addb">Agregar</button></div>
   <div class="chips" id="inv"></div>
-  <div class="rules">Reglas del Soul Mixer: sale 1 tropa al azar, más fuerte que la mejor de las dos (entre el 55 % y el 90 % del poder sumado) · solo se mezclan tropas de escalones vecinos (≤100 · 100–300 · 300–1000 · 1000–2000 · 2000+) · dos Normales dan una Especial · dos Legendarias dan 100 % Legendaria · las dos tropas se pierden, salvo que pongas un cristal de almas (1 a 8, según la generación); sin cristal: 14 % de recuperar una y 6 % las dos · espera de 5 a 106 h según la generación · los jinetes de dragón sí entran: mezclan con el poder de su dragón sin jinete + 20 % (no con su poder real).</div>
+  <div class="rules">Reglas del Soul Mixer: sale 1 tropa al azar, más fuerte que la mejor de las dos (entre el 55 % y el 78 % del poder sumado; si una de las dos es muy débil, hasta 1,26 veces la más fuerte) · solo se mezclan tropas de escalones vecinos (≤100 · 100–300 · 300–1000 · 1000–2000 · 2000+) · dos Normales dan una Especial · dos Legendarias dan 100 % Legendaria · las dos tropas se pierden, salvo que pongas un cristal de almas (1 a 8, según la generación); sin cristal: 14 % de recuperar una y 6 % las dos · espera de 5 a 106 h según la generación · los jinetes de dragón sí entran: mezclan con el poder de su dragón sin jinete + 20 % (no con su poder real).</div>
  </div>
  <div><h5>3. Cómo conseguirlo</h5><div class="out" id="res">Elige un dragón para ver la ruta.</div></div>
 </div>
@@ -201,7 +201,7 @@ $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());
 function pairs(list,lo,hi){const r=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const a=list[i],b=list[j],s=a.pw+b.pw;if(comp(a.pw,b.pw)&&s>=lo&&s<=hi&&!r.some(q=>q[0].n===a.n&&q[1].n===b.n))r.push([a,b,s])}return r}
 function route(){
  const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige un dragón para ver la ruta.';return}
- const P=t.pw, lo=P/0.9, hi=P/0.55;
+ const P=t.pw, lo=P/0.78, hi=P/0.55;
  let h=`<div class="big">${t.n} · poder ${f(P)}</div><div>Necesitas dos Legendarias compatibles que sumen entre <b>${f(lo)}</b> y <b>${f(hi)}</b> (lo ideal, cerca de <b>${f(P/0.72)}</b>).</div>`;
  let list=inv.map(id=>U.get(id)).filter(u=>u).map(u=>({n:u.n,pw:u.pw}));
  const best=ps=>ps.sort((x,y)=>Math.abs(x[2]*0.72-P)-Math.abs(y[2]*0.72-P));
@@ -254,7 +254,7 @@ function sim(){
  const a=byName.get($('s1').value.trim().toLowerCase()), b=byName.get($('s2').value.trim().toLowerCase());
  if(!a||!b){$('sres').textContent='Elige dos unidades.';return}
  const jin=[a,b].filter(u=>u.g==='DragonRider'); if(false){$('sres').innerHTML=`<div class="big">${a.n} + ${b.n}</div><p class="warn">Los jinetes de dragón no entran al Soul Mixer: ${jin.map(u=>u.n).join(' y ')} no se puede${jin.length>1?'n':''} mezclar.</p>`;return}
- const ra=KR[a.id], rb=KR[b.id], S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=Math.max(S*0.55,mx+1), hi=S*0.9, c=Math.max(S*0.72,(lo+hi)/2);
+ const ra=KR[a.id], rb=KR[b.id], S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=Math.max(S*0.55,mx+1), hi=Math.max(S*0.78,mx*1.26), c=Math.min(hi,Math.max(S*0.72,lo));
  let h=`<div class="big">${a.n} + ${b.n}</div>`;
  if(jin.length) h+=`<div class="leg">🐉 ${jin.map(u=>u.n+(u.dr?`: poder real <b>${f(u.pc)}</b>, pero en el Soul Mixer cuenta <b>${f(u.pw)}</b> (su dragón ${u.dr} + 20 %)`:'')).join(' · ')}.</div>`;
  if(!comp(a.pw,b.pw)){h+=`<p class="warn">Las almas se rechazan: no se pueden mezclar. ${a.n} está en el escalón ${TN[tier(a.pw)]} y ${b.n} en el ${TN[tier(b.pw)]}. Solo se mezclan escalones vecinos.</p>`;$('sres').innerHTML=h;return}
