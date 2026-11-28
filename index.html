@@ -142,6 +142,21 @@ if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿A
 function visita(s){var api=(window.API_URL||'').trim();if(!api)return;var pg=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index',k='necros_v_'+pg+(s?'_'+s.usuario:'');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
  try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:'',pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
 document.addEventListener('necros-sesion',function(e){if(e.detail)visita(e.detail)});
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function apiU(){return (window.API_URL||'').trim()}
+function perfilPush(){var s=get(),a=apiU();if(!s||!a)return;try{fetch(a,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'perfil',gremio:'NECROS',jugador:s.usuario,tropas:ls('codice_leg')||'[]',pesos:ls('necros_pesos')||'{}'}),keepalive:true}).catch(function(){})}catch(e){}}
+var ptm;window.necrosPerfilCambio=function(){ls('necros_perfil_t',String(Date.now()));var s=get();if(s)ls('necros_perfil_de',s.usuario);clearTimeout(ptm);ptm=setTimeout(perfilPush,1200)};
+var pulled=false;
+function perfilPull(s){var a=apiU();if(!s||!a||pulled)return;pulled=true;
+ fetch(a+(a.indexOf('?')<0?'?':'&')+'perfil='+encodeURIComponent(s.usuario)).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)return;
+  var lt=+(ls('necros_perfil_t')||0),de=ls('necros_perfil_de')||'',mismo=de.toLowerCase()===s.usuario.toLowerCase();
+  if(d.existe&&(!mismo||(d.t||0)>=lt)){ls('codice_leg',d.tropas||'[]');ls('necros_pesos',d.pesos&&d.pesos!=='{}'?d.pesos:null);ls('necros_perfil_t',String(d.t||Date.now()));ls('necros_perfil_de',s.usuario);document.dispatchEvent(new CustomEvent('necros-perfil'))}
+  else if(!d.existe&&de&&!mismo){ls('codice_leg','[]');ls('necros_pesos',null);ls('necros_perfil_de',s.usuario);ls('necros_perfil_t','0');document.dispatchEvent(new CustomEvent('necros-perfil'))}
+  else{ls('necros_perfil_de',s.usuario);if(!d.existe||lt>(d.t||0))perfilPush()}
+ }).catch(function(){pulled=false})}
+document.addEventListener('necros-sesion',function(e){if(e.detail){pulled=false;perfilPull(e.detail)}});
+setTimeout(function(){var s=get();if(s)perfilPull(s)},300);
+
 window.necrosSesion=get;window.necrosLogin=open;paint();document.dispatchEvent(new CustomEvent('necros-sesion',{detail:get()}));
 setTimeout(function(){if(!get())visita(null)},1500);
 (function(){var pg=(location.pathname.split('/').pop()||'index.html');var leido=false;try{leido=localStorage.getItem('necros_manual')==='1';if(pg==='manual.html'){localStorage.setItem('necros_manual','1');leido=true}}catch(e){}
