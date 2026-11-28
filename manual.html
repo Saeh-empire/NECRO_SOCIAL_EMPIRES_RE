@@ -221,8 +221,9 @@ function enter(){var g=document.getElementById('sesg').value.trim(),u=document.g
  set({gremio:'NECROS',usuario:u.slice(0,40)});close()}
 document.getElementById('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
 if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)'))set(null)}else open()});
+function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}
 function visita(s){var api=(window.API_URL||'').trim();if(!api)return;var pg=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index',k='necros_v_'+pg+(s?'_'+s.usuario:'');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
- try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:'',pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
+ try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:anonId(),pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
 document.addEventListener('necros-sesion',function(e){if(e.detail)visita(e.detail)});
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function apiU(){return (window.API_URL||'').trim()}
