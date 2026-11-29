@@ -275,6 +275,7 @@ document.addEventListener('click',e=>{if(e.target.id==='tpmore'){TPK+=10;route()
 function route(){
  const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige una tropa para ver el plan.';return}
  if(route.last!==t.id){TPK=5;route.last=t.id}
+ if(t.g==='DragonRider'){$('res').innerHTML=`<p class="warn">🐉 <b>${t.n}</b> no sale del Soul Mixer: los jinetes se consiguen <b>domando a su dragón</b>${t.dr?` (${t.dr})`:''}. Busca mejor cómo conseguir ese dragón.</p>`;return}
  const P=t.pw; if(!P){$('res').innerHTML=`<div class="big">${t.n}</div><p class="warn">Esta tropa no tiene poder conocido, así que no se puede planear.</p>`;return}
  const cry=$('cry')?$('cry').checked:true, needL=KR[t.id]==='L';
  const start=inv.map(id=>U.get(id)).filter(u=>u&&u.pw>0).map(u=>({id:u.id,n:u.n,pw:u.pw,L:KR[u.id]==='L'}));
