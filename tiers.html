@@ -21,7 +21,7 @@ main .card{background:linear-gradient(rgba(29,29,32,.9),rgba(18,18,20,.93))!impo
 #sesm label{display:block;font-size:12px;letter-spacing:1px;color:#b3a890;margin:10px 0 4px;text-transform:uppercase}
 #sesm input{width:100%;box-sizing:border-box;padding:9px 10px;background:#0d0d0e;border:1px solid #6b5318;color:#ece4d0;font-size:15px}
 #sesm .b{display:flex;gap:8px;margin-top:16px;align-items:center}#sesm button{font:700 13px Cinzel,serif;padding:9px 14px;cursor:pointer;border:1px solid #e0b43a}
-#sesm .ok{background:#6e1016;color:#ece4d0}#sesm .no{background:#1a1a1c;color:#b3a890;border-color:#6b5318}#sesm .er{color:#f08a7a;font-size:13px;min-height:18px;margin-top:8px}
+#sesm .tabs{display:flex;gap:6px;margin:4px 0 6px}#sesm .tb{flex:1;background:#1a1a1c;color:#b3a890;border-color:#6b5318;font-size:12px}#sesm .tb.on{background:#2a2214;color:#e0b43a;border-color:#e0b43a}#sesm .ok{background:#6e1016;color:#ece4d0}#sesm .no{background:#1a1a1c;color:#b3a890;border-color:#6b5318}#sesm .er{color:#f08a7a;font-size:13px;min-height:18px;margin-top:8px}
 
 body{font:15px/1.4 Inter,system-ui,sans-serif;color:#e6dfcf;background:#0d0d0e radial-gradient(ellipse at top,#1c1c1f 0,#0d0d0e 65%) no-repeat}
 a{color:#e0b43a}a:hover{color:#f6d77a}
@@ -221,33 +221,50 @@ draw();
 <footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros</div><p>Portal del gremio Necros · Empires Reborn</p><p class="mcred">Música: «Cripta de Necros», remix hecho con Suno</p></footer><script>
 (function(){
 var K='necros_sesion';
-function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
+function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&s.token&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
 function set(s){try{if(s)localStorage.setItem(K,JSON.stringify(s));else localStorage.removeItem(K)}catch(e){};paint();document.dispatchEvent(new CustomEvent('necros-sesion',{detail:s}))}
 var btn=document.getElementById('ses');
-function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para registrar mezclas y notas'}
+function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para ver y registrar las mezclas del gremio'}
 var m=document.createElement('div');m.id='sesm';m.hidden=true;
-m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Las puertas de la cripta solo se abren a los de Necros. Di tu gremio y tu nombre de batalla, y todo lo que registres quedará firmado por ti.</p><p style=\'font-size:12px;opacity:.75\'>Tu nombre y las páginas que abres quedan anotados en la hoja del gremio, que solo ve Saeh.</p><label>Gremio</label><input id="sesg" placeholder="Nombre del gremio" autocomplete="off"><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="nickname"><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
+m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Primera vez: clave del gremio</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="La encuentras en el chat de Necros"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Tu PIN queda guardado: la próxima vez solo necesitas tu nombre y tu PIN. No uses el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
 document.body.appendChild(m);
-function open(){m.hidden=false;document.getElementById('sese').textContent='';document.getElementById('sesg').value='';document.getElementById('sesu').value='';setTimeout(function(){document.getElementById('sesg').focus()},30)}
+function $s(i){return document.getElementById(i)}
+function open(msg){m.hidden=false;$s('sese').textContent=msg||'';$s('sesk').value='';setTimeout(function(){$s('sesu').focus()},30)}
 function close(){m.hidden=true}
-document.getElementById('sesc').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
-function enter(){var g=document.getElementById('sesg').value.trim(),u=document.getElementById('sesu').value.trim(),er=document.getElementById('sese');
- if(g.toUpperCase()!=='NECROS'){er.textContent='Esa no es nuestra cripta. Escribe NECROS.';return}
+$s('sesc').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
+$s('sesk').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+$s('sesu').addEventListener('input',function(){$s('sesr').hidden=true});
+function devId(){var k='necros_dev',v=null;try{v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v)}}catch(e){v='sin-id'}return v}
+var ocupado=false;
+function enter(){if(ocupado)return;var u=$s('sesu').value.trim(),k=$s('sesk').value.trim(),g=$s('sesg').value.trim(),er=$s('sese'),api=(window.API_URL||'').trim();
+ if(!api){er.textContent='No hay conexión con la base del gremio.';return}
  if(!u){er.textContent='Los guardianes necesitan tu nombre de batalla.';return}
- set({gremio:'NECROS',usuario:u.slice(0,40)});close()}
-document.getElementById('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
-if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)'))set(null)}else open()});
+ if(!/^\d{4,6}$/.test(k)){er.textContent='El PIN debe tener de 4 a 6 números.';return}
+ if(!$s('sesr').hidden&&!g){er.textContent='Escribe la clave del gremio.';$s('sesg').focus();return}
+ ocupado=true;er.style.color='#b3a890';er.textContent='Abriendo la cripta…';
+ fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'login',usuario:u,clave:k,gremio_clave:$s('sesr').hidden?'':g,disp:devId(),equipo:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'})})
+ .then(function(r){return r.json()}).then(function(d){ocupado=false;er.style.color='';
+  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=was?'Es tu primera vez: escribe la clave del gremio y vuelve a tocar Entrar.':(d.error||'');setTimeout(function(){$s('sesg').focus()},30);return}
+   er.textContent=(d&&d.error)||'No se pudo. Inténtalo de nuevo.';return}
+  $s('sesg').value='';$s('sesr').hidden=true;set({gremio:'NECROS',usuario:d.usuario,token:d.token});close()})
+ .catch(function(){ocupado=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}
+$s('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
+window.necrosToken=function(){var s=get();return s?s.token:''};
+window.necrosURL=function(a,extra){var s=get();return a+(a.indexOf('?')<0?'?':'&')+(extra?extra+'&':'')+'t='+encodeURIComponent(s?s.token:'')};
+var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con Saeh.'};
+window.necrosAuthFail=function(d){if(!d||!d.auth||!get())return false;set(null);open(MOT[d.auth]||'Vuelve a iniciar sesión.');return true};
+if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)')){try{fetch((window.API_URL||'').trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'salir',t:s.token}),keepalive:true}).catch(function(){})}catch(e){}set(null)}}else open()});
 function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}
 function visita(s){var api=(window.API_URL||'').trim();if(!api)return;var pg=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index',k='necros_v_'+pg+(s?'_'+s.usuario:'');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
- try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:anonId(),pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
+ try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s?s.token:'',tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:anonId(),pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
 document.addEventListener('necros-sesion',function(e){if(e.detail)visita(e.detail)});
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function apiU(){return (window.API_URL||'').trim()}
-function perfilPush(){var s=get(),a=apiU();if(!s||!a)return;try{fetch(a,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'perfil',gremio:'NECROS',jugador:s.usuario,tropas:ls('codice_leg')||'[]',pesos:ls('necros_pesos')||'{}'}),keepalive:true}).catch(function(){})}catch(e){}}
+function perfilPush(){var s=get(),a=apiU();if(!s||!a)return;try{fetch(a,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s.token,tipo:'perfil',gremio:'NECROS',jugador:s.usuario,tropas:ls('codice_leg')||'[]',pesos:ls('necros_pesos')||'{}'}),keepalive:true}).catch(function(){})}catch(e){}}
 var ptm;window.necrosPerfilCambio=function(){ls('necros_perfil_t',String(Date.now()));var s=get();if(s)ls('necros_perfil_de',s.usuario);clearTimeout(ptm);ptm=setTimeout(perfilPush,1200)};
 var pulled=false;
 function perfilPull(s){var a=apiU();if(!s||!a||pulled)return;pulled=true;
- fetch(a+(a.indexOf('?')<0?'?':'&')+'perfil='+encodeURIComponent(s.usuario)).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)return;
+ fetch(window.necrosURL(a,'perfil=1')).then(function(r){return r.json()}).then(function(d){if(window.necrosAuthFail(d))return;if(!d||!d.ok)return;
   var lt=+(ls('necros_perfil_t')||0),de=ls('necros_perfil_de')||'',mismo=de.toLowerCase()===s.usuario.toLowerCase();
   if(d.existe&&(!mismo||(d.t||0)>=lt)){ls('codice_leg',d.tropas||'[]');ls('necros_pesos',d.pesos&&d.pesos!=='{}'?d.pesos:null);ls('necros_perfil_t',String(d.t||Date.now()));ls('necros_perfil_de',s.usuario);document.dispatchEvent(new CustomEvent('necros-perfil'))}
   else if(!d.existe&&de&&!mismo){ls('codice_leg','[]');ls('necros_pesos',null);ls('necros_perfil_de',s.usuario);ls('necros_perfil_t','0');document.dispatchEvent(new CustomEvent('necros-perfil'))}

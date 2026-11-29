@@ -48,7 +48,7 @@ section{background:#f8efc9;border:12px solid #8a5426;border-radius:22px;padding:
 .none{text-align:center;font:700 20px Georgia,serif;color:#f3e5b4;padding:40px}
 [hidden]{display:none!important}
 footer{color:#f3e5b4;text-align:center;font-size:12px;padding:6px 0 26px}
-.route{width:100%;margin:0 0 6px;font:800 12px 'Trebuchet MS',sans-serif;color:#fff3cf;background:linear-gradient(#2c6b58,#174a3c);border:0;border-radius:8px;padding:6px;cursor:pointer}
+.lgb{cursor:pointer;margin-left:6px;background:#6e1016;color:#ece4d0;border:1px solid #e0b43a;padding:3px 10px;font:700 12px Inter,sans-serif}.route{width:100%;margin:0 0 6px;font:800 12px 'Trebuchet MS',sans-serif;color:#fff3cf;background:linear-gradient(#2c6b58,#174a3c);border:0;border-radius:8px;padding:6px;cursor:pointer}
 #mix .cols,#sim .cols{display:grid;grid-template-columns:1fr 1.4fr;gap:18px}
 #mix h5,#sim h5{margin:0 0 8px;font:800 16px Georgia,serif;color:#174a3c}
 #mix input,#mix select,#sim input,#sim select{font:700 14px 'Trebuchet MS',sans-serif;color:#1d120a;background:#fffdf3;border:2px solid #c9a35a;border-radius:8px;padding:7px 9px}
@@ -99,7 +99,7 @@ main .card{background:linear-gradient(rgba(29,29,32,.9),rgba(18,18,20,.93))!impo
 #sesm label{display:block;font-size:12px;letter-spacing:1px;color:#b3a890;margin:10px 0 4px;text-transform:uppercase}
 #sesm input{width:100%;box-sizing:border-box;padding:9px 10px;background:#0d0d0e;border:1px solid #6b5318;color:#ece4d0;font-size:15px}
 #sesm .b{display:flex;gap:8px;margin-top:16px;align-items:center}#sesm button{font:700 13px Cinzel,serif;padding:9px 14px;cursor:pointer;border:1px solid #e0b43a}
-#sesm .ok{background:#6e1016;color:#ece4d0}#sesm .no{background:#1a1a1c;color:#b3a890;border-color:#6b5318}#sesm .er{color:#f08a7a;font-size:13px;min-height:18px;margin-top:8px}
+#sesm .tabs{display:flex;gap:6px;margin:4px 0 6px}#sesm .tb{flex:1;background:#1a1a1c;color:#b3a890;border-color:#6b5318;font-size:12px}#sesm .tb.on{background:#2a2214;color:#e0b43a;border-color:#e0b43a}#sesm .ok{background:#6e1016;color:#ece4d0}#sesm .no{background:#1a1a1c;color:#b3a890;border-color:#6b5318}#sesm .er{color:#f08a7a;font-size:13px;min-height:18px;margin-top:8px}
 
 body{font:15px/1.4 Inter,system-ui,sans-serif;color:#e6dfcf;background:#0d0d0e radial-gradient(ellipse at top,#1c1c1f 0,#0d0d0e 65%) no-repeat}
 a{color:#e0b43a}a:hover{color:#f6d77a}
@@ -306,7 +306,7 @@ const hr=location.hash.match(/ruta=(\d+)/); if(hr&&U.get(hr[1])){setTimeout(()=>
 drawInv(); route();
 
 // ---- Simulador del Soul Mixer ----
-const KR={"606": "S", "607": "S", "550": "S", "603": "E", "578": "E", "577": "E", "613": "E", "809": "E", "629": "E", "646": "E", "614": "E", "752": "E", "2021": "E", "2030": "E", "612": "E", "619": "E", "632": "E", "621": "E", "645": "E", "701": "E", "750": "E", "687": "E", "760": "E", "705": "E", "759": "E", "761": "E", "560": "E", "774": "E", "702": "E", "754": "E", "867": "E", "780": "E", "635": "E", "749": "E", "640": "L", "638": "L", "536": "L", "557": "L", "533": "L", "796": "L", "618": "L", "534": "L", "554": "L", "652": "L", "712": "L", "727": "L", "706": "L", "683": "L", "878": "L", "2006": "L", "641": "L", "556": "L", "555": "L", "850": "L", "868": "L", "854": "L", "876": "L", "890": "L", "715": "L", "694": "L", "2128": "L", "643": "L", "661": "L", "651": "L", "672": "L", "698": "L", "710": "L", "725": "L", "768": "L", "769": "L", "784": "L", "790": "L", "813": "L", "814": "L", "820": "L", "849": "L", "892": "L", "2001": "L", "2004": "L", "2014": "L", "2017": "L", "2024": "L", "2040": "L", "2044": "L", "2049": "L", "2064": "L", "2070": "L", "2076": "L", "2078": "L", "2083": "L", "2084": "L", "2091": "L", "2092": "L", "2096": "L", "2110": "L", "2122": "L", "2130": "L", "2133": "L", "2141": "L", "2146": "L", "2147": "L", "2172": "L", "2175": "L", "2178": "L", "2181": "L", "2184": "L", "2187": "L", "2191": "L", "2194": "L", "2197": "L", "2200": "L", "2203": "L", "2206": "L", "2209": "L", "2212": "L", "2215": "L", "2218": "L", "2221": "L", "2224": "L", "2227": "L", "2230": "L", "2233": "L", "2239": "L", "2242": "L", "2245": "L", "2248": "L", "2251": "L", "2254": "L", "2257": "L", "2260": "L", "2276": "L", "2279": "L", "2282": "L", "2285": "L", "2288": "L", "2290": "L", "2293": "L", "2296": "L", "2303": "L", "2306": "L", "2314": "L", "2309": "L", "2310": "L", "2311": "L", "2312": "L", "2316": "L", "2319": "L", "2328": "L", "2331": "L", "2322": "L", "2325": "L", "2334": "L", "2340": "L", "2337": "L", "2342": "L", "2343": "L", "2345": "L", "2348": "L", "2352": "L", "2355": "L", "2358": "L", "2361": "L", "2364": "L", "2367": "L", "2371": "L", "2372": "L", "2373": "L", "2374": "L"}, TESTS=[[["606", "606"], "12 Épicas (97 %) + 4 Legendarias (0,75 % c/u)", "Camello 10,76 %, Tigre élfico 8,82 %. Legendarias: Valquiria, Rey Arturo, Príncipe Arturo y Trol amable"], [["606", "607"], "5 Épicas + 1 Especial (Mago, 6,31 %) + 9 Legendarias (0,33 % c/u)", "Elfo real 23,28 %, Anubis 22,17 %, Valquiria 16,76 %, Caballero maestro 13,08 %"], [["640", "606"], "14 Épicas (97 %) + 3 Legendarias (1 % c/u)", "Camello 9,23 %, Elfo real 8,36 %, Anubis 7,96 %. Legendarias: Rey Arturo, Trol amable y Príncipe Arturo"], [["550", "606"], "18 Épicas (97 %) + 11 Legendarias (0,27 % c/u)", "Magos legendarios Rojo, Negro, Blanco y de Agua, entre otros"], [["578", "613"], "8 Épicas (97 %) + 4 Legendarias (0,75 % c/u)", "Vikingo 15,41 %, Camello 15,26 %"], [["577", "646"], "2 Épicas (100 %)", "56,25 % y 43,75 %, sin Legendarias"], [["638", "640"], "6 Legendarias (100 %)", "Rey Arturo, Trol amable, Príncipe Arturo y Mini Anubis 17,86 % c/u; 2 draggies 14,29 % c/u"], [["536", "533"], "2 Legendarias (100 %)", "Valquiria o Rey Arturo, 50 % c/u"], [["557", "557"], "6 Legendarias (100 %)", "6 magos, 16,67 % c/u, entre ellos el Mago solar"], [["557", "536"], "10 Legendarias (100 %)", "10 % c/u: Valquiria y magos"], [["606", "603"], "2 Épicas (100 %)", "Aquiles 52,87 %, Mecha celestial 47,13 %"], [["603", "640"], "2 Épicas (97 %) + 6 Legendarias (0,46–0,58 %)", "Aquiles 51,28 %, Mecha celestial 45,72 %; dragones legendarios"], [["603", "603"], "4 Épicas (97 %) + 4 Legendarias (0,75 % c/u)", "Ent 27,66 %, Medusa 24,18 %. Legendarias: Parca y Samurái rojo, entre otras"], [["603", "752"], "3 Épicas (97 %) + 4 Legendarias (0,75 % c/u)", "Cerbero 34,28 %, Ballestero élfico 31,96 %. Legendaria: Gólem dorado"], [["867", "780"], "2 Épicas (97 %) + 2 Legendarias (1,5 % c/u)", "49,46 % y 47,54 %"], [["2030", "867"], "5 Épicas (97 %) + 4 Legendarias (0,75 % c/u)", "Épicas de ~18–21 %. Legendaria: Cría de la reina bestia (6000)"], [["796", "557"], "8 Legendarias (100 %)", "Thor y otras dos 14,29 % c/u; Draggy faraón y 4 draggies Bahamut 11,43 % c/u"]], RN={N:'Normal',S:'Especial',R:'Rara',E:'Épica',L:'Legendaria'};
+const KR={"606": "S", "607": "S", "550": "S", "603": "E", "578": "E", "577": "E", "613": "E", "809": "E", "629": "E", "646": "E", "614": "E", "752": "E", "2021": "E", "2030": "E", "612": "E", "619": "E", "632": "E", "621": "E", "645": "E", "701": "E", "750": "E", "687": "E", "760": "E", "705": "E", "759": "E", "761": "E", "560": "E", "774": "E", "702": "E", "754": "E", "867": "E", "780": "E", "635": "E", "749": "E", "640": "L", "638": "L", "536": "L", "557": "L", "533": "L", "796": "L", "618": "L", "534": "L", "554": "L", "652": "L", "712": "L", "727": "L", "706": "L", "683": "L", "878": "L", "2006": "L", "641": "L", "556": "L", "555": "L", "850": "L", "868": "L", "854": "L", "876": "L", "890": "L", "715": "L", "694": "L", "2128": "L", "643": "L", "661": "L", "651": "L", "672": "L", "698": "L", "710": "L", "725": "L", "768": "L", "769": "L", "784": "L", "790": "L", "813": "L", "814": "L", "820": "L", "849": "L", "892": "L", "2001": "L", "2004": "L", "2014": "L", "2017": "L", "2024": "L", "2040": "L", "2044": "L", "2049": "L", "2064": "L", "2070": "L", "2076": "L", "2078": "L", "2083": "L", "2084": "L", "2091": "L", "2092": "L", "2096": "L", "2110": "L", "2122": "L", "2130": "L", "2133": "L", "2141": "L", "2146": "L", "2147": "L", "2172": "L", "2175": "L", "2178": "L", "2181": "L", "2184": "L", "2187": "L", "2191": "L", "2194": "L", "2197": "L", "2200": "L", "2203": "L", "2206": "L", "2209": "L", "2212": "L", "2215": "L", "2218": "L", "2221": "L", "2224": "L", "2227": "L", "2230": "L", "2233": "L", "2239": "L", "2242": "L", "2245": "L", "2248": "L", "2251": "L", "2254": "L", "2257": "L", "2260": "L", "2276": "L", "2279": "L", "2282": "L", "2285": "L", "2288": "L", "2290": "L", "2293": "L", "2296": "L", "2303": "L", "2306": "L", "2314": "L", "2309": "L", "2310": "L", "2311": "L", "2312": "L", "2316": "L", "2319": "L", "2328": "L", "2331": "L", "2322": "L", "2325": "L", "2334": "L", "2340": "L", "2337": "L", "2342": "L", "2343": "L", "2345": "L", "2348": "L", "2352": "L", "2355": "L", "2358": "L", "2361": "L", "2364": "L", "2367": "L", "2371": "L", "2372": "L", "2373": "L", "2374": "L"}, RN={N:'Normal',S:'Especial',R:'Rara',E:'Épica',L:'Legendaria'}; let TESTS=[];
 U.forEach(u=>{if(u.base&&KR[u.base]&&!KR[u.id])KR[u.id]=KR[u.base]});
 const TN=['A (<100)','B (100–300)','C (300–1000)','D (1000–2000)','E (2000+)'];
 let PK={key:'',set:new Set(),all:false};
@@ -326,7 +326,7 @@ async function pkSend(){
  const ses=window.necrosSesion&&necrosSesion(); if(!ses){necrosLogin();return say('Primero identifícate, nigromante.')}
  const res=[...PK.set].map(id=>{const u=U.get(id);return {n:u.n,id:u.id,pct:0,r:KR[u.id]||''}});
  $('pksend').disabled=true; say('Registrando…',true);
- try{const d=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:''})})).json();
+ try{const d=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:(window.necrosToken?necrosToken():''),gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:''})})).json();
   if(d.ok){PK.set=new Set(); await loadGuild(); sim(); const mm=$('pkmsg'); if(mm){mm.textContent='¡Mezcla registrada! La cripta lo recordará.';mm.style.color='#4bd57f'}}
   else {say(d.error||'No se pudo registrar.'); $('pksend').disabled=false}
  }catch(err){say('Error de conexión.'); $('pksend').disabled=false}
@@ -379,7 +379,8 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 async function loadGuild(){
  if(!API){$('gst').textContent='Sin conexión a la base del gremio: este archivo es la versión local.';return}
  $('gst').textContent='Cargando la base del gremio…';
- try{const r=await fetch(API); const d=await r.json(); GUILD=d.mezclas||[];
+ try{const r=await fetch(window.necrosURL?necrosURL(API):API); const d=await r.json(); if(window.necrosAuthFail&&necrosAuthFail(d))return; GUILD=d.mezclas||[]; TESTS=d.probadas||[];
+  if(d.publico){$('gst').innerHTML='🔒 Las mezclas del gremio y las ya probadas solo se ven con sesión iniciada. <button type="button" class="lgb" onclick="window.necrosLogin&&necrosLogin()">Entrar</button>'; if(typeof hist==='function')hist(); if(typeof route==='function')route(); sim(); return}
   GUILD.forEach(m=>m.resultados.forEach(x=>{const u=x.id?U.get(String(x.id)):byName.get(String(x.n).toLowerCase()); if(u&&x.r&&!KR[u.id])KR[u.id]=x.r}));
   {const V={}; (d.rarezas||[]).forEach(v=>{const o=V[v.unidad_id]=V[v.unidad_id]||{}; o[v.rareza]=(o[v.rareza]||0)+1});
    Object.keys(V).forEach(id=>{if(KR[id])return; let b=null,n=0; ['L','E','R','S','N'].forEach(k=>{if((V[id][k]||0)>n){n=V[id][k];b=k}}); if(b)KR[id]=b});}
@@ -411,14 +412,20 @@ $('rsend').onclick=async()=>{
  if(!res.length)return msg('Agrega al menos un resultado.');
  const t=rsum(); if(Math.abs(t-100)>5)return msg(`Los porcentajes suman ${t.toLocaleString('es')} %; deben sumar ~100 %.`);
  $('rsend').disabled=true; msg('Enviando…',true);
- try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:$('rn').value.trim()})});
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:(window.necrosToken?necrosToken():''),gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:$('rn').value.trim()})});
   const d=await r.json();
   if(d.ok){msg('¡Mezcla registrada! La cripta lo recordará. Gracias por aportar, nigromante.',true);$('rt').querySelector('tbody').innerHTML='';for(let i=0;i<3;i++)addRow();$('rn').value='';await loadGuild()}
   else msg(d.error||'No se pudo registrar.');
  }catch(e){msg('Error de conexión. Inténtalo de nuevo.')}
  $('rsend').disabled=false;
 };
-loadGuild();
+let _tk=null; function recargaSiCambia(){const t=window.necrosToken?necrosToken():''; if(t!==_tk){_tk=t; loadGuild()} marca()}
+// Marca de agua: el nombre de quien mira, sobre los resultados del gremio (se ve en cualquier captura)
+function marca(){const s=window.necrosSesion&&necrosSesion(); let bg='';
+ if(s){const t=('Necros · '+s.usuario).replace(/[&<>"]/g,''); const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='260' height='120'><text x='10' y='70' transform='rotate(-18 130 60)' fill='rgba(236,228,208,0.07)' font-family='Arial' font-size='15' font-weight='700'>${t}</text></svg>`; bg=`url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`}
+ ['hist','sres','res','sim','mix'].forEach(i=>{const e=document.getElementById(i); if(e)e.style.backgroundImage=bg})}
+document.addEventListener('necros-sesion',recargaSiCambia);
+recargaSiCambia();
 sim();
 
 function hist(){
@@ -434,7 +441,7 @@ function hist(){
   return `<div class="hc"><div class="hp">${tr(g.a,g.an)}<span class="hplus">+</span>${tr(g.b,g.bn)}</div>
   <div class="hr"><div class="cand">${rs.map(r=>`<span class="${rr(r)}" title="Confirmada por ${r.c} reporte${r.c>1?'s':''}">✅ ${esc(r.n)}${r.pct?` <b>${Number(r.pct).toLocaleString('es')} %</b>`:''}</span>`).join('')}</div>
   <div class="hm"><span>${g.n} reporte${g.n>1?'s':''}${g.who.size?' · de '+[...g.who].map(esc).join(', '):''}</span><button data-a="${esc(g.an)}" data-b="${esc(g.bn)}" class="hsim">Simular ↑</button></div></div></div>`}).join('')
-  :`<p class="note">${all.length?'Ninguna mezcla coincide con la búsqueda.':'Todavía no hay mezclas registradas. ¡Sé el primero!'}</p>`;
+  :`<p class="note">${all.length?'Ninguna mezcla coincide con la búsqueda.':((window.necrosSesion&&necrosSesion())?'Todavía no hay mezclas registradas. ¡Sé el primero!':'🔒 El historial del gremio solo se ve con sesión iniciada. <button type="button" class="lgb" onclick="window.necrosLogin&&necrosLogin()">Entrar</button>')}</p>`;
 }
 $('hq').addEventListener('input',hist);
 document.addEventListener('click',e=>{const b=e.target.closest('.hsim'); if(!b)return; $('s1').value=b.dataset.a; $('s2').value=b.dataset.b; sim(); $('sim').scrollIntoView({behavior:'smooth'})});
@@ -442,33 +449,50 @@ document.addEventListener('click',e=>{const b=e.target.closest('.hsim'); if(!b)r
 <footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros</div><p>Datos de unidades del Códice · Las mezclas registradas se guardan en la base del gremio</p><p class="mcred">Música: «Cripta de Necros», remix hecho con Suno</p></footer><script>
 (function(){
 var K='necros_sesion';
-function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
+function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&s.token&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
 function set(s){try{if(s)localStorage.setItem(K,JSON.stringify(s));else localStorage.removeItem(K)}catch(e){};paint();document.dispatchEvent(new CustomEvent('necros-sesion',{detail:s}))}
 var btn=document.getElementById('ses');
-function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para registrar mezclas y notas'}
+function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para ver y registrar las mezclas del gremio'}
 var m=document.createElement('div');m.id='sesm';m.hidden=true;
-m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Las puertas de la cripta solo se abren a los de Necros. Di tu gremio y tu nombre de batalla, y todo lo que registres quedará firmado por ti.</p><p style=\'font-size:12px;opacity:.75\'>Tu nombre y las páginas que abres quedan anotados en la hoja del gremio, que solo ve Saeh.</p><label>Gremio</label><input id="sesg" placeholder="Nombre del gremio" autocomplete="off"><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="nickname"><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
+m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Primera vez: clave del gremio</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="La encuentras en el chat de Necros"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Tu PIN queda guardado: la próxima vez solo necesitas tu nombre y tu PIN. No uses el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
 document.body.appendChild(m);
-function open(){m.hidden=false;document.getElementById('sese').textContent='';document.getElementById('sesg').value='';document.getElementById('sesu').value='';setTimeout(function(){document.getElementById('sesg').focus()},30)}
+function $s(i){return document.getElementById(i)}
+function open(msg){m.hidden=false;$s('sese').textContent=msg||'';$s('sesk').value='';setTimeout(function(){$s('sesu').focus()},30)}
 function close(){m.hidden=true}
-document.getElementById('sesc').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
-function enter(){var g=document.getElementById('sesg').value.trim(),u=document.getElementById('sesu').value.trim(),er=document.getElementById('sese');
- if(g.toUpperCase()!=='NECROS'){er.textContent='Esa no es nuestra cripta. Escribe NECROS.';return}
+$s('sesc').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
+$s('sesk').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+$s('sesu').addEventListener('input',function(){$s('sesr').hidden=true});
+function devId(){var k='necros_dev',v=null;try{v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v)}}catch(e){v='sin-id'}return v}
+var ocupado=false;
+function enter(){if(ocupado)return;var u=$s('sesu').value.trim(),k=$s('sesk').value.trim(),g=$s('sesg').value.trim(),er=$s('sese'),api=(window.API_URL||'').trim();
+ if(!api){er.textContent='No hay conexión con la base del gremio.';return}
  if(!u){er.textContent='Los guardianes necesitan tu nombre de batalla.';return}
- set({gremio:'NECROS',usuario:u.slice(0,40)});close()}
-document.getElementById('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
-if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)'))set(null)}else open()});
+ if(!/^\d{4,6}$/.test(k)){er.textContent='El PIN debe tener de 4 a 6 números.';return}
+ if(!$s('sesr').hidden&&!g){er.textContent='Escribe la clave del gremio.';$s('sesg').focus();return}
+ ocupado=true;er.style.color='#b3a890';er.textContent='Abriendo la cripta…';
+ fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'login',usuario:u,clave:k,gremio_clave:$s('sesr').hidden?'':g,disp:devId(),equipo:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'})})
+ .then(function(r){return r.json()}).then(function(d){ocupado=false;er.style.color='';
+  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=was?'Es tu primera vez: escribe la clave del gremio y vuelve a tocar Entrar.':(d.error||'');setTimeout(function(){$s('sesg').focus()},30);return}
+   er.textContent=(d&&d.error)||'No se pudo. Inténtalo de nuevo.';return}
+  $s('sesg').value='';$s('sesr').hidden=true;set({gremio:'NECROS',usuario:d.usuario,token:d.token});close()})
+ .catch(function(){ocupado=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}
+$s('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
+window.necrosToken=function(){var s=get();return s?s.token:''};
+window.necrosURL=function(a,extra){var s=get();return a+(a.indexOf('?')<0?'?':'&')+(extra?extra+'&':'')+'t='+encodeURIComponent(s?s.token:'')};
+var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con Saeh.'};
+window.necrosAuthFail=function(d){if(!d||!d.auth||!get())return false;set(null);open(MOT[d.auth]||'Vuelve a iniciar sesión.');return true};
+if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)')){try{fetch((window.API_URL||'').trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'salir',t:s.token}),keepalive:true}).catch(function(){})}catch(e){}set(null)}}else open()});
 function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}
 function visita(s){var api=(window.API_URL||'').trim();if(!api)return;var pg=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index',k='necros_v_'+pg+(s?'_'+s.usuario:'');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
- try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:anonId(),pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
+ try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s?s.token:'',tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:anonId(),pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
 document.addEventListener('necros-sesion',function(e){if(e.detail)visita(e.detail)});
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function apiU(){return (window.API_URL||'').trim()}
-function perfilPush(){var s=get(),a=apiU();if(!s||!a)return;try{fetch(a,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'perfil',gremio:'NECROS',jugador:s.usuario,tropas:ls('codice_leg')||'[]',pesos:ls('necros_pesos')||'{}'}),keepalive:true}).catch(function(){})}catch(e){}}
+function perfilPush(){var s=get(),a=apiU();if(!s||!a)return;try{fetch(a,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s.token,tipo:'perfil',gremio:'NECROS',jugador:s.usuario,tropas:ls('codice_leg')||'[]',pesos:ls('necros_pesos')||'{}'}),keepalive:true}).catch(function(){})}catch(e){}}
 var ptm;window.necrosPerfilCambio=function(){ls('necros_perfil_t',String(Date.now()));var s=get();if(s)ls('necros_perfil_de',s.usuario);clearTimeout(ptm);ptm=setTimeout(perfilPush,1200)};
 var pulled=false;
 function perfilPull(s){var a=apiU();if(!s||!a||pulled)return;pulled=true;
- fetch(a+(a.indexOf('?')<0?'?':'&')+'perfil='+encodeURIComponent(s.usuario)).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)return;
+ fetch(window.necrosURL(a,'perfil=1')).then(function(r){return r.json()}).then(function(d){if(window.necrosAuthFail(d))return;if(!d||!d.ok)return;
   var lt=+(ls('necros_perfil_t')||0),de=ls('necros_perfil_de')||'',mismo=de.toLowerCase()===s.usuario.toLowerCase();
   if(d.existe&&(!mismo||(d.t||0)>=lt)){ls('codice_leg',d.tropas||'[]');ls('necros_pesos',d.pesos&&d.pesos!=='{}'?d.pesos:null);ls('necros_perfil_t',String(d.t||Date.now()));ls('necros_perfil_de',s.usuario);document.dispatchEvent(new CustomEvent('necros-perfil'))}
   else if(!d.existe&&de&&!mismo){ls('codice_leg','[]');ls('necros_pesos',null);ls('necros_perfil_de',s.usuario);ls('necros_perfil_t','0');document.dispatchEvent(new CustomEvent('necros-perfil'))}
