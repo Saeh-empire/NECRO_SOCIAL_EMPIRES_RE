@@ -106,7 +106,7 @@ section::before{left:8px}section::after{right:8px}
  .bub:before{display:none}.intro h2{font-size:24px}}
 .guard{display:none}</style></head><body>
 <div class="guard l" aria-hidden="true"><img alt=""></div><div class="guard r" aria-hidden="true"><img alt=""></div><script>(function(){var G=[["guardian_izq.webp",0,0],["guardian_der.webp",1,0],["guardian_guadana.webp",0,1],["guardian_cruzado.webp",0,1],["guardian_carnicero.webp",0,1]];var L=document.querySelector(".guard.l img"),R=document.querySelector(".guard.r img");if(!L||!R)return;function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}var cur=sh(G).slice(0,2);function put(p){L.src=p[0][0];L.style.transform=p[0][1]?"scaleX(-1)":"";R.src=p[1][0];R.style.transform=p[1][2]?"scaleX(-1)":"";}put(cur);var gs=document.querySelectorAll(".guard");function next(){var n;do{n=sh(G).slice(0,2);}while(n[0][0]===cur[0][0]&&n[1][0]===cur[1][0]);var c=0;n.forEach(function(g){var im=new Image();im.onload=im.onerror=function(){if(++c===2)swap(n);};im.src=g[0];});}function swap(n){gs.forEach(function(g){g.style.opacity="0";});setTimeout(function(){put(n);cur=n;gs.forEach(function(g){g.style.opacity="";});},1300);}if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!document.hidden)next();},25000);})();</script><header class="hd"><div class="hdin"><div class="hdl"><img class="emb" src="emblema.png" alt="Emblema del gremio Necros"><div><h1>Manual de Necros</h1><p>Empires Reborn · Cómo usar el portal</p></div></div><div class="navw" style="gap:0"><div class="navw"><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg><nav><a href="./">Inicio</a><a class="on" href="manual.html">Manual</a><a href="codice.html">Códice</a><a href="mezclador.html">Soul Mixer</a><a href="tiers.html">Tiers</a></nav><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg></div><button id="ses" class="mus" type="button">👤 Iniciar sesión</button><button id="musica" class="mus" type="button" title="Música de fondo" aria-pressed="false">🔇 Música</button></div></div></header>
-<div class="wrapp"><div class="intro"><h2>Manual del gremio</h2><p>Todo lo que necesitas saber para usar el portal de Necros.</p></div><nav class="toc"><a href="#bienvenida">Bienvenida</a><a href="#sesion">Iniciar sesión</a><a href="#codice">Códice</a><a href="#notas">Notas y rareza</a><a href="#mixer">Soul Mixer</a><a href="#reglas">Reglas</a><a href="#extras">Extras</a></nav><section class="sec" id="bienvenida">
+<div class="wrapp"><div class="intro"><h2>Manual del gremio</h2><p>Todo lo que necesitas saber para usar el portal de Necros.</p></div><nav class="toc"><a href="#bienvenida">Bienvenida</a><a href="#sesion">Iniciar sesión</a><a href="#codice">Códice</a><a href="#notas">Notas y rareza</a><a href="#mixer">Soul Mixer</a><a href="#combate">Daño</a><a href="#reglas">Reglas</a><a href="#extras">Extras</a></nav><section class="sec" id="bienvenida">
 <div class="g"><img src="guardian_izq.webp" alt=""><b>Necroguerrero alado</b></div>
 <div class="bub"><h3>Bienvenido a Necros</h3>
 <p>Soy uno de los guardianes de esta cripta. Con mis compañeros te vamos a explicar cómo funciona todo.</p>
@@ -141,7 +141,7 @@ Solo necesitas guardar <b>un link</b>: el de la página de <b>Inicio</b>, donde 
 <p>Arriba tienes el buscador (por nombre <b>o por habilidad</b>, por ejemplo “congela” o “cura”) y filtros por tipo, clase, habilidad, solo voladoras y rango de poder. También puedes ordenarlas por poder, ataque, vida, alcance, velocidad o nombre.</p>
 <h4>Animaciones</h4>
 <p>Pasa el mouse por una unidad (o tócala en el celular) y la verás <b>caminar y atacar</b>, como en el juego.</p>
-<div class="tip">Las descripciones salen del código original de Social Empires. Si en Reborn ves algo distinto, déjalo en una nota de la unidad.</div></div></section><section class="sec r" id="notas">
+<div class="tip">Las descripciones salen del código del juego actual de Empires Reborn. Si ves algo distinto en el juego, usa el botón «⚠️ Reportar error» de la carta.</div></div></section><section class="sec r" id="notas">
 <div class="g"><img src="guardian_cruzado.webp" alt=""><b>Necropaladín</b></div>
 <div class="bub"><h3>Notas y rareza</h3>
 <p>Cada carta tiene el botón <span class="btn-ex">📝 Nota · ★ Rareza</span>. Al abrirlo puedes hacer dos cosas:</p>
@@ -174,7 +174,27 @@ Solo necesitas guardar <b>un link</b>: el de la página de <b>Inicio</b>, donde 
 <li><b>Mezclas del gremio:</b> si alguien ya la registró, verás la lista real con sus porcentajes.</li>
 <li><b>Planificador:</b> elige cualquier tropa, anota las que tienes y te da el camino más corto de mezclas, con lo que pasa si la suerte te da resultados más débiles o más fuertes. Después de cada mezcla, agrega lo que te salió y el plan se recalcula.</li>
 <li><b>Registrar una mezcla:</b> cuando hagas una en el juego, toca en el simulador los resultados que te salieron en «Probabilidades» y regístralos (los % son opcionales). ¡Así el simulador mejora para todos!</li></ol>
-<div class="tip">Desde cualquier carta del Códice puedes tocar “Cómo conseguirlo” para ir directo al plan de esa unidad.</div></div></section><section class="sec r" id="reglas">
+<div class="tip">Desde cualquier carta del Códice puedes tocar “Cómo conseguirlo” para ir directo al plan de esa unidad.</div></div></section><section class="sec" id="combate">
+<div class="g"><img src="guardian_guadana.webp" alt=""><b>Necrosegador</b></div>
+<div class="bub"><h3>⚔️ Cómo se calcula el daño</h3>
+<p>Esto sale del código del juego actual. Sirve para entender las cartas del Códice y elegir mejor tus tropas.</p>
+<h4>Cada golpe</h4>
+<ul><li>Hace el <b>ataque</b> de la unidad, <b>±4 al azar</b>, menos la defensa del objetivo (casi siempre 1). Nunca baja de 1.</li>
+<li><b>Crítico:</b> 10 % de probabilidad de pegar <b>×1,5</b>.</li>
+<li><b>Elemento:</b> <b>+35 %</b> contra el elemento al que le gana (lo dice cada carta).</li>
+<li><b>Asedio:</b> las armas de asedio hacen <b>la mitad</b> de daño a las unidades y reciben <b>+25 %</b> de ellas.</li>
+<li><b>Potenciadores:</b> cada uno multiplica el daño <b>×1,5</b> (por ejemplo, el Sello berserker del Dragón ancestral lobo).</li></ul>
+<h4>Cómo leer las habilidades</h4>
+<ul><li><b>«Reparte»</b>: el daño total se divide entre los enemigos alcanzados. Contra uno solo pega todo; contra muchos, menos a cada uno.</li>
+<li><b>«Lanza al aire»</b>: el enemigo sale volando unas casillas y pierde tiempo antes de volver a atacar.</li>
+<li><b>«500 de vida»</b>: muchas habilidades matan al instante a unidades con 500 de vida o menos. Contra esos dragones, las tropas débiles caen enseguida.</li>
+<li>Las habilidades con botón se recargan en <b>24 o 25 s</b>, según la unidad.</li></ul>
+<h4>Ataque límite</h4>
+<ul><li>Lo tienen los <b>jinetes de dragón</b> (no su dragón), San Jorge y algunos dioses, colosos y cazadores.</li>
+<li>Su barra se llena con el <b>daño</b> que hace la unidad (o con la vida que cura, en el Ángel megasanador), <b>el doble de rápido cerca de un Mago del Límite</b>. Cuando está llena, se pulsa.</li>
+<li>Hay tres tipos principales: <b>Tormenta de rayos</b>, <b>Lluvia curativa</b> y <b>Golpe demoledor</b>. Cada carta dice cuál tiene.</li></ul>
+<h4>Draggies</h4>
+<ul><li>En las <b>misiones</b>, cada dragón puede tener como máximo <b>3 draggies vivos</b> a la vez y <b>32 por batalla</b>.</li></ul></div></section><section class="sec r" id="reglas">
 <div class="g"><img src="guardian_izq.webp" alt=""><b>Necroguerrero alado</b></div>
 <div class="bub"><h3>📜 Reglas y normativa de Necros</h3>
 <p>¡Bienvenido a Necros! Somos <b>Top 10 del servidor</b> y, para mantener nuestro puesto y seguir subiendo de nivel, pedimos cumplir con estas normas:</p>
