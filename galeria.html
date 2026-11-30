@@ -57,6 +57,19 @@ canvas.nieve{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media(max-width:700px){main section,.bar,.box,.op,.sec{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}main section{background:#18181a!important}.bar{background:#151517!important}}
 @media(max-width:600px){.hd nav{gap:6px;padding-top:6px}.hd nav a{font-size:12.5px;padding:7px 9px;letter-spacing:0}.mus{font-size:11px;padding:6px 8px;margin-top:6px;margin-left:4px}.navw{flex-wrap:wrap}.navw .pen{display:none}}
 
+.nuevo{display:inline-block;margin-left:6px;padding:1px 6px;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#151517;background:#4bd57f;border-radius:8px;vertical-align:middle;animation:nuevo 1.6s ease-in-out infinite}
+@keyframes nuevo{50%{box-shadow:0 0 8px #4bd57f}}.tema-navidad .nuevo{background:#f2c14e}
+#novm{position:fixed;inset:0;z-index:110;background:rgba(5,5,6,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.novx{position:relative;width:min(520px,96vw);max-height:88vh;overflow:auto;background:linear-gradient(#1d1d20,#121214);border:2px solid #6b5318;border-top:3px solid #e0b43a;padding:20px 22px;color:#e6dfcf;font:14.5px/1.5 Inter,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.novx h3{margin:0;font:700 22px Cinzel,serif;color:#e0b43a}.novf{color:#a99f88;font-size:13px;margin:2px 0 10px}
+.novx ul{list-style:none;margin:0;padding:0}.novx li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #2c2416}.novx li span{font-size:20px;line-height:1.2}.novx li b{color:#ece4d0}.novx a{color:#e0b43a;white-space:nowrap}
+.novok{margin-top:14px;width:100%;cursor:pointer;background:#6e1016;color:#ece4d0;border:1px solid #e0b43a;padding:10px;font:700 15px Cinzel,serif}.novc{position:absolute;top:8px;right:10px;background:none;border:0;color:#a99f88;font-size:20px;cursor:pointer}
+.novh{margin-top:8px;text-align:center;font-size:12.5px;color:#a99f88}
+.tema-navidad .novx{border-top-color:#b0121d}.tema-navidad .novok{background:#b0121d;border-color:#f2c14e}
+#aviso{max-width:1240px;margin:10px auto 0;padding:10px 40px 10px 14px;position:relative;z-index:2;border:1px solid #e0b43a;border-left:5px solid #e0b43a;background:rgba(110,16,22,.55);color:#f3ead4;font:600 14.5px/1.45 Inter,sans-serif}
+#aviso b{color:#e0b43a}#aviso button{position:absolute;top:6px;right:8px;background:none;border:0;color:#e6dfcf;font-size:18px;cursor:pointer}
+@media(max-width:700px){#aviso{margin:8px 8px 0;font-size:13.5px}}
+
 body{font:15px/1.4 Inter,system-ui,sans-serif;color:#e6dfcf;background:#0d0d0e radial-gradient(ellipse at top,#1c1c1f 0,#0d0d0e 65%) no-repeat}
 a{color:#e0b43a}a:hover{color:#f6d77a}
 .hd{background:#151517;border-bottom:3px double #6b5318;text-align:left;padding:0}
@@ -105,6 +118,10 @@ section::before{left:8px}section::after{right:8px}
 .intro h2{font:700 30px 'Cinzel Decorative',Cinzel,serif;color:#e0b43a;margin:0 0 10px;letter-spacing:1px}
 .intro p{color:#e6dfcf;font:16px/1.6 Inter,sans-serif;margin:0}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.hist{max-width:900px;margin:34px auto 10px;padding:16px 20px;background:linear-gradient(rgba(26,26,28,.85),rgba(15,15,17,.92));border:1px solid #6b5318;border-top:3px solid #e0b43a;position:relative;z-index:1}
+.hist h2{margin:0 0 6px;font:700 22px Cinzel,serif;color:#e0b43a;text-align:center}.hlvf{font:700 14px Cinzel,serif;color:#4bd57f;margin:12px 0 4px}
+.hist ul{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #2c2416;color:#e6dfcf;font:14.5px/1.5 Inter,sans-serif}.hist li span{font-size:18px}.hist li b{color:#ece4d0}.hist a{color:#e0b43a;white-space:nowrap}
+.tema-navidad .hist{border-top-color:#b0121d}
 .op.first{border-color:#e0b43a!important;box-shadow:0 0 18px rgba(224,180,58,.35);position:relative}.badge1{position:absolute;top:10px;left:10px;background:#e0b43a;color:#0d0d0e;font:800 12px Cinzel,serif;padding:3px 10px;white-space:nowrap;z-index:2}.op{display:flex;flex-direction:column;text-decoration:none;color:#e6dfcf;background:linear-gradient(rgba(26,26,28,.82),rgba(15,15,17,.9));
  border:1px solid #6b5318;box-shadow:inset 0 0 0 1px rgba(224,180,58,.15);padding:18px 20px 20px;position:relative;overflow:hidden;
  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,border-color .15s}
@@ -310,5 +327,24 @@ function go(){if(!c){c=document.createElement('canvas');c.className='nieve';docu
 function stop(){cancelAnimationFrame(raf);if(c)c.style.display='none'}
 function ui(){if(b){b.classList.toggle('on',on);b.textContent=on?'🔥 Brasas':'🔥 Sin brasas'}}
 if(b)b.addEventListener('click',function(){on=!on;pref(on?'1':'0');on?go():stop();ui()});
-ui();if(on)go()})();</script><button id="subir" type="button" aria-label="Subir al inicio" title="Subir">⬆</button><script>(function(){var b=document.getElementById("subir");if(!b)return;var f=function(){b.classList.toggle("on",scrollY>1200)};addEventListener("scroll",f,{passive:true});f();b.onclick=function(){scrollTo({top:0,behavior:"smooth"})}})();</script>
+ui();if(on)go()})();</script><button id="subir" type="button" aria-label="Subir al inicio" title="Subir">⬆</button><script>(function(){var b=document.getElementById("subir");if(!b)return;var f=function(){b.classList.toggle("on",scrollY>1200)};addEventListener("scroll",f,{passive:true});f();b.onclick=function(){scrollTo({top:0,behavior:"smooth"})}})();</script><script>(function(){var N=[["2026-11-30", "30 de noviembre de 2026", [["📲", "El portal se instala como <b>app</b> en tu celular o PC", "manual.html#app"], ["📈", "<b>Mi progreso</b>: rutina diaria, buscador de misiones, qué comprar en la tienda, armador de Arena y tu plan", "herramientas.html"], ["🛡️", "<b>Guía de misiones del gremio</b> y la Tienda del gremio con precios", "manual.html#misiones"], ["🖼️", "<b>Galería</b>: emblemas, guardianes y música de Necros", "galeria.html"], ["✨", "<b>Códice</b>: toca una unidad para verla en grande con sus animaciones; más rápido en el celular", "codice.html"], ["🎄", "Todo diciembre el portal es navideño, con nuestro himno <b>«Noche de Necros»</b>", ""]]], ["2026-11-29", "29 de noviembre de 2026", [["🔐", "Acceso de miembros con <b>nombre y PIN</b> para cuidar las mezclas de Necros", "manual.html#sesion"], ["💡", "<b>Buzón de sugerencias</b> en todas las páginas", ""]]]],NU=[["herramientas.html", "2026-11-30"], ["galeria.html", "2026-11-30"], ["manual.html#app", "2026-11-30"]];var pg=(location.pathname.split('/').pop()||'index.html');function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var hoy=new Date(Date.now()-18e6).toISOString().slice(0,10),dias=function(d){return (Date.parse(hoy)-Date.parse(d))/864e5};
+// etiquetas Nuevo
+st('necros_visto_'+pg,'1');if(pg==='manual.html'&&location.hash==='#app')st('necros_visto_manual.html#app','1');
+NU.forEach(function(x){var u=x[0],d=x[1];if(dias(d)>21||g('necros_visto_'+u))return;var sel=u.indexOf('#')>0?(pg===u.split('#')[0]?'a[href="#'+u.split('#')[1]+'"]':'a[href="'+u+'"]'):'a[href="'+u+'"]';
+ document.querySelectorAll(sel).forEach(function(a){if(a.querySelector('.nuevo')||a.closest('#historial,#novm,#aviso'))return;var b=document.createElement('span');b.className='nuevo';b.textContent='Nuevo';a.appendChild(b);a.addEventListener('click',function(){st('necros_visto_'+u,'1')})})});
+// ventana de novedades: una vez por actualización; a quien entra por primera vez no se le muestra
+var ult=N[0][0],visto=g('necros_nov_visto');if(visto===ult)return;
+var nuevo=!visto&&!g('necros_manual')&&!(window.necrosSesion&&necrosSesion());if(nuevo){st('necros_nov_visto',ult);return}
+function abrir(){if(document.querySelector('#sesm:not([hidden])')){setTimeout(abrir,1500);return}
+ var m=document.createElement('div');m.id='novm';m.innerHTML='<div class="novx"><button class="novc" aria-label="Cerrar">✕</button><h3>⚡ Novedades del portal</h3><div class="novf">'+N[0][1]+'</div><ul>'+N[0][2].map(function(i){return '<li><span>'+i[0]+'</span><div>'+i[1]+(i[2]?' <a href="'+i[2]+'">Ver →</a>':'')+'</div></li>'}).join('')+'</ul><button class="novok">¡Entendido!</button><div class="novh">Todas las novedades, en el <a href="index.html#historial">Inicio</a>.</div></div>';
+ document.body.appendChild(m);var cerrar=function(){st('necros_nov_visto',ult);m.remove()};m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.novc,.novok,a'))cerrar()})}
+setTimeout(abrir,1200)})();</script><script>(function(){var API=(window.API_URL||'').trim();if(!API||!window.necrosSesion)return;
+function pinta(t){var o=document.getElementById('aviso');if(o)o.remove();if(!t)return;var c=null;try{c=localStorage.getItem('necros_aviso_cerrado')}catch(e){}if(c===t)return;
+ var d=document.createElement('div');d.id='aviso';d.setAttribute('role','status');d.innerHTML='📣 <b>Aviso del gremio:</b> ';d.appendChild(document.createTextNode(t));var b=document.createElement('button');b.textContent='✕';b.title='Cerrar';
+ b.onclick=function(){try{localStorage.setItem('necros_aviso_cerrado',t)}catch(e){}d.remove()};d.appendChild(b);var h=document.querySelector('header.hd');h?h.after(d):document.body.insertBefore(d,document.body.firstChild)}
+function carga(){if(!necrosSesion()){pinta('');return}var k='necros_aviso',c=null;try{c=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}
+ if(c&&Date.now()-c.t<300000){pinta(c.v);return}
+ fetch(necrosURL(API,'aviso=1')).then(function(r){return r.json()}).then(function(d){var v=(d&&d.ok&&d.aviso)?String(d.aviso).trim():'';try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v}))}catch(e){}pinta(v)}).catch(function(){})}
+document.addEventListener('necros-sesion',carga);carga()})();</script>
 </body></html>
