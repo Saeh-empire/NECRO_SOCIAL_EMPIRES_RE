@@ -26,7 +26,7 @@ main .card{background:linear-gradient(rgba(29,29,32,.9),rgba(18,18,20,.93))!impo
 .navo,.gorro,.guirn,.embn{display:none}.embw{position:relative;display:inline-block;line-height:0}
 /* Paleta navideña sacada del emblema: rojo terciopelo, oro, nieve, hielo y acebo */
 .tema-navidad{--nr:#b0121d;--nro:#72070a;--no:#f2c14e;--nc:#efd599;--nn:#f9f6ee;--nh:#cfe3ee;--nv:#3f7a2e;--nvc:#7dbb55}
-.tema-navidad .navo{display:inline}.tema-navidad button.navo{display:inline-block}
+.tema-navidad .navo{display:inline}.tema-navidad .nonav{display:none}.tema-navidad button.navo{display:inline-block}
 .tema-navidad .emb{display:none}.tema-navidad .embn{display:block;height:118px;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(242,193,78,.25))}
 .tema-navidad body{background:#0d0d0e radial-gradient(ellipse at top,#2b0c0f 0,#140d0e 45%,#0d0d0e 75%) no-repeat}
 .tema-navidad a{color:var(--no)}.tema-navidad a:hover{color:var(--nc)}
@@ -374,7 +374,7 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(TAB
 setInterval(()=>{if(tab==='rutina'){const R=LS.get('necros_rutina',{}); if(R.dia!==limaHoy())drawRut()}},60000);
 draw();
 </script>
-<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Portal del gremio Necros · Empires Reborn</p><p class="mcred">Música: «Cripta de Necros», remix hecho con Suno</p></footer><script>
+<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Portal del gremio Necros · Empires Reborn</p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
 (function(){
 var K='necros_sesion';
 function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&s.token&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
@@ -480,7 +480,7 @@ function sStart(){if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.valu
  if(nextStart<ctx.currentTime+.1){nextStart=ctx.currentTime+.15;sched();}}
 function sStop(){on=false;clearTimeout(loopT);if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);setTimeout(function(){if(!on){ctx.suspend();nextStart=0;}},900);}}
 
-var au=new Audio(),useFile=true,fadeT=null,playing=false;au.src=(window.NECROS_TEMA==='navidad'&&false)?'musica_navidad.mp3':'musica.mp3';au.loop=true;au.preload='none';au.volume=0;
+var au=new Audio(),useFile=true,fadeT=null,playing=false;au.src=(window.NECROS_TEMA==='navidad'&&true)?'musica_navidad.mp3':'musica.mp3';au.loop=true;au.preload='none';au.volume=0;
 function fade(to,ms,done){clearInterval(fadeT);var from=au.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);if(done)done();}},50);}
 au.addEventListener('error',function(){if(useFile){useFile=false;if(playing)sStart();}});
 function ui(v){playing=v;btn.textContent=v?'🔊 Música':'🔇 Música';btn.classList.toggle('on',v);btn.setAttribute('aria-pressed',v?'true':'false');}
