@@ -374,7 +374,7 @@ window.addEventListener('hashchange',()=>{const h=location.hash.slice(1); if(TAB
 setInterval(()=>{if(tab==='rutina'){const R=LS.get('necros_rutina',{}); if(R.dia!==limaHoy())drawRut()}},60000);
 draw();
 </script>
-<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Portal del gremio Necros · Empires Reborn</p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
+<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Portal del gremio Necros · Empires Reborn · <a href="galeria.html">🖼️ Galería</a></p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
 (function(){
 var K='necros_sesion';
 function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&s.token&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}

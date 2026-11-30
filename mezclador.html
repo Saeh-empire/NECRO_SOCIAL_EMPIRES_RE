@@ -472,7 +472,7 @@ function hist(){
 $('hq').addEventListener('input',hist);
 document.addEventListener('click',e=>{const b=e.target.closest('.hsim'); if(!b)return; $('s1').value=b.dataset.a; $('s2').value=b.dataset.b; sim(); $('sim').scrollIntoView({behavior:'smooth'})});
 </script>
-<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Datos de unidades del Códice · Las mezclas registradas se guardan en la base del gremio</p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
+<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Datos de unidades del Códice · Las mezclas registradas se guardan en la base del gremio · <a href="galeria.html">🖼️ Galería</a></p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
 (function(){
 var K='necros_sesion';
 function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&s.token&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
