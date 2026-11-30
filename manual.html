@@ -106,7 +106,7 @@ section::before{left:8px}section::after{right:8px}
  .bub:before{display:none}.intro h2{font-size:24px}}
 .guard{display:none}</style></head><body>
 <div class="guard l" aria-hidden="true"><img alt=""></div><div class="guard r" aria-hidden="true"><img alt=""></div><script>(function(){var G=[["guardian_izq.webp",0,0],["guardian_der.webp",1,0],["guardian_guadana.webp",0,1],["guardian_cruzado.webp",0,1],["guardian_carnicero.webp",0,1]];var L=document.querySelector(".guard.l img"),R=document.querySelector(".guard.r img");if(!L||!R)return;function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}var cur=sh(G).slice(0,2);function put(p){L.src=p[0][0];L.style.transform=p[0][1]?"scaleX(-1)":"";R.src=p[1][0];R.style.transform=p[1][2]?"scaleX(-1)":"";}put(cur);var gs=document.querySelectorAll(".guard");function next(){var n;do{n=sh(G).slice(0,2);}while(n[0][0]===cur[0][0]&&n[1][0]===cur[1][0]);var c=0;n.forEach(function(g){var im=new Image();im.onload=im.onerror=function(){if(++c===2)swap(n);};im.src=g[0];});}function swap(n){gs.forEach(function(g){g.style.opacity="0";});setTimeout(function(){put(n);cur=n;gs.forEach(function(g){g.style.opacity="";});},1300);}if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!document.hidden)next();},25000);})();</script><header class="hd"><div class="hdin"><div class="hdl"><img class="emb" src="emblema.png" alt="Emblema del gremio Necros"><div><h1>Manual de Necros</h1><p>Empires Reborn · Cómo usar el portal</p></div></div><div class="navw" style="gap:0"><div class="navw"><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg><nav><a href="./">Inicio</a><a class="on" href="manual.html">Manual</a><a href="codice.html">Códice</a><a href="mezclador.html">Soul Mixer</a><a href="tiers.html">Tiers</a></nav><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg></div><button id="ses" class="mus" type="button">👤 Iniciar sesión</button><button id="musica" class="mus" type="button" title="Música de fondo" aria-pressed="false">🔇 Música</button></div></div></header>
-<div class="wrapp"><div class="intro"><h2>Manual del gremio</h2><p>Todo lo que necesitas saber para usar el portal de Necros.</p></div><nav class="toc"><a href="#bienvenida">Bienvenida</a><a href="#sesion">Iniciar sesión</a><a href="#codice">Códice</a><a href="#notas">Notas y rareza</a><a href="#mixer">Soul Mixer</a><a href="#combate">Daño</a><a href="#novedades">Novedades</a><a href="#reglas">Reglas</a><a href="#extras">Extras</a></nav><section class="sec" id="bienvenida">
+<div class="wrapp"><div class="intro"><h2>Manual del gremio</h2><p>Todo lo que necesitas saber para usar el portal de Necros.</p></div><nav class="toc"><a href="#bienvenida">Bienvenida</a><a href="#sesion">Iniciar sesión</a><a href="#codice">Códice</a><a href="#notas">Notas y rareza</a><a href="#mixer">Soul Mixer</a><a href="#misiones">Misiones</a><a href="#combate">Daño</a><a href="#novedades">Novedades</a><a href="#reglas">Reglas</a><a href="#extras">Extras</a></nav><section class="sec" id="bienvenida">
 <div class="g"><img src="guardian_izq.webp" alt=""><b>Necroguerrero alado</b></div>
 <div class="bub"><h3>Bienvenido a Necros</h3>
 <p>Soy uno de los guardianes de esta cripta. Con mis compañeros te vamos a explicar cómo funciona todo.</p>
@@ -177,7 +177,48 @@ Solo necesitas guardar <b>un link</b>: el de la página de <b>Inicio</b>, donde 
 <li><b>Mezclas del gremio:</b> si alguien ya la registró, verás la lista real con sus porcentajes.</li>
 <li><b>Planificador:</b> elige cualquier tropa, anota las que tienes y te da el camino más corto de mezclas, con lo que pasa si la suerte te da resultados más débiles o más fuertes. Después de cada mezcla, agrega lo que te salió y el plan se recalcula.</li>
 <li><b>Registrar una mezcla:</b> cuando hagas una en el juego, toca en el simulador los resultados que te salieron en «Probabilidades» y regístralos (los % son opcionales). ¡Así el simulador mejora para todos!</li></ol>
-<div class="tip">Desde cualquier carta del Códice puedes tocar “Cómo conseguirlo” para ir directo al plan de esa unidad.</div></div></section><section class="sec" id="combate">
+<div class="tip">Desde cualquier carta del Códice puedes tocar “Cómo conseguirlo” para ir directo al plan de esa unidad.</div></div></section><section class="sec r" id="misiones">
+<div class="g"><img src="guardian_izq.webp" alt=""><b>Necroguerrero alado</b></div>
+<div class="bub"><h3>🛡️ Misiones del gremio: cómo pasarlas</h3>
+<p>Las misiones del gremio son la forma más directa de ayudar a Necros: cada una que reclamas da <b>Blasones</b> para ti y <b>experiencia</b> para el gremio. Esto sale del propio juego.</p>
+<h4>Cómo funcionan</h4>
+<ul><li>Cada día recibes <b>10 misiones</b>: 4 fáciles, 4 medias y 2 difíciles. Nadie más del gremio tiene la misma ese día.</li>
+<li><b>Solo cuenta lo que haces después de recibirlas</b>: mira tus misiones al empezar el día y después juega.</li>
+<li>Cambian cada día a las <b>00:00</b> (hora de Perú y Colombia). La clasificación semanal se reinicia el lunes.</li>
+<li>Si te cambias de gremio, recibes misiones nuevas al día siguiente.</li></ul>
+<table><tr><th>Misión</th><th>Blasones</th><th>Exp. para el gremio</th></tr>
+<tr><td>Fácil</td><td>10</td><td>3</td></tr><tr><td>Media</td><td>20</td><td>4</td></tr><tr><td>Difícil</td><td>35</td><td>6</td></tr>
+<tr><td><b>Cofre</b> (las 10 reclamadas)</td><td>+15</td><td>+10</td></tr></table>
+<div class="tip">Haz las 10 cada día: el cofre solo se abre si reclamas todas. Un día completo son 205 Blasones para ti y 50 de experiencia para Necros.</div>
+<p>En las <b>semanas de aceleradores</b>, cada misión reclamada además te da un acelerador de la Academia: 5 min (fácil), 15 min (media) o 1 h (difícil).</p>
+<h4>Las misiones, una por una</h4>
+<p><b>📦 Recursos y aldea</b> (suelen ser las fáciles)</p>
+<ul><li><b>Recoge oro / piedra / madera / recursos X veces</b>: toca tus edificios cuando tengan algo que recoger. Cuenta cada vez que recoges, no la cantidad: muchos edificios pequeños la completan rápido.</li>
+<li><b>Recoge comida X veces de molinos o ranchos</b>: igual, pero solo de molinos y ranchos.</li>
+<li><b>Cosecha tus granjas X veces</b>: siembra y cosecha; los cultivos cortos la completan antes.</li>
+<li><b>Tala árboles / pica rocas X veces</b>: manda a tus aldeanos a talar o picar. Las que piden cientos (como «346 veces») son de las difíciles: empiézalas temprano y deja a los aldeanos trabajando.</li>
+<li><b>Mejora X edificios</b>: cualquier mejora de edificio cuenta.</li>
+<li><b>Compra en el mercado X veces</b>: cada compra cuenta, aunque sea pequeña.</li>
+<li><b>Ayuda a X vecinos</b>: visita a tus vecinos y ayúdalos.</li>
+<li><b>Caza X animales salvajes</b> y <b>Captura X cabezas de ganado</b>: busca los animales en tu pueblo y en las islas.</li></ul>
+<p><b>🪖 Entrenar</b></p>
+<ul><li><b>Entrena X unidades</b> (de cualquier tipo, de infantería, arqueros, caballería, asedio, o sanadores y monjes): entrena las <b>más baratas y rápidas</b> de ese tipo en su cuartel. No hace falta que sean buenas: solo cuentan las unidades.</li></ul>
+<p><b>⚔️ Combate</b></p>
+<ul><li><b>Derrota X × [unidad] (en [isla])</b>: ve a esa isla y derrota a esa unidad concreta. Busca la unidad en el <a href="codice.html">Códice</a> para ver su elemento y llevar tropas que le ganen.</li>
+<li><b>Derrota X enemigos en tu pueblo</b>: los enemigos que atacan tu pueblo.</li>
+<li><b>Conquista X islas</b>: con 1★ basta repetir una isla fácil que ya domines. «Con 3★» exige ganarla completa, y «de ★4 a ★6» pide islas de las difíciles: lleva tu mejor ejército.</li>
+<li><b>Lanza X hechizos</b>: usa hechizos durante los combates.</li>
+<li><b>Combate / Gana X veces en la Arena</b>: juega en la liga donde tengas mejor equipo (mira la <a href="tiers.html">Tier list</a>, pestaña Arena).</li>
+<li><b>Juega X partidas de torneo</b>: cada partida cuenta, ganes o pierdas.</li>
+<li><b>Ataca a X jugadores en el mapa</b> / <b>Espía a X jugadores</b>: desde el mapa del mundo.</li></ul>
+<p><b>🥚 Nidos y Soul Mixer</b></p>
+<ul><li><b>Avanza X paso del Nido de dragones / de monstruos / de los jinetes / del Templo</b>: haz avanzar ese nido un paso. Necesitas tener ese nido o edificio en tu pueblo.</li>
+<li><b>Mezcla X almas</b>: haz una mezcla en el Soul Mixer. Usa el <a href="mezclador.html">simulador</a> para no desperdiciar tropas.</li></ul>
+<h4>Blasones</h4>
+<ul><li>Se gastan en la <b>Tienda del gremio</b>: recursos, pociones, maná, cristales de alma y unidades. La tienda se renueva cada cierto tiempo y algunos objetos tienen límite semanal.</li>
+<li>Algunos objetos piden un nivel mínimo del gremio o de tu pueblo: cuantas más misiones hagamos entre todos, más sube Necros y más se desbloquea.</li>
+<li>Si llevas menos de 72 h en el gremio todavía no puedes comprar. Si vienes de otro gremio, tus Blasones anteriores quedan retenidos un tiempo, pero puedes usar los que ganes aquí.</li></ul>
+<div class="pend">⏳ <b>Pendiente:</b> qué hay exactamente en la tienda y a qué precio. Si nos pasas una captura de la Tienda del gremio, lo agregamos aquí.</div></div></section><section class="sec" id="combate">
 <div class="g"><img src="guardian_guadana.webp" alt=""><b>Necrosegador</b></div>
 <div class="bub"><h3>⚔️ Cómo se calcula el daño</h3>
 <p>Esto sale del código del juego actual. Sirve para entender las cartas del Códice y elegir mejor tus tropas.</p>
