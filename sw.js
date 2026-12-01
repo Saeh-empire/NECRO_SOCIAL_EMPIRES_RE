@@ -2,10 +2,10 @@
 // Páginas: primero internet (siempre lo último); la copia guardada solo si no hay conexión.
 // Imágenes: se muestran desde la copia guardada y se actualizan en segundo plano.
 // Nunca se guarda: config.js, la base del gremio (Google), la música ni nada de otros sitios.
-const V = 'necros-v1';
+const V = 'necros-v2';
 const PAGINAS = 'necros-paginas-' + V, IMAGENES = 'necros-imagenes-' + V;
 const BASE = ['./', './index.html', './manual.html', './codice.html', './mezclador.html', './tiers.html',
-  './herramientas.html', './galeria.html', './emblema.png', './icon-192.png'];
+  './herramientas.html', './galeria.html', './juego.html', './404.html', './emblema.png', './icon-192.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(PAGINAS).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));
