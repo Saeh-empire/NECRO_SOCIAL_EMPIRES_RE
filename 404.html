@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="es"><head><base href="/NECRO_SOCIAL_EMPIRES_RE/"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tumba vacía · Necros</title><meta name="robots" content="noindex,nofollow"><script src="config.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151517"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Necros"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="emblema.png"><style>
+
+.mus{font:700 13px Cinzel,serif;letter-spacing:1px;padding:8px 12px;background:#1a1a1c;color:#b3a890;border:1px solid #6b5318;cursor:pointer;margin-left:6px;align-self:flex-start;margin-top:18px}
+.mcred{font-size:12px;color:#8a7f68}.mus:hover{filter:brightness(1.25)}.mus.on{color:#e0b43a;border-color:#e0b43a;background:#2a0b0e}
+
+.guard{transition:opacity 1.2s ease;position:fixed;bottom:0;height:94vh;width:calc((100vw - 1280px)/2 + 210px);z-index:0;pointer-events:none;opacity:.92;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 14%);mask-image:linear-gradient(to top,transparent 0,#000 14%)}
+.guard img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 18px rgba(75,213,127,.25))}
+.guard.l{left:0}.guard.l img{object-position:right bottom}.guard.r{right:0}.guard.r img{object-position:left bottom}
+.hd,main,footer,.ft{position:relative;z-index:1}
+main section{background:linear-gradient(rgba(26,26,28,.6),rgba(20,20,22,.66))!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+main .card{background:linear-gradient(rgba(29,29,32,.9),rgba(18,18,20,.93))!important}
+.bar{background:rgba(21,21,23,.86)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (max-width:1500px){.guard{opacity:.6;width:36vw}}
+@media (max-width:900px){.guard{display:none}}
+#manbn{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;background:linear-gradient(#6e1016,#4a0b0f);color:#ece4d0;border-bottom:2px solid #e0b43a;padding:9px 14px;font:14px Inter,sans-serif;text-align:center}#manbn a{background:#e0b43a;color:#0d0d0e;font-weight:800;text-decoration:none;padding:5px 12px}#manbn button{cursor:pointer;background:transparent;color:#d8cfbb;border:1px solid #b3a890;padding:4px 10px;font:12px Inter,sans-serif}
+
+#sugb{position:fixed;left:14px;bottom:14px;z-index:55;cursor:pointer;background:#1a1a1c;color:#e0b43a;border:1px solid #6b5318;border-radius:20px;padding:7px 13px;font:700 13px Inter,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.5)}#sugb:hover{border-color:#e0b43a;background:#2a2214}@media(max-width:640px){#sugb span{display:none}#sugb{padding:8px 10px}}#sugm{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:61;display:flex;align-items:center;justify-content:center}#sugm[hidden]{display:none}#sugm .box{background:#121214;border:1px solid #6b5318;max-width:440px;width:calc(100% - 28px);padding:20px 22px;color:#ece4d0;font:14px Inter,sans-serif}#sugm h3{margin:0 0 6px;color:#e0b43a;font-family:Cinzel,serif}#sugm label{display:block;margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#b3a890}#sugm textarea{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece4d0;border:1px solid #6b5318;padding:9px;font:14px Inter,sans-serif;resize:vertical}#sugm .sgt{display:flex;gap:6px}#sugm .sgt button{flex:1;cursor:pointer;background:#1a1a1c;color:#b3a890;border:1px solid #6b5318;padding:6px;font:600 12px Inter,sans-serif}#sugm .sgt button.on{background:#2a2214;color:#e0b43a;border-color:#e0b43a}#sugm .sgc{text-align:right;font-size:11px;opacity:.6}#sugm .er{min-height:18px;margin-top:8px;color:#e07070;font-size:13px}#sugm .b{display:flex;gap:8px;margin-top:10px}#sugm .b button{flex:1;cursor:pointer;padding:9px;font:700 14px Inter,sans-serif;border:1px solid #e0b43a}#sugm .ok{background:#6e1016;color:#ece4d0}#sugm .no{background:transparent;color:#b3a890;border-color:#6b5318!important}#sesm{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:flex;align-items:center;justify-content:center}
+#sesm[hidden]{display:none}#sesm .box{background:#151517;border:1px solid #e0b43a;padding:22px 24px;width:min(92vw,360px);color:#e6dfcf;font-family:Inter,sans-serif}
+#sesm h3{font:700 18px Cinzel,serif;color:#e0b43a;margin:0 0 6px}#sesm p{font-size:13px;color:#b3a890;margin:0 0 14px}
+#sesm label{display:block;font-size:12px;letter-spacing:1px;color:#b3a890;margin:10px 0 4px;text-transform:uppercase}
+#sesm input{width:100%;box-sizing:border-box;padding:9px 10px;background:#0d0d0e;border:1px solid #6b5318;color:#ece4d0;font-size:15px}
+#sesm .b{display:flex;gap:8px;margin-top:16px;align-items:center}#sesm button{font:700 13px Cinzel,serif;padding:9px 14px;cursor:pointer;border:1px solid #e0b43a}
+#sesm .tabs{display:flex;gap:6px;margin:4px 0 6px}#sesm .tb{flex:1;background:#1a1a1c;color:#b3a890;border-color:#6b5318;font-size:12px}#sesm .tb.on{background:#2a2214;color:#e0b43a;border-color:#e0b43a}#sesm .ok{background:#6e1016;color:#ece4d0}#sesm .no{background:#1a1a1c;color:#b3a890;border-color:#6b5318}#sesm .er{color:#f08a7a;font-size:13px;min-height:18px;margin-top:8px}
+
+.navo,.gorro,.guirn,.embn{display:none}.embw{position:relative;display:inline-block;line-height:0}
+/* Paleta navideña sacada del emblema: rojo terciopelo, oro, nieve, hielo y acebo */
+.tema-navidad{--nr:#b0121d;--nro:#72070a;--no:#f2c14e;--nc:#efd599;--nn:#f9f6ee;--nh:#cfe3ee;--nv:#3f7a2e;--nvc:#7dbb55}
+.tema-navidad .navo{display:inline}.tema-navidad .nonav{display:none}.tema-navidad button.navo{display:inline-block}
+.tema-navidad .emb{display:none}.tema-navidad .embn{display:block;height:118px;width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7)) drop-shadow(0 0 10px rgba(242,193,78,.25))}
+.tema-navidad body{background:#0d0d0e radial-gradient(ellipse at top,#2b0c0f 0,#140d0e 45%,#0d0d0e 75%) no-repeat}
+.tema-navidad a{color:var(--no)}.tema-navidad a:hover{color:var(--nc)}
+.tema-navidad .hd{position:relative;background:linear-gradient(#1d1113,#151517);border-bottom:3px double var(--nr)}
+.tema-navidad .guirn{display:block;height:16px;background:radial-gradient(circle at 10px 6px,var(--no) 0 3px,transparent 4px) 0 0/80px 16px,radial-gradient(circle at 30px 9px,#e23b3b 0 3px,transparent 4px) 0 0/80px 16px,radial-gradient(circle at 50px 6px,var(--nvc) 0 3px,transparent 4px) 0 0/80px 16px,radial-gradient(circle at 70px 9px,var(--nn) 0 3px,transparent 4px) 0 0/80px 16px,linear-gradient(var(--nv),var(--nv)) 0 4px/100% 2px no-repeat;animation:luces 2.4s steps(2) infinite}
+@keyframes luces{50%{filter:brightness(1.6) saturate(1.3)}}
+.tema-navidad .hd h1{color:var(--no);text-shadow:0 2px 0 #3d2c06,0 0 14px rgba(176,18,29,.45)}.tema-navidad .hd p{color:var(--nc)}
+.tema-navidad .hd nav a{border-color:var(--nn);color:var(--nn)}.tema-navidad .hd nav a.on{background:var(--nr);border-color:var(--no);color:var(--nn)}
+.tema-navidad .mus{border-color:var(--nv);color:var(--nh)}.tema-navidad .mus.on{border-color:var(--no);color:var(--no);background:var(--nro)}
+.tema-navidad .pen path:first-of-type{fill:var(--nr)}.tema-navidad .pen path:last-of-type{stroke:var(--no)}
+.tema-navidad .cloth{background:var(--nro);border-top-color:var(--no)}.tema-navidad .cloth b{color:var(--no)}
+.tema-navidad section,.tema-navidad .card,.tema-navidad .box,.tema-navidad .op{border-color:#4f2420}
+.tema-navidad .card{border-top-color:var(--nr)}.tema-navidad .box h3,.tema-navidad .grp,.tema-navidad .ban{color:var(--no)}
+.tema-navidad .box h4,.tema-navidad .mg{color:var(--nvc)}
+.tema-navidad .bar button,.tema-navidad .bt.pri,.tema-navidad .htabs button.on,.tema-navidad #mix button.b,.tema-navidad #reg button.b{background:var(--nr);border-color:var(--no);color:var(--nn)}
+.tema-navidad .htabs button{border-color:#5a2a22;color:var(--nc)}
+.tema-navidad .go,.tema-navidad .uc .go{color:var(--nvc)}.tema-navidad .bar i{background:linear-gradient(90deg,var(--nv),var(--nvc))}
+.tema-navidad .img,.tema-navidad .uc .ph{background:radial-gradient(circle at 50% 62%,#2a3a2a 0,#161a18 58%,#0f1011 100%)}
+.ajus{position:relative;align-self:flex-start}.ajus>summary{list-style:none;margin-top:18px}.ajus>summary::-webkit-details-marker{display:none}
+.ajm{position:absolute;right:0;top:calc(100% + 6px);z-index:80;display:flex;flex-direction:column;gap:6px;padding:10px;min-width:190px;background:#151517;border:1px solid #6b5318;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.ajm .mus{margin:0!important;text-align:left;width:100%;box-sizing:border-box;display:block}.ajus[open]>summary{color:#e0b43a;border-color:#e0b43a}
+.hd nav details.mas{position:relative;display:inline-block}.hd nav details.mas>summary{list-style:none;cursor:pointer;font:700 15px Cinzel,serif;letter-spacing:1px;padding:10px 16px;border:1px solid #4bd57f;color:#4bd57f}.hd nav details.mas>summary.on{background:#6e1016;border-color:#e0b43a;color:#ece4d0}.tema-navidad .hd nav details.mas>summary{border-color:var(--nn);color:var(--nn)}.tema-navidad .hd nav details.mas>summary.on{background:var(--nr);border-color:var(--no)}.hd nav .masm a{white-space:nowrap}@media(min-width:601px) and (max-width:1500px){.hd nav details.mas>summary{padding:10px 12px;letter-spacing:.5px}}@media(max-width:600px){.hd nav details.mas>summary{font-size:12.5px;padding:7px 9px;letter-spacing:0}}.hd nav details.mas>summary::-webkit-details-marker{display:none}
+.hd nav .masm{position:absolute;left:0;top:calc(100% + 6px);z-index:80;display:flex;flex-direction:column;gap:6px;padding:8px;background:#151517;border:1px solid #6b5318;box-shadow:0 8px 24px rgba(0,0,0,.6);min-width:160px}
+#subir{position:fixed;right:16px;bottom:18px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid #e0b43a;background:rgba(21,21,23,.92);color:#e0b43a;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;box-shadow:0 4px 12px rgba(0,0,0,.5)}#subir.on{opacity:1;pointer-events:auto;transform:none}#subir:hover{background:#6e1016;color:#ece4d0}.tema-navidad #subir{border-color:var(--no)}
+#reloj{text-decoration:none;display:inline-block}.mus{white-space:nowrap}@media(max-width:600px){#reloj{font-size:10.5px}}
+.antor{flex:0 0 auto;align-self:flex-start;margin:0 2px;filter:drop-shadow(0 0 8px rgba(255,140,40,.55))}
+.antor .llama{transform-origin:11px 28px;animation:llama 1.1s ease-in-out infinite alternate}
+@keyframes llama{0%{transform:scale(1,1) skewX(0)}30%{transform:scale(.94,1.06) skewX(-3deg)}60%{transform:scale(1.05,.95) skewX(2deg)}100%{transform:scale(.97,1.08) skewX(-2deg)}}
+@media(max-width:600px){.antor{display:none}}
+@media(min-width:601px) and (max-width:1500px){.hd nav a{padding:10px 12px;letter-spacing:.5px}.mus{padding:8px 9px;letter-spacing:.5px}.navw{gap:8px!important}.hd nav{gap:6px}}@media(prefers-reduced-motion:reduce){.antor .llama{animation:none}}
+canvas.nieve{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media(max-width:600px){.tema-navidad .guirn{height:12px}.tema-navidad .embn{height:92px}}
+@media(max-width:700px){main section,.bar,.box,.op,.sec{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}main section{background:#18181a!important}.bar{background:#151517!important}}
+@media(max-width:600px){.hd nav{gap:6px;padding-top:6px}.hd nav a{font-size:12.5px;padding:7px 9px;letter-spacing:0}.mus{font-size:11px;padding:6px 8px;margin-top:6px;margin-left:4px}.navw{flex-wrap:wrap}.navw .pen{display:none}}
+
+.nuevo{display:inline-block;margin-left:6px;padding:1px 6px;font:800 9.5px Inter,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#151517;background:#4bd57f;border-radius:8px;vertical-align:middle;animation:nuevo 1.6s ease-in-out infinite}
+@keyframes nuevo{50%{box-shadow:0 0 8px #4bd57f}}.tema-navidad .nuevo{background:#f2c14e}
+#novm{position:fixed;inset:0;z-index:110;background:rgba(5,5,6,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.novx{position:relative;width:min(520px,96vw);max-height:88vh;overflow:auto;background:linear-gradient(#1d1d20,#121214);border:2px solid #6b5318;border-top:3px solid #e0b43a;padding:20px 22px;color:#e6dfcf;font:14.5px/1.5 Inter,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.novx h3{margin:0;font:700 22px Cinzel,serif;color:#e0b43a}.novf{color:#a99f88;font-size:13px;margin:2px 0 10px}
+.novx ul{list-style:none;margin:0;padding:0}.novx li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #2c2416}.novx li span{font-size:20px;line-height:1.2}.novx li b{color:#ece4d0}.novx a{color:#e0b43a;white-space:nowrap}
+.novok{margin-top:14px;width:100%;cursor:pointer;background:#6e1016;color:#ece4d0;border:1px solid #e0b43a;padding:10px;font:700 15px Cinzel,serif}.novc{position:absolute;top:8px;right:10px;background:none;border:0;color:#a99f88;font-size:20px;cursor:pointer}
+.novh{margin-top:8px;text-align:center;font-size:12.5px;color:#a99f88}
+.tema-navidad .novx{border-top-color:#b0121d}.tema-navidad .novok{background:#b0121d;border-color:#f2c14e}
+#aviso{max-width:1240px;margin:10px auto 0;padding:10px 40px 10px 14px;position:relative;z-index:2;border:1px solid #e0b43a;border-left:5px solid #e0b43a;background:rgba(110,16,22,.55);color:#f3ead4;font:600 14.5px/1.45 Inter,sans-serif}
+#cuenta{max-width:1240px;margin:10px auto 0;padding:9px 14px;position:relative;z-index:2;text-align:center;border:1px solid #2f6b45;background:linear-gradient(90deg,rgba(110,16,22,.6),rgba(15,58,34,.6));color:#f3ead4;font:600 15px Inter,sans-serif}#cuenta b{font:700 18px Cinzel,serif;color:#f2c14e;letter-spacing:1px;margin-left:4px}@media(max-width:700px){#cuenta{margin:8px 8px 0;font-size:13.5px}#cuenta b{font-size:16px}}
+#aviso b{color:#e0b43a}#aviso button{position:absolute;top:6px;right:8px;background:none;border:0;color:#e6dfcf;font-size:18px;cursor:pointer}
+@media(max-width:700px){#aviso{margin:8px 8px 0;font-size:13.5px}}
+
+/* ---------- Accesorios Necros ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.emb,.embn{view-transition-name:emblema}.hd h1{view-transition-name:titulo}
+/* niebla del cementerio */
+.niebla{position:fixed;left:0;right:0;bottom:0;height:26vh;pointer-events:none;z-index:1;opacity:.55;
+ background:radial-gradient(ellipse 40% 60% at 20% 100%,rgba(75,213,127,.16),transparent 70%),radial-gradient(ellipse 35% 55% at 70% 100%,rgba(120,200,150,.12),transparent 70%),radial-gradient(ellipse 30% 50% at 45% 100%,rgba(200,230,210,.08),transparent 70%);
+ background-size:200% 100%;animation:niebla 38s ease-in-out infinite alternate}
+@keyframes niebla{to{background-position:100% 0}}
+.tema-navidad .niebla{opacity:.35}
+/* ojos que brillan */
+.ojos{position:absolute;inset:0;pointer-events:none}.ojos:before,.ojos:after{content:"";position:absolute;top:56%;width:15%;height:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,40,40,.95),rgba(255,0,0,0) 70%);opacity:.35;animation:ojos 3.2s ease-in-out infinite;transition:opacity .3s}
+.ojos:before{left:31%}.ojos:after{right:31%}
+@keyframes ojos{50%{opacity:.75}}.hdl:hover .ojos:before,.hdl:hover .ojos:after{opacity:1;animation:none;filter:drop-shadow(0 0 6px red)}
+.tema-navidad .ojos{display:none}
+/* separadores de huesos */
+.ban{border-bottom:0!important;position:relative;padding-bottom:22px!important}
+.ban:after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:260px;max-width:90%;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='22' viewBox='0 0 260 22'%3E%3Cg fill='none' stroke='%236b5318' stroke-width='1.5'%3E%3Cpath d='M4 11h98M158 11h98'/%3E%3C/g%3E%3Cg fill='%23e0b43a'%3E%3Ccircle cx='4' cy='8' r='3'/%3E%3Ccircle cx='4' cy='14' r='3'/%3E%3Ccircle cx='256' cy='8' r='3'/%3E%3Ccircle cx='256' cy='14' r='3'/%3E%3Cpath d='M130 2c-7 0-11 4-11 9 0 3 2 5 4 6v3h14v-3c2-1 4-3 4-6 0-5-4-9-11-9z'/%3E%3C/g%3E%3Cg fill='%23151517'%3E%3Ccircle cx='126' cy='10' r='2.6'/%3E%3Ccircle cx='134' cy='10' r='2.6'/%3E%3Cpath d='M128.5 15h3l-1.5-2.5z'/%3E%3C/g%3E%3Cg stroke='%23e0b43a' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M104 3l16 16M120 3l-16 16M140 3l16 16M156 3l-16 16'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+/* almas */
+.alma{position:fixed;z-index:200;pointer-events:none;width:26px;height:34px;margin:-17px 0 0 -13px;background:radial-gradient(ellipse 50% 40% at 50% 38%,rgba(190,255,215,.95),rgba(75,213,127,.55) 55%,transparent 72%);border-radius:50% 50% 40% 40%;filter:drop-shadow(0 0 8px #4bd57f)}
+.alma:before,.alma:after{content:"";position:absolute;top:30%;width:4px;height:5px;border-radius:50%;background:#0f3a22}.alma:before{left:8px}.alma:after{right:8px}
+/* destello del Soul Mixer */
+@keyframes fusion{0%{box-shadow:0 0 0 0 rgba(75,213,127,.0)}25%{box-shadow:0 0 0 3px rgba(75,213,127,.9),0 0 40px 10px rgba(75,213,127,.5)}100%{box-shadow:0 0 0 0 rgba(75,213,127,0)}}
+#sres.fusion{animation:fusion 1.1s ease-out}
+/* frases de los guardianes */
+.guard img{pointer-events:auto;cursor:pointer}
+.frase{position:fixed;z-index:90;max-width:240px;padding:10px 14px;background:rgba(21,21,23,.96);border:1px solid #4bd57f;color:#e6dfcf;font:600 14px/1.4 Inter,sans-serif;box-shadow:0 0 18px rgba(75,213,127,.35);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.frase.on{opacity:1;transform:none}.frase b{display:block;font:700 13px Cinzel,serif;color:#4bd57f;margin-bottom:2px}
+/* aparición al hacer scroll (scroll-driven animations) */
+@supports (animation-timeline: view()){
+ .b3,.box,section.sec,.hc,#hist,#mix,#sim,.gs,.min1{animation:surge linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+ @keyframes surge{from{opacity:.15;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.niebla,.ojos:before,.ojos:after{animation:none}.b3,.box,section.sec,.hc,#hist,#mix,#sim,.gs,.min1{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:700px){.niebla{height:18vh;opacity:.4}}
+
+body{font:15px/1.4 Inter,system-ui,sans-serif;color:#e6dfcf;background:#0d0d0e radial-gradient(ellipse at top,#1c1c1f 0,#0d0d0e 65%) no-repeat}
+a{color:#e0b43a}a:hover{color:#f6d77a}
+.hd{background:#151517;border-bottom:3px double #6b5318;text-align:left;padding:0}
+.hdin{max-width:1280px;margin:0 auto;padding:14px 20px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.hdl{display:flex;align-items:center;gap:14px}.emb{width:88px;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.hd h1{margin:0;font:900 32px/1.05 'Cinzel Decorative',serif;color:#e0b43a;letter-spacing:2px;text-shadow:0 2px 0 #3d2c06}
+.hd p{margin:4px 0 0;font:600 13px Cinzel,serif;letter-spacing:3px;color:#c9bfa8;text-transform:uppercase}
+.navw{display:flex;align-items:flex-start;gap:12px}.hd nav{display:flex;gap:8px;flex-wrap:wrap;padding-top:18px}
+.hd nav a{font:700 15px Cinzel,serif;letter-spacing:1px;padding:10px 16px;text-decoration:none;border:1px solid #4bd57f;color:#4bd57f}
+.hd nav a.on{background:#6e1016;border-color:#e0b43a;color:#ece4d0}.hd nav a:hover{filter:brightness(1.2)}
+section{background:linear-gradient(#1a1a1c,#141416);border:2px solid #4a3c1a;border-radius:4px;box-shadow:inset 0 0 50px rgba(0,0,0,.6);position:relative}
+section::before,section::after{content:"";position:absolute;top:8px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f6d77a,#8a6514 70%)}
+section::before{left:8px}section::after{right:8px}
+.ban{background:none;border:0;border-bottom:1px dashed #6b5318;border-radius:0;box-shadow:none;font:900 26px 'Cinzel Decorative',serif;color:#e0b43a;padding:4px 24px}
+.note{color:#b3a890}.grp{font:700 20px Cinzel,serif;color:#e0b43a;border-bottom:1px solid #4a3c1a}
+.row{border-bottom:1px dashed #3a3322}.lab{font:700 16px/1.15 Cinzel,serif;color:#ece4d0}.lab small{color:#b3a890;font-family:Inter,sans-serif}
+.card{background:linear-gradient(#1d1d20,#121214);border:2px solid #4a3c1a;border-top:3px solid #e0b43a;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.card:hover{border-color:#8a6514;border-top-color:#f6d77a}
+.img{background:radial-gradient(circle at 50% 62%,#2d4034 0,#161a18 58%,#0f1011 100%);border:2px solid #8a6514}
+.card h4{font:700 14px/1.15 Cinzel,serif;color:#ece4d0}
+.tag{background:#26262a;color:#c9bfa8;border:1px solid #3a3322}
+.ab .act{background:#0f2a1c;color:#bff2d2;border:1px solid #4bd57f}.ab .pas{background:#2a2216;color:#e0b43a;border:1px solid #6b5318}
+.ab .hero{color:#4bd57f}.ab.none{color:#8a8172}
+.pw{background:linear-gradient(#2a2216,#1a1610);border:1px solid #6b5318;color:#e0b43a}.pw b{text-shadow:none}
+.st div{background:#121214;border:1px solid #3a3322}.st span{color:#9a917e}.st b{color:#ece4d0}
+.bar{background:#151517;border:2px solid #6b5318;border-radius:4px;box-shadow:0 6px 16px rgba(0,0,0,.6)}
+.bar input[type=search],.bar select,.rng input,#mix input,#mix select,#sim input,#sim select,#reg input,#reg select,#reg textarea,#nm textarea,#nm input{background:#0d0d0e;color:#ece4d0;border:1px solid #6b5318;border-radius:4px;font-family:Inter,sans-serif}
+.rng,.chk{color:#c9bfa8}#cnt{color:#e0b43a;font-family:Cinzel,serif}
+.bar button,#mix button.b,#reg button.b,#nm .send{background:#6e1016;color:#ece4d0;border:1px solid #e0b43a;border-radius:4px;font-family:Cinzel,serif}
+.none{color:#b3a890;font-family:Cinzel,serif}
+.route{background:#0f2a1c;color:#4bd57f;border:1px solid #4bd57f;border-radius:4px;font-family:Cinzel,serif}
+.nb{background:#121214;color:#c9bfa8;border:1px dashed #6b5318;border-radius:4px}.nb.has{background:#2a2216;color:#e0b43a;border:1px solid #e0b43a}
+#mix h5,#sim h5,#reg h5{font:700 16px Cinzel,serif;color:#e0b43a}
+.chip{background:#121214;border:1px solid #6b5318;color:#ece4d0}.chip b{color:#e0b43a}.chip button{color:#f08a7a}
+.out{background:#121214;border:1px solid #6b5318;border-radius:4px;color:#e6dfcf}.out .big{font:700 18px Cinzel,serif;color:#e0b43a}.out .ok{color:#4bd57f}.out .warn{color:#f08a7a}
+.cand span{background:#1d1d20;border:1px solid #3a3322;color:#e6dfcf}.cand .L{background:#3a1216;border-color:#d8323c}.cand .E{background:#33240f;border-color:#e08a3c}.cand .S{background:#132a3a;border-color:#6fb2e0}.cand b{color:#e0b43a}
+.leg,.rules,#rt th,#rsum{color:#b3a890}#reg{border-top:1px dashed #6b5318}#rt .x{color:#f08a7a}
+#nm{background:rgba(0,0,0,.75)}#nm .box{background:#1a1a1c;border:2px solid #e0b43a;border-radius:4px;color:#e6dfcf}#nm h3{font:700 20px Cinzel,serif;color:#e0b43a}#nm .sub{color:#b3a890}#nm .nt{background:#121214;border:1px solid #3a3322}#nm .nt small{color:#e0b43a}#nm .close{background:#26262a;color:#ece4d0}
+.ft{max-width:760px;margin:30px auto 0;padding:0 16px 30px;text-align:center;color:#9a917e;font-size:12px}
+.cloth{background:#6e1016;border-top:2px solid #8a6514;padding:14px 18px 24px;font:600 15px Cinzel,serif;letter-spacing:1px;color:#e6dfcf;clip-path:polygon(0 0,100% 0,100% 88%,93% 95%,86% 87%,78% 97%,70% 88%,61% 98%,52% 88%,44% 96%,35% 87%,27% 95%,18% 88%,9% 96%,0 88%)}
+.cloth b{color:#e0b43a}.ft p{margin:10px 0 0}
+@media(max-width:700px){.hd h1{font-size:23px}.emb{width:62px}.navw .pen{display:none}.hd nav{padding-top:0}}
+
+.wrapp{max-width:1100px;margin:0 auto;padding:10px 18px 40px;position:relative;z-index:1}
+.intro{text-align:center;margin:26px auto 30px;max-width:760px}
+.intro h2{font:700 30px 'Cinzel Decorative',Cinzel,serif;color:#e0b43a;margin:0 0 10px;letter-spacing:1px}
+.intro p{color:#e6dfcf;font:16px/1.6 Inter,sans-serif;margin:0}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.big3{max-width:900px;margin:10px auto 0;display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.b3{display:flex;align-items:center;gap:18px;text-decoration:none;padding:14px 20px;background:linear-gradient(rgba(26,26,28,.92),rgba(15,15,17,.95));border:2px solid #6b5318;border-left:6px solid #e0b43a;transition:transform .15s,border-color .15s}
+.b3:hover{transform:translateX(4px);border-color:#e0b43a}.b3 .pic{flex:0 0 110px;height:110px;display:flex;align-items:center;justify-content:center}.b3 .pic img{max-width:110px;max-height:110px;object-fit:contain}
+.b3 h3{margin:0 0 4px;font:700 24px Cinzel,serif;color:#e0b43a}.b3 p{margin:0;color:#d9cfb8;font:15px/1.45 Inter,sans-serif}
+.sec3{max-width:900px;margin:18px auto 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}.sec3 a{padding:8px 14px;border:1px solid #6b5318;background:rgba(21,21,23,.9);color:#e0b43a;text-decoration:none;font:700 14px Cinzel,serif}.sec3 a:hover{border-color:#e0b43a}
+.histd{max-width:900px;margin:22px auto 0;position:relative;z-index:1}.histd>summary{cursor:pointer;text-align:center;color:#a99f88;font:700 14px Cinzel,serif;padding:6px}.histd .hist{margin-top:8px}
+.tema-navidad .b3{border-left-color:#b0121d}
+@media(max-width:600px){.b3{gap:12px;padding:10px 12px}.b3 .pic{flex-basis:70px;height:80px}.b3 .pic img{max-width:70px;max-height:80px}.b3 h3{font-size:18px}.b3 p{font-size:13.5px}}
+.hist{max-width:900px;margin:34px auto 10px;padding:16px 20px;background:linear-gradient(rgba(26,26,28,.85),rgba(15,15,17,.92));border:1px solid #6b5318;border-top:3px solid #e0b43a;position:relative;z-index:1}
+.hist h2{margin:0 0 6px;font:700 22px Cinzel,serif;color:#e0b43a;text-align:center}.hlvf{font:700 14px Cinzel,serif;color:#4bd57f;margin:12px 0 4px}
+.hist ul{list-style:none;margin:0;padding:0}.hist li{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #2c2416;color:#e6dfcf;font:14.5px/1.5 Inter,sans-serif}.hist li span{font-size:18px}.hist li b{color:#ece4d0}.hist a{color:#e0b43a;white-space:nowrap}
+.tema-navidad .hist{border-top-color:#b0121d}
+.op.first{border-color:#e0b43a!important;box-shadow:0 0 18px rgba(224,180,58,.35);position:relative}.badge1{position:absolute;top:10px;left:10px;background:#e0b43a;color:#0d0d0e;font:800 12px Cinzel,serif;padding:3px 10px;white-space:nowrap;z-index:2}.op{display:flex;flex-direction:column;text-decoration:none;color:#e6dfcf;background:linear-gradient(rgba(26,26,28,.82),rgba(15,15,17,.9));
+ border:1px solid #6b5318;box-shadow:inset 0 0 0 1px rgba(224,180,58,.15);padding:18px 20px 20px;position:relative;overflow:hidden;
+ -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .15s,border-color .15s}
+.op:hover{transform:translateY(-3px);border-color:#e0b43a}
+.op .pic{height:190px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:12px;
+ background:radial-gradient(circle at 50% 70%,rgba(75,213,127,.22),transparent 65%)}
+.op .pic img{max-height:190px;max-width:100%;filter:drop-shadow(0 0 14px rgba(75,213,127,.35))}
+.op h3{font:700 22px Cinzel,serif;color:#e0b43a;margin:0 0 6px}
+.op p{font:14.5px/1.55 Inter,sans-serif;margin:0 0 14px;color:#d8cfbb;flex:1}
+.op .go{align-self:flex-start;font:700 13px Cinzel,serif;letter-spacing:1px;color:#ece4d0;background:#6e1016;border:1px solid #e0b43a;padding:8px 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 26px}
+.toc a{font:700 13px Cinzel,serif;color:#e0b43a;text-decoration:none;border:1px solid #6b5318;background:rgba(21,21,23,.85);padding:7px 12px}
+.toc a:hover{border-color:#e0b43a}
+.sec{display:flex;gap:22px;align-items:flex-start;margin:0 0 34px;scroll-margin-top:16px}
+.sec.r{flex-direction:row-reverse}
+.sec .g{flex:0 0 190px;text-align:center;position:sticky;top:12px}
+.sec .g img{width:100%;max-height:270px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(75,213,127,.3))}
+.sec .g b{display:block;font:700 13px Cinzel,serif;color:#e0b43a;margin-top:4px}
+.bub{flex:1;position:relative;background:linear-gradient(rgba(26,26,28,.9),rgba(15,15,17,.94));border:1px solid #6b5318;padding:18px 22px;
+ color:#e6dfcf;font:15px/1.65 Inter,sans-serif;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bub:before{content:"";position:absolute;top:34px;left:-11px;border:10px solid transparent;border-right-color:#6b5318;border-left:0}
+.sec.r .bub:before{left:auto;right:-11px;border-right:0;border-left:10px solid #6b5318}
+.bub h3{font:700 21px Cinzel,serif;color:#e0b43a;margin:0 0 8px}
+.bub h4{font:700 15px Cinzel,serif;color:#4bd57f;margin:14px 0 4px}
+.bub ul,.bub ol{margin:6px 0 6px 20px;padding:0}.bub li{margin:3px 0}
+.bub b{color:#ece4d0}.bub .k{color:#e0b43a;font-weight:700}
+.bub .tip{margin-top:10px;padding:8px 12px;border-left:3px solid #4bd57f;background:rgba(75,213,127,.07);font-size:14px}
+.bub .pend{margin-top:10px;padding:10px 12px;border:1px dashed #e08a3c;color:#f0c08a;font-size:14px}
+.bub table{border-collapse:collapse;margin:8px 0;font-size:14px}.bub td,.bub th{border:1px solid #4a3c1a;padding:5px 9px;text-align:left}.bub th{color:#e0b43a}
+.N{color:#6fbf5a;font-weight:700}.R{color:#a77be6;font-weight:700}.L{color:#d8323c;font-weight:700}.E{color:#e08a3c;font-weight:700}.S{color:#6fb2e0;font-weight:700}
+.btn-ex{display:inline-block;font:700 12px Cinzel,serif;border:1px solid #6b5318;background:#1a1a1c;color:#b3a890;padding:3px 8px}
+@media(max-width:760px){.sec,.sec.r{flex-direction:column;align-items:center}.sec .g{position:static;flex:0 0 auto;width:150px}
+ .bub:before{display:none}.intro h2{font-size:24px}}
+.t404{text-align:center;padding:30px 16px 10px;position:relative;z-index:2}.t404 img{max-height:280px;filter:drop-shadow(0 0 20px rgba(75,213,127,.4));animation:flota 4s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-10px)}}.t404 h2{font:900 34px "Cinzel Decorative",serif;color:#e0b43a;margin:14px 0 6px}.t404 p{color:#d9cfb8;font:16px Inter,sans-serif}.b404{display:inline-block;margin-top:14px;padding:12px 22px;background:#6e1016;border:1px solid #e0b43a;color:#ece4d0;text-decoration:none;font:700 16px Cinzel,serif}</style></head><body>
+<script>(function(){var T=[["navidad", 12, 1, 12, 31]],t='',q=(location.search.match(/[?&]tema=([a-z]+)/)||[])[1];try{if(q){if(q==='auto')sessionStorage.removeItem('necros_tema');else sessionStorage.setItem('necros_tema',q)}t=sessionStorage.getItem('necros_tema')||''}catch(e){}if(!t){var d=new Date(Date.now()-18e6),md=(d.getUTCMonth()+1)*100+d.getUTCDate();T.forEach(function(x){if(md>=x[1]*100+x[2]&&md<=x[3]*100+x[4])t=x[0]})}if(t==='necros')t='';window.NECROS_TEMA=t;if(t)document.documentElement.classList.add('tema-'+t);if(t==='navidad'){var R=/guardian_(izq|der|guadana|cruzado|carnicero)(_m)?\.webp$/,sw=function(i){var s=i.getAttribute('src');if(s&&R.test(s))i.setAttribute('src',s.replace(R,'guardian_$1_navidad$2.webp'))};new MutationObserver(function(M){M.forEach(function(m){if(m.type==='attributes'){if(m.target.tagName==='IMG')sw(m.target)}else m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==='IMG')sw(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(sw)})})}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']})}})();</script><div class="guard l" aria-hidden="true"><img alt=""></div><div class="guard r" aria-hidden="true"><img alt=""></div><script>(function(){var G=[["guardian_izq.webp",0,0],["guardian_der.webp",1,0],["guardian_guadana.webp",0,1],["guardian_cruzado.webp",0,1],["guardian_carnicero.webp",0,1]];var L=document.querySelector(".guard.l img"),R=document.querySelector(".guard.r img");if(!L||!R)return;if(window.innerWidth<=900)return;function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}var cur=sh(G).slice(0,2);function put(p){L.src=p[0][0];L.style.transform=p[0][1]?"scaleX(-1)":"";R.src=p[1][0];R.style.transform=p[1][2]?"scaleX(-1)":"";}put(cur);var gs=document.querySelectorAll(".guard");function next(){var n;do{n=sh(G).slice(0,2);}while(n[0][0]===cur[0][0]&&n[1][0]===cur[1][0]);var c=0;n.forEach(function(g){var im=new Image();im.onload=im.onerror=function(){if(++c===2)swap(n);};im.src=g[0];});}function swap(n){gs.forEach(function(g){g.style.opacity="0";});setTimeout(function(){put(n);cur=n;gs.forEach(function(g){g.style.opacity="";});},1300);}if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))setInterval(function(){if(!document.hidden)next();},25000);})();</script><header class="hd"><div class="guirn" aria-hidden="true"></div><div class="hdin"><div class="hdl"><span class="embw"><img class="embn" src="emblema_navidad.webp" alt="Emblema navideño del gremio Necros" loading="lazy"><img class="emb" src="emblema.png" alt="Emblema del gremio Necros"></span><div><h1>Gremio Necros</h1><p>Empires Reborn · Portal del gremio</p></div></div><div class="navw" style="gap:0"><div class="navw"><svg class="antor" width="22" height="78" viewBox="0 0 22 78" aria-hidden="true"><path d="M9 34h4l2 42H7z" fill="#5a3a1c" stroke="#2c1a0a"/><path d="M4 28h14l-2 8H6z" fill="#8a6514" stroke="#3d2c06"/><g class="llama"><path d="M11 2C5 12 3 18 6 24c1 3 3 4 5 4s4-1 5-4c3-6 1-12-5-22z" fill="#e0571c"/><path d="M11 10c-3 6-4 10-2 13 .6 1 1.2 1.5 2 1.5s1.4-.5 2-1.5c2-3 1-7-2-13z" fill="#ffc34d"/></g></svg><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg><nav><a href="./">Inicio</a><a href="codice.html">Códice</a><a href="mezclador.html">Soul Mixer</a><a href="herramientas.html">Mi progreso</a><details class="mas"><summary class="" style="display:inline-block">Más ▾</summary><div class="masm"><a href="manual.html">📖 Manual</a><a href="tiers.html">🏆 Tiers</a><a href="galeria.html">🖼️ Galería</a></div></details></nav><svg class="pen" width="46" height="96" viewBox="0 0 46 96" aria-hidden="true"><rect x="0" y="2" width="46" height="5" rx="2" fill="#8a6514"/><path d="M5 7h36v66l-5 5-4-7-5 9-4-6-5 10-4-8-4 7-5-6z" fill="#6e1016" stroke="#3d080c" stroke-width="1.5"/><circle cx="16" cy="40" r="3" fill="#151517"/><path d="M28 55l4 6" stroke="#151517" stroke-width="3"/><path d="M14 22h18M23 16v20" stroke="#4bd57f" stroke-width="2" opacity=".85"/></svg><svg class="antor" width="22" height="78" viewBox="0 0 22 78" aria-hidden="true"><path d="M9 34h4l2 42H7z" fill="#5a3a1c" stroke="#2c1a0a"/><path d="M4 28h14l-2 8H6z" fill="#8a6514" stroke="#3d2c06"/><g class="llama"><path d="M11 2C5 12 3 18 6 24c1 3 3 4 5 4s4-1 5-4c3-6 1-12-5-22z" fill="#e0571c"/><path d="M11 10c-3 6-4 10-2 13 .6 1 1.2 1.5 2 1.5s1.4-.5 2-1.5c2-3 1-7-2-13z" fill="#ffc34d"/></g></svg></div><button id="ses" class="mus" type="button">👤 Iniciar sesión</button><details class="ajus"><summary class="mus" title="Opciones">⚙️</summary><div class="ajm"><button id="musica" class="mus" type="button" title="Música de fondo" aria-pressed="false">🔇 Música</button><button id="nieve" class="mus navo" type="button" title="Nieve">❄️ Nieve</button><button id="brasas" class="mus nonav" type="button" title="Brasas">🔥 Brasas</button><a id="reloj" class="mus" href="herramientas.html#rutina" title="Las misiones del gremio cambian a las 00:00 (hora de Perú)">⏳ …</a><script>(function(){var r=document.getElementById("reloj");if(!r)return;function t(){var d=new Date(Date.now()-18e6),s=86400-(d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds());r.textContent="⏳ "+Math.floor(s/3600)+" h "+String(Math.floor(s%3600/60)).padStart(2,"0")+" min";r.title="Misiones nuevas del gremio en "+Math.floor(s/3600)+" h "+Math.floor(s%3600/60)+" min (00:00, hora de Perú)"}t();setInterval(t,30000)})();</script></div></details></div></div></header>
+<div class="wrapp"><div class="t404"><img loading="lazy" decoding="async" src="guardian_guadana_m.webp" alt=""><h2>Esta tumba está vacía</h2><p>Buscaste algo que no existe… o que ya se lo llevaron los muertos.</p><a class="b404" href="./">⬅ Volver a la cripta</a></div></div>
+<footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Portal del gremio Necros · Empires Reborn · <a href="galeria.html">🖼️ Galería</a></p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
+(function(){
+var K='necros_sesion';
+function get(){try{var s=JSON.parse(localStorage.getItem(K)||'null');return s&&s.usuario&&s.token&&String(s.gremio).toUpperCase()==='NECROS'?s:null}catch(e){return null}}
+function set(s){try{if(s)localStorage.setItem(K,JSON.stringify(s));else localStorage.removeItem(K)}catch(e){};paint();document.dispatchEvent(new CustomEvent('necros-sesion',{detail:s}))}
+var btn=document.getElementById('ses');
+function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para ver y registrar las mezclas del gremio'}
+var m=document.createElement('div');m.id='sesm';m.hidden=true;
+m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Primera vez: clave del gremio</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="La encuentras en el chat de Necros"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Tu PIN queda guardado: la próxima vez solo necesitas tu nombre y tu PIN. No uses el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
+document.body.appendChild(m);
+function $s(i){return document.getElementById(i)}
+function open(msg){m.hidden=false;$s('sese').textContent=msg||'';$s('sesk').value='';setTimeout(function(){$s('sesu').focus()},30)}
+function close(){m.hidden=true}
+$s('sesc').onclick=close;m.addEventListener('click',function(e){if(e.target===m)close()});
+$s('sesk').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+$s('sesu').addEventListener('input',function(){$s('sesr').hidden=true});
+function devId(){var k='necros_dev',v=null;try{v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v)}}catch(e){v='sin-id'}return v}
+var ocupado=false;
+function enter(){if(ocupado)return;var u=$s('sesu').value.trim(),k=$s('sesk').value.trim(),g=$s('sesg').value.trim(),er=$s('sese'),api=(window.API_URL||'').trim();
+ if(!api){er.textContent='No hay conexión con la base del gremio.';return}
+ if(!u){er.textContent='Los guardianes necesitan tu nombre de batalla.';return}
+ if(!/^\d{4,6}$/.test(k)){er.textContent='El PIN debe tener de 4 a 6 números.';return}
+ if(!$s('sesr').hidden&&!g){er.textContent='Escribe la clave del gremio.';$s('sesg').focus();return}
+ ocupado=true;er.style.color='#b3a890';er.textContent='Abriendo la cripta…';
+ fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'login',usuario:u,clave:k,gremio_clave:$s('sesr').hidden?'':g,disp:devId(),equipo:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'})})
+ .then(function(r){return r.json()}).then(function(d){ocupado=false;er.style.color='';
+  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=was?'Es tu primera vez: escribe la clave del gremio y vuelve a tocar Entrar.':(d.error||'');setTimeout(function(){$s('sesg').focus()},30);return}
+   er.textContent=(d&&d.error)||'No se pudo. Inténtalo de nuevo.';return}
+  $s('sesg').value='';$s('sesr').hidden=true;set({gremio:'NECROS',usuario:d.usuario,token:d.token});close()})
+ .catch(function(){ocupado=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}
+$s('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
+window.necrosToken=function(){var s=get();return s?s.token:''};
+window.necrosURL=function(a,extra){var s=get();return a+(a.indexOf('?')<0?'?':'&')+(extra?extra+'&':'')+'t='+encodeURIComponent(s?s.token:'')};
+var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con Saeh.'};
+window.necrosAuthFail=function(d){if(!d||!d.auth||!get())return false;set(null);open(MOT[d.auth]||'Vuelve a iniciar sesión.');return true};
+if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)')){try{fetch((window.API_URL||'').trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'salir',t:s.token}),keepalive:true}).catch(function(){})}catch(e){}set(null)}}else open()});
+function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}
+function visita(s){var api=(window.API_URL||'').trim();if(!api)return;var pg=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index',k='necros_v_'+pg+(s?'_'+s.usuario:'');try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}
+ try{fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s?s.token:'',tipo:'visita',gremio:'NECROS',jugador:s?s.usuario:anonId(),pagina:pg,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'}),keepalive:true}).catch(function(){})}catch(e){}}
+document.addEventListener('necros-sesion',function(e){if(e.detail)visita(e.detail)});
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function apiU(){return (window.API_URL||'').trim()}
+function perfilPush(){var s=get(),a=apiU();if(!s||!a)return;try{fetch(a,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s.token,tipo:'perfil',gremio:'NECROS',jugador:s.usuario,tropas:ls('codice_leg')||'[]',pesos:ls('necros_pesos')||'{}'}),keepalive:true}).catch(function(){})}catch(e){}}
+var ptm;window.necrosPerfilCambio=function(){ls('necros_perfil_t',String(Date.now()));var s=get();if(s)ls('necros_perfil_de',s.usuario);clearTimeout(ptm);ptm=setTimeout(perfilPush,1200)};
+var pulled=false;
+function perfilPull(s){var a=apiU();if(!s||!a||pulled)return;pulled=true;
+ fetch(window.necrosURL(a,'perfil=1')).then(function(r){return r.json()}).then(function(d){if(window.necrosAuthFail(d))return;if(!d||!d.ok)return;
+  var lt=+(ls('necros_perfil_t')||0),de=ls('necros_perfil_de')||'',mismo=de.toLowerCase()===s.usuario.toLowerCase();
+  if(d.existe&&(!mismo||(d.t||0)>=lt)){ls('codice_leg',d.tropas||'[]');ls('necros_pesos',d.pesos&&d.pesos!=='{}'?d.pesos:null);ls('necros_perfil_t',String(d.t||Date.now()));ls('necros_perfil_de',s.usuario);document.dispatchEvent(new CustomEvent('necros-perfil'))}
+  else if(!d.existe&&de&&!mismo){ls('codice_leg','[]');ls('necros_pesos',null);ls('necros_perfil_de',s.usuario);ls('necros_perfil_t','0');document.dispatchEvent(new CustomEvent('necros-perfil'))}
+  else{ls('necros_perfil_de',s.usuario);if(!d.existe||lt>(d.t||0))perfilPush()}
+ }).catch(function(){pulled=false})}
+document.addEventListener('necros-sesion',function(e){if(e.detail){pulled=false;perfilPull(e.detail)}});
+setTimeout(function(){var s=get();if(s)perfilPull(s)},300);
+
+(function(){var b=document.createElement('button');b.type='button';b.id='sugb';b.title='Buzón de sugerencias';b.innerHTML='💡 <span>Sugerencias</span>';document.body.appendChild(b);
+ var w=document.createElement('div');w.id='sugm';w.hidden=true;w.innerHTML='<div class="box"><h3>💡 Buzón de sugerencias</h3><p>¿Una idea para el portal o el gremio, algo que no funciona o que te gustaría ver? Escríbelo aquí: le llega a Saeh.</p><label>Tipo</label><div class="sgt"><button type="button" data-t="Idea" class="on">💡 Idea</button><button type="button" data-t="Problema">🛠️ Problema</button><button type="button" data-t="Otro">💬 Otro</button></div><label>Tu sugerencia</label><textarea id="sugx" maxlength="1000" rows="5" placeholder="Por ejemplo: estaría genial que el Códice…"></textarea><div class="sgc"><span id="sugn">0</span>/1000</div><p id="sugw" style="font-size:12px;opacity:.75;margin:6px 0 0"></p><div class="er" id="suge"></div><div class="b"><button class="ok" id="sugo">Enviar</button><button class="no" id="sugc">Cerrar</button></div></div>';
+ document.body.appendChild(w);var tp='Idea',$=function(i){return document.getElementById(i)};
+ [].forEach.call(w.querySelectorAll('.sgt button'),function(x){x.onclick=function(){tp=x.dataset.t;[].forEach.call(w.querySelectorAll('.sgt button'),function(y){y.classList.toggle('on',y===x)})}});
+ $('sugx').addEventListener('input',function(){$('sugn').textContent=this.value.length});
+ function cerrar(){w.hidden=true}
+ b.onclick=function(){var s=get();$('sugw').textContent=s?'Se enviará con tu nombre: '+s.usuario+'.':'Se enviará como '+anonId()+'. Si inicias sesión, irá con tu nombre.';$('suge').textContent='';$('suge').style.color='';w.hidden=false;setTimeout(function(){$('sugx').focus()},30)};
+ $('sugc').onclick=cerrar;w.addEventListener('click',function(e){if(e.target===w)cerrar()});w.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar()});
+ var env=false;$('sugo').onclick=function(){if(env)return;var x=$('sugx').value.trim(),er=$('suge'),api=(window.API_URL||'').trim(),s=get();
+  if(x.length<5){er.textContent='Escribe un poco más.';return}if(!api){er.textContent='No hay conexión con la base del gremio.';return}
+  env=true;er.style.color='#b3a890';er.textContent='Enviando…';
+  fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:s?s.token:'',tipo:'sugerencia',jugador:s?s.usuario:anonId(),clase:tp,pagina:(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index',texto:x})})
+  .then(function(r){return r.json()}).then(function(d){env=false;if(!d||!d.ok){er.style.color='';er.textContent=(d&&d.error)||'No se pudo enviar. Inténtalo de nuevo.';return}
+   er.style.color='#7fd99a';er.textContent='¡Gracias! Tu sugerencia llegó a Saeh.';$('sugx').value='';$('sugn').textContent='0';setTimeout(cerrar,1600)})
+  .catch(function(){env=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}})();
+window.necrosSesion=get;window.necrosLogin=open;paint();document.dispatchEvent(new CustomEvent('necros-sesion',{detail:get()}));
+setTimeout(function(){if(!get())visita(null)},1500);
+(function(){var pg=(location.pathname.split('/').pop()||'index.html');var leido=false;try{leido=localStorage.getItem('necros_manual')==='1';if(pg==='manual.html'){localStorage.setItem('necros_manual','1');leido=true}}catch(e){}
+ if(true)return;var bn=document.createElement('div');bn.id='manbn';bn.innerHTML='📜 <b>¿Primera vez aquí?</b> Lee el <b>Manual</b> antes de empezar: las reglas de Necros y cómo se usa todo. <a href="manual.html">Leer el manual</a><button type="button" title="Ya lo leí">Ya lo leí ✕</button>';
+ bn.querySelector('button').onclick=function(){try{localStorage.setItem('necros_manual','1')}catch(e){}bn.remove()};document.body.insertBefore(bn,document.body.firstChild)})();
+var visto=false;try{visto=sessionStorage.getItem('necros_popup')==='1';sessionStorage.setItem('necros_popup','1')}catch(e){}
+
+})();
+</script><script>
+(function(){
+var btn=document.getElementById('musica');if(!btn)return;
+var AC=window.AudioContext||window.webkitAudioContext;if(!AC){btn.style.display='none';return;}
+var ctx=null,master=null,verb=null,on=false,loopT=null,nextStart=0,BPM=72,B=60/BPM,LOOP=64;
+function pref(v){try{if(v===undefined)return localStorage.getItem('necros_musica');localStorage.setItem('necros_musica',v);}catch(e){return null;}}
+function hz(m){return 440*Math.pow(2,(m-69)/12);}
+function mkVerb(){var len=ctx.sampleRate*3,b=ctx.createBuffer(2,len,ctx.sampleRate);for(var c=0;c<2;c++){var d=b.getChannelData(c);for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}var cv=ctx.createConvolver();cv.buffer=b;var g=ctx.createGain();g.gain.value=.35;cv.connect(g);g.connect(master);return cv;}
+function out(n,dry){n.connect(master);if(dry!==true)n.connect(verb);}
+function drum(t,v){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(38,t+.35);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.9*v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g);out(g);o.start(t);o.stop(t+1);
+ var n=ctx.createBufferSource(),nb=ctx.createBuffer(1,ctx.sampleRate*.25,ctx.sampleRate),d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=nb;var f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=900;var ng=ctx.createGain();ng.gain.setValueAtTime(.25*v,t);ng.gain.exponentialRampToValueAtTime(.001,t+.2);n.connect(f);f.connect(ng);out(ng);n.start(t);}
+function pad(t,notes,dur){notes.forEach(function(m){[-6,6].forEach(function(dt){var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.value=hz(m);o.detune.value=dt;f.type='lowpass';f.frequency.value=700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+1.2);g.gain.setValueAtTime(.035,t+dur-.8);g.gain.linearRampToValueAtTime(0,t+dur+.4);o.connect(f);f.connect(g);out(g);o.start(t);o.stop(t+dur+.5);});});}
+function horn(t,m,dur,v){var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter(),l=ctx.createOscillator(),lg=ctx.createGain();o.type='sawtooth';o2.type='square';o.frequency.value=hz(m);o2.frequency.value=hz(m-12);l.frequency.value=5;lg.gain.value=4;l.connect(lg);lg.connect(o.detune);f.type='lowpass';f.Q.value=2;f.frequency.setValueAtTime(400,t);f.frequency.linearRampToValueAtTime(1500,t+.12);f.frequency.linearRampToValueAtTime(900,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12*v,t+.08);g.gain.setValueAtTime(.1*v,t+dur*.8);g.gain.linearRampToValueAtTime(0,t+dur+.05);o.connect(f);o2.connect(f);f.connect(g);out(g);[o,o2,l].forEach(function(x){x.start(t);x.stop(t+dur+.1);});}
+function bell(t,m){[1,2.76,5.4].forEach(function(r,k){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz(m)*r;g.gain.setValueAtTime(.08/(k+1),t);g.gain.exponentialRampToValueAtTime(.0008,t+4);o.connect(g);out(g);o.start(t);o.stop(t+4.2);});}
+function drone(t,dur){[38,45].forEach(function(m){var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter(),l=ctx.createOscillator(),lg=ctx.createGain();o.type='sawtooth';o.frequency.value=hz(m);f.type='lowpass';f.frequency.value=260;l.frequency.value=.07;lg.gain.value=120;l.connect(lg);lg.connect(f.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+3);g.gain.setValueAtTime(.06,t+dur-2);g.gain.linearRampToValueAtTime(0,t+dur+1);o.connect(f);f.connect(g);out(g);[o,l].forEach(function(x){x.start(t);x.stop(t+dur+1.2);});});}
+var CH=[[50,57,62,65],[46,53,58,62],[43,55,58,62],[45,52,57,61]];
+var A=[[62,2],[65,1],[64,1],[62,2],[57,2],[58,3],[57,1],[55,2],[57,2]];
+var Bm=[[62,2],[65,2],[67,1],[69,1],[70,2],[69,2],[67,1],[65,1],[64,2],[61,2]];
+var DR=[[0,1],[2,.6],[2.5,.4],[3,.8]],FILL=[[0,1],[1,.6],[1.5,.6],[2,.8],[2.5,.7],[3,1],[3.5,.9]];
+function phrase(t,mel,oct,v){var b=0;mel.forEach(function(n){horn(t+b*B,n[0]+oct,n[1]*B*.95,v);b+=n[1];});}
+function loop(t){drone(t,LOOP*B);for(var p=0;p<4;p++){var tp=t+p*16*B;bell(tp,74);for(var bar=0;bar<4;bar++){var tb=tp+bar*4*B;pad(tb,CH[bar],4*B);var pat=(bar==3&&p%2==1)?FILL:DR;pat.forEach(function(d){drum(tb+d[0]*B,d[1]*(p==0?.6:1));});}
+ if(p==1)phrase(tp,A,0,.8);if(p==2)phrase(tp,Bm,0,1);if(p==3){phrase(tp,A,0,1);phrase(tp,A,-12,.5);}}}
+function sched(){if(!on)return;loop(nextStart);nextStart+=LOOP*B;loopT=setTimeout(sched,(nextStart-ctx.currentTime-4)*1000);}
+function sStart(){if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);verb=mkVerb();}
+ ctx.resume();on=true;master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(.32,ctx.currentTime+2);
+ if(nextStart<ctx.currentTime+.1){nextStart=ctx.currentTime+.15;sched();}}
+function sStop(){on=false;clearTimeout(loopT);if(ctx){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(master.gain.value,ctx.currentTime);master.gain.linearRampToValueAtTime(0,ctx.currentTime+.8);setTimeout(function(){if(!on){ctx.suspend();nextStart=0;}},900);}}
+
+var au=new Audio(),useFile=true,fadeT=null,playing=false;au.src=(window.NECROS_TEMA==='navidad'&&true)?'musica_navidad.mp3':'musica.mp3';au.loop=true;au.preload='none';au.volume=0;
+function fade(to,ms,done){clearInterval(fadeT);var from=au.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);au.volume=from+(to-from)*k;if(k>=1){clearInterval(fadeT);if(done)done();}},50);}
+au.addEventListener('error',function(){if(useFile){useFile=false;if(playing)sStart();}});
+function ui(v){playing=v;btn.textContent=v?'🔊 Música':'🔇 Música';btn.classList.toggle('on',v);btn.setAttribute('aria-pressed',v?'true':'false');}
+function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
+function seek(){var t=parseFloat(ss('necros_mt'));if(t>0){var go=function(){try{au.currentTime=t%(au.duration||1e9);}catch(e){}};if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true});}}
+function start(resume,blocked){ui(true);if(!useFile){sStart();return;}if(resume){au.preload='auto';seek();}var p=au.play();if(p&&p.then)p.then(function(){fade(.45,resume?700:2000);}).catch(function(e){if(e&&e.name==='NotAllowedError'){ui(false);if(blocked)blocked();return;}useFile=false;sStart();});else fade(.45,2000);}
+window.addEventListener('pagehide',function(){if(playing&&useFile)ss('necros_mt',String(au.currentTime));});
+function stop(){ui(false);if(useFile)fade(0,800,function(){if(!playing)au.pause();});else sStop();}
+btn.addEventListener('click',function(e){e.stopPropagation();if(playing){stop();pref('0');}else{start();pref('1');}});
+if(pref()==='1'){start(true,function(){var first=function(){document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);if(!playing)start(true);};document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);btn.textContent='🔈 Música (toca la página)';});}
+})();
+</script><script>(function(){if(window.NECROS_TEMA!=='navidad')return;var b=document.getElementById('nieve');
+function pref(v){try{if(v===undefined)return localStorage.getItem('necros_nieve');localStorage.setItem('necros_nieve',v)}catch(e){}}
+var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,on=(pref()==='1'||(pref()===null&&innerWidth>700))&&!red,c,x,F=[],raf;
+function size(){c.width=innerWidth;c.height=innerHeight}
+function go(){if(!c){c=document.createElement('canvas');c.className='nieve';document.body.appendChild(c);x=c.getContext('2d');size();addEventListener('resize',size);
+ var n=innerWidth<700?35:80;for(var i=0;i<n;i++)F.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.6,s:Math.random()*.6+.25,w:Math.random()*6})}
+ c.style.display='';(function f(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(244,241,232,.75)';F.forEach(function(p){p.y+=p.s;p.w+=.01;p.x+=Math.sin(p.w)*.35;if(p.y>c.height){p.y=-4;p.x=Math.random()*c.width}x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});raf=requestAnimationFrame(f)})()}
+function stop(){cancelAnimationFrame(raf);if(c)c.style.display='none'}
+function ui(){if(b){b.classList.toggle('on',on);b.textContent=on?'❄️ Nieve':'❄️ Sin nieve'}}
+if(b)b.addEventListener('click',function(){on=!on;pref(on?'1':'0');on?go():stop();ui()});
+ui();if(on)go()})();</script><script>(function(){if(window.NECROS_TEMA)return;var b=document.getElementById('brasas');
+function pref(v){try{if(v===undefined)return localStorage.getItem('necros_brasas');localStorage.setItem('necros_brasas',v)}catch(e){}}
+var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,on=(pref()==='1'||(pref()===null&&innerWidth>700))&&!red,c,x,F=[],raf;
+function size(){c.width=innerWidth;c.height=innerHeight}
+function nueva(p,y0){p.x=Math.random()*c.width;p.y=y0!==undefined?y0:c.height+10;p.r=Math.random()*1.8+.6;p.s=Math.random()*.7+.3;p.w=Math.random()*6;p.v=Math.random()*.004+.002;p.a=1;p.h=Math.random()<.3?50:Math.random()*25+10}
+function go(){if(!c){c=document.createElement('canvas');c.className='nieve';document.body.appendChild(c);x=c.getContext('2d');size();addEventListener('resize',size);
+ var n=innerWidth<700?20:42;for(var i=0;i<n;i++){var p={};nueva(p,Math.random()*innerHeight);F.push(p)}}
+ c.style.display='';(function f(){x.clearRect(0,0,c.width,c.height);F.forEach(function(p){p.y-=p.s;p.w+=.02;p.x+=Math.sin(p.w)*.4;p.a-=p.v;if(p.y<-10||p.a<=0)nueva(p);
+  x.globalAlpha=Math.max(0,p.a)*.85;x.fillStyle='hsl('+p.h+',95%,'+(55+p.r*8)+'%)';x.shadowColor='rgba(255,120,30,.9)';x.shadowBlur=6;x.beginPath();x.arc(p.x,p.y,p.r,0,6.3);x.fill()});x.globalAlpha=1;raf=requestAnimationFrame(f)})()}
+function stop(){cancelAnimationFrame(raf);if(c)c.style.display='none'}
+function ui(){if(b){b.classList.toggle('on',on);b.textContent=on?'🔥 Brasas':'🔥 Sin brasas'}}
+if(b)b.addEventListener('click',function(){on=!on;pref(on?'1':'0');on?go():stop();ui()});
+ui();if(on)go()})();</script><button id="subir" type="button" aria-label="Subir al inicio" title="Subir">⬆</button><script>(function(){var b=document.getElementById("subir");if(!b)return;var f=function(){b.classList.toggle("on",scrollY>1200)};addEventListener("scroll",f,{passive:true});f();b.onclick=function(){scrollTo({top:0,behavior:"smooth"})}})();</script><script>(function(){var N=[["2026-11-30", "30 de noviembre de 2026", [["📲", "El portal se instala como <b>app</b> en tu celular o PC", "manual.html#app"], ["📈", "<b>Mi progreso</b>: rutina diaria, buscador de misiones, qué comprar en la tienda, armador de Arena y tu plan", "herramientas.html"], ["🛡️", "<b>Guía de misiones del gremio</b> y la Tienda del gremio con precios", "manual.html#misiones"], ["🖼️", "<b>Galería</b>: emblemas, guardianes y música de Necros", "galeria.html"], ["✨", "<b>Códice</b>: toca una unidad para verla en grande con sus animaciones; más rápido en el celular", "codice.html"], ["🎄", "Todo diciembre el portal es navideño, con nuestro himno <b>«Noche de Necros»</b>", ""]]], ["2026-11-29", "29 de noviembre de 2026", [["🔐", "Acceso de miembros con <b>nombre y PIN</b> para cuidar las mezclas de Necros", "manual.html#sesion"], ["💡", "<b>Buzón de sugerencias</b> en todas las páginas", ""]]]],NU=[["herramientas.html", "2026-11-30"], ["galeria.html", "2026-11-30"], ["manual.html#app", "2026-11-30"]];var pg=(location.pathname.split('/').pop()||'index.html');function g(k){try{return localStorage.getItem(k)}catch(e){return null}}function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var hoy=new Date(Date.now()-18e6).toISOString().slice(0,10),dias=function(d){return (Date.parse(hoy)-Date.parse(d))/864e5};
+// etiquetas Nuevo
+st('necros_visto_'+pg,'1');if(pg==='manual.html'&&location.hash==='#app')st('necros_visto_manual.html#app','1');
+NU.forEach(function(x){var u=x[0],d=x[1];if(dias(d)>21||g('necros_visto_'+u))return;var sel=u.indexOf('#')>0?(pg===u.split('#')[0]?'a[href="#'+u.split('#')[1]+'"]':'a[href="'+u+'"]'):'a[href="'+u+'"]';
+ document.querySelectorAll(sel).forEach(function(a){if(a.querySelector('.nuevo')||a.closest('#historial,#novm,#aviso'))return;var b=document.createElement('span');b.className='nuevo';b.textContent='Nuevo';a.appendChild(b);a.addEventListener('click',function(){st('necros_visto_'+u,'1')})})});
+// ventana de novedades: una vez por actualización; a quien entra por primera vez no se le muestra
+var ult=N[0][0],visto=g('necros_nov_visto');if(visto===ult)return;
+var nuevo=!visto&&!g('necros_manual')&&!(window.necrosSesion&&necrosSesion());if(nuevo){st('necros_nov_visto',ult);return}
+function abrir(){if(document.querySelector('#sesm:not([hidden])')){setTimeout(abrir,1500);return}
+ var m=document.createElement('div');m.id='novm';m.innerHTML='<div class="novx"><button class="novc" aria-label="Cerrar">✕</button><h3>⚡ Novedades del portal</h3><div class="novf">'+N[0][1]+'</div><ul>'+N[0][2].map(function(i){return '<li><span>'+i[0]+'</span><div>'+i[1]+(i[2]?' <a href="'+i[2]+'">Ver →</a>':'')+'</div></li>'}).join('')+'</ul><button class="novok">¡Entendido!</button><div class="novh">Todas las novedades, en el <a href="index.html#historial">Inicio</a>.</div></div>';
+ document.body.appendChild(m);var cerrar=function(){st('necros_nov_visto',ult);m.remove()};m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.novc,.novok,a'))cerrar()})}
+setTimeout(abrir,1200)})();</script><script>(function(){var API=(window.API_URL||'').trim();if(!API||!window.necrosSesion)return;
+function pinta(t){var o=document.getElementById('aviso');if(o)o.remove();if(!t)return;var c=null;try{c=localStorage.getItem('necros_aviso_cerrado')}catch(e){}if(c===t)return;
+ var d=document.createElement('div');d.id='aviso';d.setAttribute('role','status');d.innerHTML='📣 <b>Aviso del gremio:</b> ';d.appendChild(document.createTextNode(t));var b=document.createElement('button');b.textContent='✕';b.title='Cerrar';
+ b.onclick=function(){try{localStorage.setItem('necros_aviso_cerrado',t)}catch(e){}d.remove()};d.appendChild(b);var h=document.querySelector('header.hd');h?h.after(d):document.body.insertBefore(d,document.body.firstChild)}
+function carga(){if(!necrosSesion()){pinta('');return}var k='necros_aviso',c=null;try{c=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}
+ if(c&&Date.now()-c.t<300000){pinta(c.v);return}
+ fetch(necrosURL(API,'aviso=1')).then(function(r){return r.json()}).then(function(d){var v=(d&&d.ok&&d.aviso)?String(d.aviso).trim():'';try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v}))}catch(e){}pinta(v)}).catch(function(){})}
+document.addEventListener('necros-sesion',carga);carga()})();</script><script>(function(){if(window.NECROS_TEMA)return;var T=[["navidad", 12, 1, 12, 31]];var ahora=Date.now(),L=new Date(ahora-18e6),y=L.getUTCFullYear(),fin=null,tema='';T.forEach(function(x){var t=Date.UTC(y,x[1]-1,x[2])+18e6;if(t<ahora)t=Date.UTC(y+1,x[1]-1,x[2])+18e6;if(t-ahora<3*864e5&&(!fin||t<fin)){fin=t;tema=x[0]}});if(!fin)return;
+var N={navidad:'🎄 La Navidad llega a la cripta en'},d=document.createElement('div');d.id='cuenta';
+var h=document.querySelector('header.hd');h?h.after(d):document.body.insertBefore(d,document.body.firstChild);
+function p2(n){return String(n).padStart(2,'0')}
+(function t(){var s=Math.max(0,Math.round((fin-Date.now())/1000));d.innerHTML=(N[tema]||'Nueva temporada en')+' <b>'+(s>=86400?Math.floor(s/86400)+' d ':'')+p2(Math.floor(s%86400/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)+'</b>';
+ if(s<=0){d.innerHTML='🎄 ¡Ya es Navidad en la cripta! Recargando…';setTimeout(function(){location.reload()},1500);return}setTimeout(t,1000)})()})();</script><script>(function(){var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var n=document.createElement('div');n.className='niebla';n.setAttribute('aria-hidden','true');document.body.appendChild(n);
+var e=document.querySelector('.embw');if(e){var o=document.createElement('span');o.className='ojos';e.appendChild(o)}
+// almas al agregar tropas
+function alma(x,y){if(red||!document.body.animate)return;var a=document.createElement('div');a.className='alma';a.style.left=x+'px';a.style.top=y+'px';document.body.appendChild(a);
+ a.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:'translate(0,-20px) scale(1)',opacity:1,offset:.2},{transform:'translate('+(Math.random()*40-20)+'px,-120px) scale(.8)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=function(){a.remove()}}
+document.addEventListener('click',function(ev){var t=ev.target.closest('.hv:not(.on),.hv .hm,[data-add],#addb');if(t)alma(ev.clientX,ev.clientY)},true);
+// destello en el Soul Mixer
+var r=document.getElementById('sres');if(r&&window.MutationObserver){var last='';new MutationObserver(function(){var k=(r.querySelector('h4,b')||{}).textContent||'';if(k&&k!==last&&r.querySelector('.cand')){last=k;r.classList.remove('fusion');void r.offsetWidth;r.classList.add('fusion')}}).observe(r,{childList:true})}
+// frases de los guardianes
+var F={'guardian_izq':['Necroguerrero alado','Desde lo alto veo todo el campo: elige bien a quién mezclas.','Haz tus 10 misiones, nigromante. El gremio lo nota.'],
+ 'guardian_der':['Necroseñor oscuro','La cripta no olvida a sus muertos… ni a sus mezclas.','Un buen equipo de Arena empieza por saber qué tropas tienes.'],
+ 'guardian_guadana':['Necrosegador','Toda tropa tiene su hora. Revisa el Códice antes de pelear.','La guadaña no espera: el reinicio llega a las 00:00.'],
+ 'guardian_cruzado':['Necropaladín','Ninguno de Necros pelea solo.','Los Blasones se ganan con constancia, no con suerte.'],
+ 'guardian_carnicero':['Necromonstruo tiburón','¿Hambre de poder? Mira qué te conviene en la Tienda.','Dos almas entran, una sale… más fuerte.']};
+var fr=document.createElement('div');fr.className='frase';document.body.appendChild(fr);var tm;
+document.addEventListener('click',function(ev){var im=ev.target.closest('.guard img');if(!im)return;var k=(im.getAttribute('src')||'').match(/guardian_(izq|der|guadana|cruzado|carnicero)/);if(!k)return;var d=F['guardian_'+k[1]];
+ fr.innerHTML='<b>'+d[0]+'</b>'+d[1+(Math.random()*(d.length-1)|0)];var rc=im.getBoundingClientRect(),izq=rc.left<innerWidth/2;fr.style.top=Math.max(80,rc.top+rc.height*.25)+'px';fr.style.left=izq?(Math.min(rc.right-60,innerWidth-260))+'px':'';fr.style.right=izq?'':(Math.min(innerWidth-rc.left-60,innerWidth-260))+'px';
+ fr.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){fr.classList.remove('on')},4200)});
+})();</script><script>document.addEventListener("click",function(e){document.querySelectorAll("details.ajus[open],details.mas[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script>
+</body></html>

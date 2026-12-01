@@ -76,6 +76,42 @@ canvas.nieve{position:fixed;inset:0;pointer-events:none;z-index:50}
 #aviso b{color:#e0b43a}#aviso button{position:absolute;top:6px;right:8px;background:none;border:0;color:#e6dfcf;font-size:18px;cursor:pointer}
 @media(max-width:700px){#aviso{margin:8px 8px 0;font-size:13.5px}}
 
+/* ---------- Accesorios Necros ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+.emb,.embn{view-transition-name:emblema}.hd h1{view-transition-name:titulo}
+/* niebla del cementerio */
+.niebla{position:fixed;left:0;right:0;bottom:0;height:26vh;pointer-events:none;z-index:1;opacity:.55;
+ background:radial-gradient(ellipse 40% 60% at 20% 100%,rgba(75,213,127,.16),transparent 70%),radial-gradient(ellipse 35% 55% at 70% 100%,rgba(120,200,150,.12),transparent 70%),radial-gradient(ellipse 30% 50% at 45% 100%,rgba(200,230,210,.08),transparent 70%);
+ background-size:200% 100%;animation:niebla 38s ease-in-out infinite alternate}
+@keyframes niebla{to{background-position:100% 0}}
+.tema-navidad .niebla{opacity:.35}
+/* ojos que brillan */
+.ojos{position:absolute;inset:0;pointer-events:none}.ojos:before,.ojos:after{content:"";position:absolute;top:56%;width:15%;height:12%;border-radius:50%;background:radial-gradient(circle,rgba(255,40,40,.95),rgba(255,0,0,0) 70%);opacity:.35;animation:ojos 3.2s ease-in-out infinite;transition:opacity .3s}
+.ojos:before{left:31%}.ojos:after{right:31%}
+@keyframes ojos{50%{opacity:.75}}.hdl:hover .ojos:before,.hdl:hover .ojos:after{opacity:1;animation:none;filter:drop-shadow(0 0 6px red)}
+.tema-navidad .ojos{display:none}
+/* separadores de huesos */
+.ban{border-bottom:0!important;position:relative;padding-bottom:22px!important}
+.ban:after{content:"";position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);width:260px;max-width:90%;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='22' viewBox='0 0 260 22'%3E%3Cg fill='none' stroke='%236b5318' stroke-width='1.5'%3E%3Cpath d='M4 11h98M158 11h98'/%3E%3C/g%3E%3Cg fill='%23e0b43a'%3E%3Ccircle cx='4' cy='8' r='3'/%3E%3Ccircle cx='4' cy='14' r='3'/%3E%3Ccircle cx='256' cy='8' r='3'/%3E%3Ccircle cx='256' cy='14' r='3'/%3E%3Cpath d='M130 2c-7 0-11 4-11 9 0 3 2 5 4 6v3h14v-3c2-1 4-3 4-6 0-5-4-9-11-9z'/%3E%3C/g%3E%3Cg fill='%23151517'%3E%3Ccircle cx='126' cy='10' r='2.6'/%3E%3Ccircle cx='134' cy='10' r='2.6'/%3E%3Cpath d='M128.5 15h3l-1.5-2.5z'/%3E%3C/g%3E%3Cg stroke='%23e0b43a' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M104 3l16 16M120 3l-16 16M140 3l16 16M156 3l-16 16'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+/* almas */
+.alma{position:fixed;z-index:200;pointer-events:none;width:26px;height:34px;margin:-17px 0 0 -13px;background:radial-gradient(ellipse 50% 40% at 50% 38%,rgba(190,255,215,.95),rgba(75,213,127,.55) 55%,transparent 72%);border-radius:50% 50% 40% 40%;filter:drop-shadow(0 0 8px #4bd57f)}
+.alma:before,.alma:after{content:"";position:absolute;top:30%;width:4px;height:5px;border-radius:50%;background:#0f3a22}.alma:before{left:8px}.alma:after{right:8px}
+/* destello del Soul Mixer */
+@keyframes fusion{0%{box-shadow:0 0 0 0 rgba(75,213,127,.0)}25%{box-shadow:0 0 0 3px rgba(75,213,127,.9),0 0 40px 10px rgba(75,213,127,.5)}100%{box-shadow:0 0 0 0 rgba(75,213,127,0)}}
+#sres.fusion{animation:fusion 1.1s ease-out}
+/* frases de los guardianes */
+.guard img{pointer-events:auto;cursor:pointer}
+.frase{position:fixed;z-index:90;max-width:240px;padding:10px 14px;background:rgba(21,21,23,.96);border:1px solid #4bd57f;color:#e6dfcf;font:600 14px/1.4 Inter,sans-serif;box-shadow:0 0 18px rgba(75,213,127,.35);pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.frase.on{opacity:1;transform:none}.frase b{display:block;font:700 13px Cinzel,serif;color:#4bd57f;margin-bottom:2px}
+/* aparición al hacer scroll (scroll-driven animations) */
+@supports (animation-timeline: view()){
+ .b3,.box,section.sec,.hc,#hist,#mix,#sim,.gs,.min1{animation:surge linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+ @keyframes surge{from{opacity:.15;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.niebla,.ojos:before,.ojos:after{animation:none}.b3,.box,section.sec,.hc,#hist,#mix,#sim,.gs,.min1{animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:700px){.niebla{height:18vh;opacity:.4}}
+
 body{font:15px/1.4 Inter,system-ui,sans-serif;color:#e6dfcf;background:#0d0d0e radial-gradient(ellipse at top,#1c1c1f 0,#0d0d0e 65%) no-repeat}
 a{color:#e0b43a}a:hover{color:#f6d77a}
 .hd{background:#151517;border-bottom:3px double #6b5318;text-align:left;padding:0}
@@ -602,5 +638,24 @@ var N={navidad:'🎄 La Navidad llega a la cripta en'},d=document.createElement(
 var h=document.querySelector('header.hd');h?h.after(d):document.body.insertBefore(d,document.body.firstChild);
 function p2(n){return String(n).padStart(2,'0')}
 (function t(){var s=Math.max(0,Math.round((fin-Date.now())/1000));d.innerHTML=(N[tema]||'Nueva temporada en')+' <b>'+(s>=86400?Math.floor(s/86400)+' d ':'')+p2(Math.floor(s%86400/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60)+'</b>';
- if(s<=0){d.innerHTML='🎄 ¡Ya es Navidad en la cripta! Recargando…';setTimeout(function(){location.reload()},1500);return}setTimeout(t,1000)})()})();</script><script>document.addEventListener("click",function(e){document.querySelectorAll("details.ajus[open],details.mas[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script>
+ if(s<=0){d.innerHTML='🎄 ¡Ya es Navidad en la cripta! Recargando…';setTimeout(function(){location.reload()},1500);return}setTimeout(t,1000)})()})();</script><script>(function(){var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var n=document.createElement('div');n.className='niebla';n.setAttribute('aria-hidden','true');document.body.appendChild(n);
+var e=document.querySelector('.embw');if(e){var o=document.createElement('span');o.className='ojos';e.appendChild(o)}
+// almas al agregar tropas
+function alma(x,y){if(red||!document.body.animate)return;var a=document.createElement('div');a.className='alma';a.style.left=x+'px';a.style.top=y+'px';document.body.appendChild(a);
+ a.animate([{transform:'translate(0,0) scale(.6)',opacity:0},{transform:'translate(0,-20px) scale(1)',opacity:1,offset:.2},{transform:'translate('+(Math.random()*40-20)+'px,-120px) scale(.8)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=function(){a.remove()}}
+document.addEventListener('click',function(ev){var t=ev.target.closest('.hv:not(.on),.hv .hm,[data-add],#addb');if(t)alma(ev.clientX,ev.clientY)},true);
+// destello en el Soul Mixer
+var r=document.getElementById('sres');if(r&&window.MutationObserver){var last='';new MutationObserver(function(){var k=(r.querySelector('h4,b')||{}).textContent||'';if(k&&k!==last&&r.querySelector('.cand')){last=k;r.classList.remove('fusion');void r.offsetWidth;r.classList.add('fusion')}}).observe(r,{childList:true})}
+// frases de los guardianes
+var F={'guardian_izq':['Necroguerrero alado','Desde lo alto veo todo el campo: elige bien a quién mezclas.','Haz tus 10 misiones, nigromante. El gremio lo nota.'],
+ 'guardian_der':['Necroseñor oscuro','La cripta no olvida a sus muertos… ni a sus mezclas.','Un buen equipo de Arena empieza por saber qué tropas tienes.'],
+ 'guardian_guadana':['Necrosegador','Toda tropa tiene su hora. Revisa el Códice antes de pelear.','La guadaña no espera: el reinicio llega a las 00:00.'],
+ 'guardian_cruzado':['Necropaladín','Ninguno de Necros pelea solo.','Los Blasones se ganan con constancia, no con suerte.'],
+ 'guardian_carnicero':['Necromonstruo tiburón','¿Hambre de poder? Mira qué te conviene en la Tienda.','Dos almas entran, una sale… más fuerte.']};
+var fr=document.createElement('div');fr.className='frase';document.body.appendChild(fr);var tm;
+document.addEventListener('click',function(ev){var im=ev.target.closest('.guard img');if(!im)return;var k=(im.getAttribute('src')||'').match(/guardian_(izq|der|guadana|cruzado|carnicero)/);if(!k)return;var d=F['guardian_'+k[1]];
+ fr.innerHTML='<b>'+d[0]+'</b>'+d[1+(Math.random()*(d.length-1)|0)];var rc=im.getBoundingClientRect(),izq=rc.left<innerWidth/2;fr.style.top=Math.max(80,rc.top+rc.height*.25)+'px';fr.style.left=izq?(Math.min(rc.right-60,innerWidth-260))+'px':'';fr.style.right=izq?'':(Math.min(innerWidth-rc.left-60,innerWidth-260))+'px';
+ fr.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){fr.classList.remove('on')},4200)});
+})();</script><script>document.addEventListener("click",function(e){document.querySelectorAll("details.ajus[open],details.mas[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})})</script>
 </body></html>
