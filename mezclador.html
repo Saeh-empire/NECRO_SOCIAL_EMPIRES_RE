@@ -264,7 +264,7 @@ section::before{left:8px}section::after{right:8px}
 <li><b>Qué sale:</b> metes 2 tropas y sale <b>1 tropa nueva al azar</b>, siempre más fuerte que la mejor de las dos.</li>
 <li><b>Qué tan fuerte:</b> suma el poder de las dos; el resultado suele quedar entre el <b>55 % y el 78 %</b> de esa suma. <i>Ej.: King Kong (9.500) + Araña espinosa (6.600) = 16.100 → sale entre ~9.500 y ~12.560.</i></li>
 <li><b>Tropa muy débil:</b> si una de las dos es muy débil, el resultado puede llegar hasta <b>1,26 veces la más fuerte</b>. <i>Ej.: Caballero arquero poderoso (180) + Valquiria (845) dio tropas de ~1.050.</i></li>
-<li><b>Con quién se mezcla:</b> solo tropas del mismo escalón de poder o de uno vecino: hasta 100 · 100–300 · 300–1.000 · 1.000–2.000 · más de 2.000.</li>
+<li><b>Con quién se mezcla:</b> solo tropas del mismo escalón de poder o de uno vecino: hasta 100 · 100–300 · 300–1.000 · 1.000–2.000 · 2.000–6.000 · 6.000–20.000 · 20.000–60.000 · 60.000–200.000 · 200.000–600.000 · más de 600.000. <i>Los escalones por encima de 2.000 son una estimación (coinciden con todas las mezclas registradas por el gremio) y se irán afinando.</i></li>
 <li><b>Rareza:</b> dos Normales dan una Especial; dos Legendarias dan siempre una Legendaria.</li>
 <li><b>Pierdes las dos tropas</b>, salvo que uses <b>cristales de almas</b> (de 1 a 8, según la tropa). Sin cristal: 14 % de que te devuelva una y 6 % de que te devuelva las dos.</li>
 <li><b>Espera:</b> de 5 a 106 horas, según la tropa.</li>
@@ -313,7 +313,9 @@ let inv; try{inv=JSON.parse(localStorage.getItem('codice_leg')||'null')}catch(e)
 const save=()=>{try{localStorage.setItem('codice_leg',JSON.stringify(inv))}catch(e){} if(window.necrosPerfilCambio)necrosPerfilCambio()};
 document.addEventListener('necros-perfil',()=>{try{const v=JSON.parse(localStorage.getItem('codice_leg')||'[]');inv=Array.isArray(v)?v.map(String):[]}catch(e){inv=[]} drawInv(); route()});
 const f=n=>Math.round(n).toLocaleString('es');
-const tier=p=>p<100?0:p<300?1:p<1000?2:p<2000?3:4, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
+// Escalones de mezcla. Hasta 2.000 son los del juego; por encima, estimados (provisional) y comprobados con las 54 mezclas registradas.
+const CORTES=[100,300,1000,2000,6000,20000,60000,200000,600000];
+const tier=p=>{let i=0;while(i<CORTES.length&&p>=CORTES[i])i++;return i}, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
 function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
@@ -416,7 +418,7 @@ drawInv(); route();
 // ---- Simulador del Soul Mixer ----
 const KR={"606": "S", "607": "S", "550": "S", "603": "E", "578": "E", "577": "E", "613": "E", "809": "E", "629": "E", "646": "E", "614": "E", "752": "E", "2021": "E", "2030": "E", "612": "E", "619": "E", "632": "E", "621": "E", "645": "E", "701": "E", "750": "E", "687": "E", "760": "E", "705": "E", "759": "E", "761": "E", "560": "E", "774": "E", "702": "E", "754": "E", "867": "E", "780": "E", "635": "E", "749": "E", "640": "L", "638": "L", "536": "L", "557": "L", "533": "L", "796": "L", "618": "L", "534": "L", "554": "L", "652": "L", "712": "L", "727": "L", "706": "L", "683": "L", "878": "L", "2006": "L", "641": "L", "556": "L", "555": "L", "850": "L", "868": "L", "854": "L", "876": "L", "890": "L", "715": "L", "694": "L", "2128": "L", "643": "L", "661": "L", "651": "L", "672": "L", "698": "L", "710": "L", "725": "L", "768": "L", "769": "L", "784": "L", "790": "L", "813": "L", "814": "L", "820": "L", "849": "L", "892": "L", "2001": "L", "2004": "L", "2014": "L", "2017": "L", "2024": "L", "2040": "L", "2044": "L", "2049": "L", "2064": "L", "2070": "L", "2076": "L", "2078": "L", "2083": "L", "2084": "L", "2091": "L", "2092": "L", "2096": "L", "2110": "L", "2122": "L", "2130": "L", "2133": "L", "2141": "L", "2146": "L", "2147": "L", "2172": "L", "2175": "L", "2178": "L", "2181": "L", "2184": "L", "2187": "L", "2191": "L", "2194": "L", "2197": "L", "2200": "L", "2203": "L", "2206": "L", "2209": "L", "2212": "L", "2215": "L", "2218": "L", "2221": "L", "2224": "L", "2227": "L", "2230": "L", "2233": "L", "2239": "L", "2242": "L", "2245": "L", "2248": "L", "2251": "L", "2254": "L", "2257": "L", "2260": "L", "2276": "L", "2279": "L", "2282": "L", "2285": "L", "2288": "L", "2290": "L", "2293": "L", "2296": "L", "2303": "L", "2306": "L", "2314": "L", "2309": "L", "2310": "L", "2311": "L", "2312": "L", "2316": "L", "2319": "L", "2328": "L", "2331": "L", "2322": "L", "2325": "L", "2334": "L", "2340": "L", "2337": "L", "2342": "L", "2343": "L", "2345": "L", "2348": "L", "2352": "L", "2355": "L", "2358": "L", "2361": "L", "2364": "L", "2367": "L", "2371": "L", "2372": "L", "2373": "L", "2374": "L"}, RN={N:'Normal',S:'Especial',R:'Rara',E:'Épica',L:'Legendaria'}; let TESTS=[];
 U.forEach(u=>{if(u.base&&KR[u.base]&&!KR[u.id])KR[u.id]=KR[u.base]});
-const TN=['A (<100)','B (100–300)','C (300–1000)','D (1000–2000)','E (2000+)'];
+const TN=CORTES.map((c,i)=>(i?CORTES[i-1].toLocaleString('es')+'–':'hasta ')+c.toLocaleString('es')).concat(['más de '+CORTES[CORTES.length-1].toLocaleString('es')]);
 let PK={key:'',set:new Set(),all:false};
 document.addEventListener('click',e=>{
  const q=e.target.closest('.pkx'); if(q){PK.set.delete(q.dataset.id); sim(); return}
