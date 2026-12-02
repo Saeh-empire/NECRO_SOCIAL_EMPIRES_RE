@@ -244,7 +244,7 @@ section::before{left:8px}section::after{right:8px}
 #snc,#rlc{display:block;width:100%;height:auto;background:#0d100e;border:2px solid #6b5318;border-radius:8px;touch-action:none}
 .snc{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,52px);gap:6px;justify-content:center;margin:10px auto 0}.snc button{cursor:pointer;font:700 22px Inter,sans-serif;background:#1a1a1c;border:1px solid #6b5318;color:#e0b43a;touch-action:manipulation;user-select:none;border-radius:8px}
 .snc button:active{background:#6e1016}.snc [data-k=arr]{grid-column:2}.snc [data-k=izq]{grid-column:1;grid-row:2}.snc [data-k=aba]{grid-column:2;grid-row:2}.snc [data-k=der]{grid-column:3;grid-row:2}
-.jgo{text-align:center;margin:10px 0 0}
+.jgo{text-align:center;margin:26px 0 0}.jbtn.arm{background:#e0b43a!important;color:#1a1a1c!important}
 @media(hover:hover) and (pointer:fine){.snc{display:none}}
 #jst[hidden],#def[hidden],#m3w[hidden],#mhw[hidden],#asw[hidden]{display:none!important}
 #asw{max-width:920px;margin:0 auto}.asbar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
@@ -619,6 +619,12 @@ empezar=function(){FU.parar();SN.parar();RL.parar();['fuw','snw','rlw'].forEach(
  if(['fu','sn','rl'].includes(modo)){DEF.parar();MH.parar();AS.parar();['def','m3w','mhw','asw'].forEach(i=>$(i).hidden=true);$('jduo').innerHTML='';$('jmsg').textContent='';$('jfin').hidden=true;$('jst').hidden=true;
   $(modo+'w').hidden=false;({fu:FU.start,sn:SN.listo,rl:RL.listo})[modo]();return}
  _empezarViejo()};
+
+// ---------- reiniciar con confirmación ----------
+document.addEventListener('click',e=>{const b=e.target.closest('#mhgo,#fugo,#sngo,#rlgo');if(!b||!b.textContent.includes('Reiniciar'))return;
+ if(b.dataset.arm){delete b.dataset.arm;clearTimeout(b._t);b.classList.remove('arm');return}
+ e.stopImmediatePropagation();e.preventDefault();b.dataset.arm=1;b._txt=b.textContent;b.textContent='¿Reiniciar? Toca otra vez';b.classList.add('arm');
+ b._t=setTimeout(()=>{delete b.dataset.arm;b.classList.remove('arm');if(b.textContent.startsWith('¿'))b.textContent=b._txt},2500)},true);
 
 empezar();
 </script>
