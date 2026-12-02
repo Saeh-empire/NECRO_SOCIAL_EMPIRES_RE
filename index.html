@@ -230,6 +230,7 @@ section::before{left:8px}section::after{right:8px}
   <span class="pn-nota n1">♪</span><span class="pn-nota n2">♫</span>
  </div>
  <div class="pn-dice" id="pndice" hidden></div>
+ <a class="pn-tj" id="pntj" href="galeria.html#tarjetas">💌 Haz tu tarjeta navideña con este pino</a>
 </div>
 <style>
 .pinon{display:none}.tema-navidad .pinon{display:block}.pinon{position:relative;width:min(340px,86vw);margin:14px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -252,11 +253,11 @@ section::before{left:8px}section::after{right:8px}
 @keyframes pnReg{50%{transform:translateY(-3%) rotate(-2deg)}}
 @keyframes pnFan{0%,25%{transform:translateY(60%) scale(.8);opacity:0}40%,70%{transform:translateY(0) rotate(-6deg);opacity:1}80%{transform:translateY(-6%) rotate(6deg);opacity:1}100%{transform:translateY(60%) scale(.8);opacity:0}}
 @keyframes pnNota{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) rotate(15deg)}}
-.pn-dice{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#151517;border:1px solid #e0b43a;color:#ece4d0;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.6);z-index:2}
+.pn-tj{display:block;text-align:center;margin:8px auto 0;color:#e0b43a;font:700 14px Cinzel,serif;text-decoration:none}.pn-tj:hover{text-decoration:underline}.pn-dice{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#151517;border:1px solid #e0b43a;color:#ece4d0;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.6);z-index:2}
 @media (prefers-reduced-motion:reduce){.pinon *{animation:none!important}}
 </style>
 <script>(function(){var p=document.getElementById('pinon'),d=document.getElementById('pndice'),F=['¡Feliz Navidad, Necros! 🎄','Jo, jo, jo… ¡muajaja! 💀','Este año, puros Legendarios 🐉','¿Ya registraste tu mezcla? 🧪','Que la cripta te dé cristales 💎','Los huesos también bailan 🦴'],i=0,t;
-p.addEventListener('click',function(){p.classList.remove('toc');void p.offsetWidth;p.classList.add('toc');d.textContent=F[i++%F.length];d.hidden=false;clearTimeout(t);t=setTimeout(function(){d.hidden=true;p.classList.remove('toc')},2600)})})();</script>
+p.addEventListener('click',function(e){if(e.target.closest('.pn-tj'))return;var tj=document.getElementById('pntj');if(tj)tj.href='galeria.html?frase='+(i%F.length)+'#tarjetas';p.classList.remove('toc');void p.offsetWidth;p.classList.add('toc');d.textContent=F[i++%F.length];d.hidden=false;clearTimeout(t);t=setTimeout(function(){d.hidden=true;p.classList.remove('toc')},2600)})})();</script>
 
 
 <p class="jugarw"><a class="jugar" href="jugar.html">⚔️ Jugar Empires Reborn <small>con Necros flotando encima</small></a></p><script>
