@@ -259,6 +259,46 @@ section::before{left:8px}section::after{right:8px}
 <script>(function(){var p=document.getElementById('pinon'),d=document.getElementById('pndice'),F=['¡Feliz Navidad, Necros! 🎄','Jo, jo, jo… ¡muajaja! 💀','Este año, puros Legendarios 🐉','¿Ya registraste tu mezcla? 🧪','Que la cripta te dé cristales 💎','Los huesos también bailan 🦴'],i=0,t;
 p.addEventListener('click',function(e){if(e.target.closest('.pn-tj'))return;var tj=document.getElementById('pntj');if(tj)tj.href='galeria.html?frase='+(i%F.length)+'#tarjetas';p.classList.remove('toc');void p.offsetWidth;p.classList.add('toc');d.textContent=F[i++%F.length];d.hidden=false;clearTimeout(t);t=setTimeout(function(){d.hidden=true;p.classList.remove('toc')},2600)})})();</script>
 
+<!-- Mascota del Inicio (todo el año salvo con el tema de Navidad, que tiene el pino). -->
+<div class="mascon" id="mascon" title="Tócala para otro consejo">
+ <img class="mc-img" id="mcimg" src="mascota/saludo.webp" alt="La mascota de Necros">
+ <div class="mc-globo"><b id="mctit">Consejo del día</b><span id="mctxt"></span><small>Tócame para otro consejo 💀</small></div>
+</div>
+<style>
+.mascon{display:flex;align-items:center;gap:14px;max-width:620px;margin:18px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.tema-navidad .mascon{display:none}
+.mc-img{width:120px;flex:0 0 120px;transform-origin:50% 90%;animation:mcMece 2.4s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.mascon.toc .mc-img{animation:mcSalta .6s ease-out}
+@keyframes mcMece{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-4px)}}
+@keyframes mcSalta{40%{transform:translateY(-14px) scale(1.08)}}
+.mc-globo{position:relative;flex:1;background:rgba(15,15,17,.94);border:1px solid #6b5318;border-left:4px solid #4bd57f;padding:10px 14px;border-radius:12px;color:#ece4d0;font:15px/1.45 Inter,sans-serif}
+.mc-globo::before{content:'';position:absolute;left:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#4bd57f}
+.mc-globo b{display:block;font:700 14px Cinzel,serif;color:#e0b43a;margin-bottom:2px}.mc-globo small{display:block;margin-top:4px;color:#8f8672;font-size:12px}
+@media(max-width:520px){.mc-img{width:92px;flex-basis:92px}.mc-globo{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.mascon *{animation:none!important}}
+</style>
+<script>(function(){var C=[
+ ['💎','Compra tus 2 cristales de alma cada semana en la Tienda del gremio (110 Blasones cada uno). Son el seguro de tus mezclas.'],
+ ['🧪','Antes de mezclar, simula la pareja en el Soul Mixer y mira qué puede salir.'],
+ ['🔥','Sin cristales, mezcla tropas repetidas o débiles: si las pierdes, no duele.'],
+ ['📜','Cada mezcla que registras ayuda a todo el gremio y te sube de título de alquimista.'],
+ ['🛡️','Haz las 10 misiones del gremio y abre el cofre: Blasones para ti y experiencia para Necros.'],
+ ['🎒','Mantén al día «Mis tropas»: así el portal te recomienda mejores mezclas.'],
+ ['💡','En el Soul Mixer, «Mezclas que te ayudarían a mejorar» te dice qué mezclar con lo que ya tienes.'],
+ ['🏆','Revisa la Tier list para saber qué tropas valen la pena.'],
+ ['📖','¿Dudas? El Manual del gremio tiene todo explicado en secciones cortas.'],
+ ['📲','Instala Necros como app con el botón «📲 Instalar app» de arriba.'],
+ ['⚔️','Usa «Jugar Empires Reborn» para tener Necros flotando encima del juego.'],
+ ['🎮','¿Sin internet? En la sección Juego está la Muralla de huesos.'],
+ ['🐉','Los jinetes no salen del Soul Mixer: se consiguen domando a su dragón.'],
+ ['📣','Si ves un aviso del gremio arriba, léelo: son noticias de los líderes.'],
+ ['💬','¿Algo falla o tienes una idea? Toca el botón 💡 de Sugerencias.']],
+ P=['saludo','feliz','pensando','sorpresa'],d=new Date(),k=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5)%C.length,n=0,
+ m=document.getElementById('mascon'),im=document.getElementById('mcimg'),t=document.getElementById('mctxt'),h=document.getElementById('mctit');
+function pon(){var c=C[k%C.length];t.textContent=c[0]+' '+c[1]}
+pon();m.addEventListener('click',function(){k++;n++;h.textContent='Otro consejo';im.src='mascota/'+P[n%P.length]+'.webp';m.classList.remove('toc');void m.offsetWidth;m.classList.add('toc');pon()});
+})();</script>
+
 
 <p class="jugarw"><a class="jugar" href="jugar.html">⚔️ Jugar Empires Reborn <small>con Necros flotando encima</small></a></p><script>
 window.necrosFlotar=async function(){
