@@ -217,6 +217,47 @@ section::before{left:8px}section::after{right:8px}
 <a class="b3" href="mezclador.html"><div class="pic"><img loading="lazy" decoding="async" src="guardian_carnicero_m.webp" alt=""></div><div><h3>🧪 ¿Qué me sale si mezclo?</h3><p>Escribe dos tropas y mira qué te puede salir en el Soul Mixer.</p></div></a>
 <a class="b3" href="herramientas.html#tropas"><div class="pic"><img loading="lazy" decoding="async" src="guardian_izq_m.webp" alt=""></div><div><h3>🎒 Mis tropas</h3><p>Agrega las tropas que tienes y el portal te dice qué te conviene.</p></div></a>
 </div>
+<!-- Pino navideño Necros (ilustración de Saeh): piezas PNG animadas con CSS. Solo con el tema de Navidad. -->
+<div class="pinon" id="pinon" title="Toca el pino" aria-label="Pino navideño de Necros">
+ <div class="pn-esc">
+  <div class="pn-arbol">
+   <img loading="lazy" class="pn-pino" src="navidad/pino_n.webp" alt="">
+   <div class="pn-hueco"><img loading="lazy" class="pn-cala" src="navidad/cala_n.webp" alt=""></div>
+   <img loading="lazy" class="pn-est" src="navidad/estrella_n.webp" alt="">
+  </div>
+  <img loading="lazy" class="pn-fan" src="navidad/fantasma_n.webp" alt="">
+  <img loading="lazy" class="pn-reg" src="navidad/regalo_n.webp" alt="">
+  <span class="pn-nota n1">♪</span><span class="pn-nota n2">♫</span>
+ </div>
+ <div class="pn-dice" id="pndice" hidden></div>
+</div>
+<style>
+.pinon{display:none}.tema-navidad .pinon{display:block}.pinon{position:relative;width:min(340px,86vw);margin:14px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.pn-esc{position:relative;aspect-ratio:412/397;background:url(navidad/fondo_n.webp) center/cover;border:2px solid #6b5318;border-radius:14px;overflow:hidden;box-shadow:0 0 24px rgba(224,180,58,.18)}
+.pn-esc img{position:absolute;display:block;pointer-events:none}
+.pn-arbol{position:absolute;left:19%;bottom:7%;width:50%;aspect-ratio:340/379;transform-origin:50% 96%;animation:pnBaila 2.6s ease-in-out infinite}
+.pn-pino{inset:0;width:100%;height:100%}
+.pn-hueco{position:absolute;left:21%;top:4%;width:62%;height:60%;overflow:hidden;border-radius:0 0 46% 46%;overflow:visible}
+.pn-cala{left:4%;bottom:0;width:92%;transform-origin:50% 100%;animation:pnAsoma 1.3s ease-in-out infinite}
+.pn-est{left:31%;top:-19%;width:40%;transform-origin:50% 80%;animation:pnEst 2.6s ease-in-out infinite}
+.pn-reg{right:5%;bottom:6%;width:27%;animation:pnReg 1.3s ease-in-out infinite}
+.pn-fan{right:11%;bottom:24%;width:20%;animation:pnFan 4.4s ease-in-out infinite}
+.pn-nota{position:absolute;color:#4bd57f;font:700 22px serif;text-shadow:0 0 8px #4bd57f;opacity:0;animation:pnNota 2.6s ease-out infinite}.pn-nota.n1{left:14%;top:40%}.pn-nota.n2{left:66%;top:30%;animation-delay:1.3s}
+@keyframes pnBaila{0%{transform:rotate(0) scale(1,1)}12%{transform:rotate(-7deg) scale(1.04,.96)}25%{transform:rotate(0) scale(.97,1.04) translateY(-3%)}37%{transform:rotate(7deg) scale(1.04,.96)}50%{transform:rotate(0) scale(1,1)}
+ 58%{transform:scaleX(.15)}62%{transform:scaleX(-1)}70%{transform:scaleX(-1) rotate(5deg)}80%{transform:scaleX(-1)}86%{transform:scaleX(.15)}90%,100%{transform:scaleX(1)}}
+@keyframes pnAsoma{0%,100%{transform:translateY(4%) rotate(-4deg)}50%{transform:translateY(-3%) rotate(4deg)}}
+.pinon.toc .pn-cala{animation:pnSalta 1.4s ease-out}
+@keyframes pnSalta{0%{transform:translateY(4%)}35%{transform:translateY(-14%) scale(1.1)}60%,100%{transform:translateY(0) scale(1)}}
+@keyframes pnEst{50%{transform:rotate(10deg) scale(1.06)}}
+@keyframes pnReg{50%{transform:translateY(-3%) rotate(-2deg)}}
+@keyframes pnFan{0%,25%{transform:translateY(60%) scale(.8);opacity:0}40%,70%{transform:translateY(0) rotate(-6deg);opacity:1}80%{transform:translateY(-6%) rotate(6deg);opacity:1}100%{transform:translateY(60%) scale(.8);opacity:0}}
+@keyframes pnNota{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) rotate(15deg)}}
+.pn-dice{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;background:#151517;border:1px solid #e0b43a;color:#ece4d0;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.6);z-index:2}
+@media (prefers-reduced-motion:reduce){.pinon *{animation:none!important}}
+</style>
+<script>(function(){var p=document.getElementById('pinon'),d=document.getElementById('pndice'),F=['¡Feliz Navidad, Necros! 🎄','Jo, jo, jo… ¡muajaja! 💀','Este año, puros Legendarios 🐉','¿Ya registraste tu mezcla? 🧪','Que la cripta te dé cristales 💎','Los huesos también bailan 🦴'],i=0,t;
+p.addEventListener('click',function(){p.classList.remove('toc');void p.offsetWidth;p.classList.add('toc');d.textContent=F[i++%F.length];d.hidden=false;clearTimeout(t);t=setTimeout(function(){d.hidden=true;p.classList.remove('toc')},2600)})})();</script>
+
 <p class="jugarw"><a class="jugar" href="jugar.html">⚔️ Jugar Empires Reborn <small>con Necros flotando encima</small></a></p><script>
 window.necrosFlotar=async function(){
  var url=new URL('mini.html?pip=1',location.href).href;
