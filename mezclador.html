@@ -316,6 +316,8 @@ const f=n=>Math.round(n).toLocaleString('es');
 // Escalones de mezcla. Hasta 2.000 son los del juego; por encima, estimados (provisional) y comprobados con las 54 mezclas registradas.
 const CORTES=[100,300,1000,2000,6000,20000,60000,200000,600000];
 const tier=p=>{let i=0;while(i<CORTES.length&&p>=CORTES[i])i++;return i}, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
+// Parejas que el juego NO deja mezclar aunque el poder encaje (comprobadas en el juego).
+const NOMIX=new Set(['2018+2039']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))), mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
 function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
@@ -325,13 +327,13 @@ function gres(a,b){if(!a.id||!b.id||typeof GUILD==='undefined')return null; cons
 function out1(a,b,mode){const g=gres(a,b); if(g){const ps=g.map(u=>u.pw), v=mode==='worst'?Math.min(...ps):mode==='best'?Math.max(...ps):ps.reduce((s,x)=>s+x,0)/ps.length; return {pw:v,lo:Math.min(...ps),hi:Math.max(...ps),known:g}}
  const r=rng(a.pw,b.pw); return {pw:mode==='worst'?r.lo:mode==='best'?r.hi:r.ex,lo:r.lo,hi:r.hi,known:null}}
 function finals(items,t,needL){const P=t.pw,R=[];
- for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!comp(a.pw,b.pw)||a.id===t.id||b.id===t.id)continue;
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!mixable(a,b)||a.id===t.id||b.id===t.id)continue;
   const g=gres(a,b); let sc;
   if(g){if(!g.some(u=>u.id===t.id))continue; sc=-1} else {const r=rng(a.pw,b.pw); if(P<r.lo||P>r.hi)continue; sc=Math.abs(r.ex-P)/P}
   if(needL&&!(a.L&&b.L))sc+=5; R.push({a,b,sc,known:!!g})}
  return R.sort((x,y)=>x.sc-y.sc)}
 function hdist(items,P){let d=9;const L=P/0.78,H=P/0.55;
- for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!comp(a.pw,b.pw))continue; const S=a.pw+b.pw, x=S<L?Math.log(L/S):S>H?Math.log(S/H):0; if(x<d)d=x}
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!mixable(a,b))continue; const S=a.pw+b.pw, x=S<L?Math.log(L/S):S>H?Math.log(S/H):0; if(x<d)d=x}
  return d}
 function alcanzable(start,P){ // cota optimista: mezclando siempre las 2 más fuertes y con el mejor resultado, ¿se llega en 9 mezclas?
  const s=start.map(x=>x.pw).sort((a,b)=>b-a); if(s.length<2)return false;
@@ -348,7 +350,7 @@ function plan(start,t,mode,cry,needL){
   if(done.length)return {steps:done[0].s.steps,fin:done[0].f.slice(0,5)};
   const next=[];
   beam.forEach(s=>{const it=s.items;
-   for(let i=0;i<it.length;i++)for(let j=i+1;j<it.length;j++){const a=it[i],b=it[j]; if(!comp(a.pw,b.pw)||a.pw>=P||b.pw>=P)continue;
+   for(let i=0;i<it.length;i++)for(let j=i+1;j<it.length;j++){const a=it[i],b=it[j]; if(!mixable(a,b)||a.pw>=P||b.pw>=P)continue;
     const o=out1(a,b,mode); if(o.lo>=P)continue;
     const nw={n:'Resultado '+(s.steps.length+1),pw:Math.round(o.pw),L:a.L&&b.L,gen:true};
     const items=poda((cry?it.slice():it.filter((_,k)=>k!==i&&k!==j)).concat([nw]));
@@ -369,7 +371,7 @@ function topPairs(t){
  const seen=new Set();
  (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b)R.push({a,b,known:true,n:g.length,sc:-10+1/g.length})}});
  for(let i=0;i<A.length;i++){const a=A[i]; if(a.pw>=P)break;
-  for(let j=i;j<A.length;j++){const b=A[j]; if(b.pw>=P)break; if(i===j)continue; if(!comp(a.pw,b.pw))continue;
+  for(let j=i;j<A.length;j++){const b=A[j]; if(b.pw>=P)break; if(i===j)continue; if(!mixable(a,b))continue;
    const S=a.pw+b.pw, mx=b.pw, lo=Math.max(S*0.55,mx+1), hi=Math.max(S*0.78,mx*1.26); if(P<lo||P>hi)continue;
    const k=[a.id,b.id].sort().join('+'); if(seen.has(k))continue;
    const c=Math.min(hi,Math.max(S*0.72,lo)), n=cnt(lo,hi), Lok=!needL||(KR[a.id]==='L'&&KR[b.id]==='L');
@@ -450,7 +452,8 @@ function sim(){
  [a,b].forEach(u=>{if(u.nest) h+=`<div class="leg">🥚 <b>${u.n}</b>: salió del Nido de ${u.nk}, así que el juego lo mezcla con <b>2.500</b> de poder, no con su poder real ${f(u.pc)}. El propio juego avisa que no conviene: saldrá una tropa mucho peor. Si el tuyo salió del Soul Mixer, elige la versión normal.</div>`});
  [a,b].forEach(u=>{if(u.eq) h+=`<div class="leg">🐴 <b>${u.n}</b>: si lo subiste al caballo desde un ${u.eq}, el juego lo mezcla con <b>${f(u.pw)}</b> de poder (el del ${u.eq}), no con su poder real ${f(u.pc)}. El juego mismo avisa que no conviene mezclarlo. Si salió del Soul Mixer, cuenta su poder real.</div>`});
  if(jin.length) h+=`<div class="leg">🐉 ${jin.map(u=>u.n+(u.dr?`: poder real <b>${f(u.pc)}</b>, pero en el Soul Mixer cuenta <b>${f(u.pw)}</b> (su dragón ${u.dr} + 20 %)`:'')).join(' · ')}.</div>`;
- if(!comp(a.pw,b.pw)){h+=`<p class="warn">Las almas se rechazan: no se pueden mezclar. ${a.n} está en el escalón ${TN[tier(a.pw)]} y ${b.n} en el ${TN[tier(b.pw)]}. Solo se mezclan escalones vecinos.</p>`;$('sres').innerHTML=h;return}
+ if(nomix(a,b)){h+=`<p class="warn">Las almas se rechazan: el juego no deja mezclar ${a.n} con ${b.n} (comprobado en el juego).</p>`;$('sres').innerHTML=h;return}
+ if(!mixable(a,b)){h+=`<p class="warn">Las almas se rechazan: no se pueden mezclar. ${a.n} está en el escalón ${TN[tier(a.pw)]} y ${b.n} en el ${TN[tier(b.pw)]}. Solo se mezclan escalones vecinos.</p>`;$('sres').innerHTML=h;return}
  [a,b].forEach(u=>{if(u.g==='DragonRider'&&!u.dr) h+=`<div class="leg">🐉 <b>${u.n}</b>: no encontramos su dragón sin jinete, así que aquí usamos su poder real (${u.pw.toLocaleString('es')}). Su valor de mezcla está pendiente.</div>`});
  h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder (centro ~${f(c)}).</div>`;
  const mode=$('sr').value, LL= mode==='LL' || (mode==='auto' && ra==='L' && rb==='L');
@@ -517,7 +520,7 @@ $('rsend').onclick=async()=>{
  if(!API)return msg('Esta versión no está conectada a la base del gremio.');
  const a=byName.get($('s1').value.trim().toLowerCase()), b=byName.get($('s2').value.trim().toLowerCase());
  if(!a||!b)return msg('Elige arriba las dos tropas de la mezcla.');
- if(!comp(a.pw,b.pw))return msg('Esas dos tropas no se pueden mezclar.');
+ if(!mixable(a,b))return msg('Esas dos tropas no se pueden mezclar.');
  const ses=window.necrosSesion&&necrosSesion(); if(!ses){necrosLogin();return msg('Primero identifícate, nigromante: gremio NECROS y tu nombre.')}
  const res=[...document.querySelectorAll('#rt tbody tr')].map(tr=>{const n=tr.querySelector('.rnm').value.trim(), u=byName.get(n.toLowerCase());
   return {n:u?u.n:n,id:u?u.id:'',pct:parseFloat(tr.querySelector('.rp').value.replace(',','.'))||0,r:tr.querySelector('.rr').value}}).filter(x=>x.n);
