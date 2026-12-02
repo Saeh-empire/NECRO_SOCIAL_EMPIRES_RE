@@ -408,7 +408,7 @@ function route(){
  $('res').innerHTML=h;
 }
 $('tg').addEventListener('input',route); if($('cry')){try{$('cry').checked=localStorage.getItem('necros_cry')!=='0'}catch(e){} $('cry').addEventListener('change',()=>{try{localStorage.setItem('necros_cry',$('cry').checked?'1':'0')}catch(e){} route()})}
-const hr=location.hash.match(/ruta=(\d+)/); if(hr&&U.get(hr[1])){setTimeout(()=>{$('tg').value=U.get(hr[1]).n;route();$('mix').scrollIntoView()},0)}
+const hr=location.hash.match(/ruta=(\d+)/); if(hr&&U.get(hr[1])){setTimeout(()=>{const d=$('mixd');if(d)d.open=true;$('tg').value=U.get(hr[1]).n;route();(d||$('mix')).scrollIntoView({behavior:'smooth',block:'start'})},0)}
 drawInv(); route();
 
 // ---- Simulador del Soul Mixer ----
