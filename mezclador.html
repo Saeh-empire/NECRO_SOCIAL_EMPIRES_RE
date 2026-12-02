@@ -410,7 +410,7 @@ function mejores(){const el=$('mejores'); if(!el)return;
 document.addEventListener('click',e=>{const b=e.target.closest('.mejs'); if(!b)return; $('s1').value=b.dataset.a;$('s2').value=b.dataset.b;$('s1').dispatchEvent(new Event('input',{bubbles:true}));$('s2').dispatchEvent(new Event('input',{bubbles:true}));if(typeof sim==='function')sim();$('sim').scrollIntoView({behavior:'smooth',block:'start'})});
 {const _di=drawInv; drawInv=function(){_di.apply(this,arguments);try{mejores()}catch(e){}}; setTimeout(()=>{try{mejores()}catch(e){}},0)}
 // ---------- 🎉 Recompensa al registrar una mezcla ----------
-const TITULOS=[[1,'Aprendiz de alquimista'],[3,'Alquimista de almas'],[7,'Mezclador experto'],[15,'Maestro del Soul Mixer'],[30,'Archinigromante de las almas']];
+const TITULOS=[[1,'Aprendiz de alquimista'],[3,'Alquimista de almas'],[7,'Mezclador experto'],[15,'Maestro del Soul Mixer'],[30,'Archinigromante de las almas'],[100,'Señor eterno de la cripta']]; const SECRETO=100;
 const titulo=n=>{let t=null;for(const x of TITULOS)if(n>=x[0])t=x;return t};
 function misMezclas(){const ses=window.necrosSesion&&necrosSesion(); if(!ses||typeof GUILD==='undefined')return 0; const yo=String(ses.usuario).toLowerCase(); return GUILD.filter(m=>String(m.jugador||'').toLowerCase()===yo).length}
 function parejaExiste(a,b){const k=[String(a.id),String(b.id)].sort().join('+'); return (typeof GUILD!=='undefined'?GUILD:[]).some(m=>m.pareja===k)}
@@ -421,7 +421,7 @@ function premio(a,b,nueva,antes){const ses=window.necrosSesion&&necrosSesion(); 
  <p>Registraste <b>${esc(a.n)} + ${esc(b.n)}</b>. Gracias a ti, todo el gremio mezcla con más certeza.</p>
  ${nueva?'<p class="pd">🧭 <b>¡Pareja descubierta!</b> Eres el primero del gremio en registrarla.</p>':''}
  ${sube?`<p class="pt">⬆️ ¡Nuevo título: <b>${t[1]}</b>!</p>`:t?`<p class="pt">Tu título: <b>${t[1]}</b></p>`:''}
- <div class="pb"><i style="width:${pct}%"></i></div><small>Llevas <b>${n}</b> mezcla${n!==1?'s':''} registrada${n!==1?'s':''}${sig?` · te falta${sig[0]-n>1?'n':''} ${sig[0]-n} para «${sig[1]}»`:' · ¡título máximo!'}</small>
+ <div class="pb"><i style="width:${pct}%"></i></div><small>Llevas <b>${n}</b> mezcla${n!==1?'s':''} registrada${n!==1?'s':''}${sig?` · te falta${sig[0]-n>1?'n':''} ${sig[0]-n} para «${sig[0]===SECRETO?'??? (título secreto)':sig[1]}»`:' · ¡título máximo!'}</small>
  <button type="button" class="b">💀 Seguir</button></div>`;
  document.body.appendChild(o); const cerrar=()=>{o.classList.add('fue');setTimeout(()=>o.remove(),400)}; o.querySelector('button').onclick=cerrar; o.onclick=e=>{if(e.target===o)cerrar()}; setTimeout(cerrar,9000);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
