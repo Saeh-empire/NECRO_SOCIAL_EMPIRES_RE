@@ -8,7 +8,7 @@ header{text-align:center;padding:28px 16px 6px}
 .title h1{margin:0;font:700 38px Georgia,serif;color:#174a3c;letter-spacing:.5px}
 .title p{margin:2px 0 0;color:#6b4a22;font-weight:700}
 main{max-width:1280px;margin:18px auto 30px;padding:0 14px}
-#sim{margin-top:0}.mejl{margin:6px 0 0 20px;padding:0}.mejl li{margin:8px 0;line-height:1.45}.mejl li>span{font-size:13.5px;opacity:.95}.mejn{color:#e0702a;font-weight:700}.mejl .mejs{margin-left:6px;padding:3px 10px;font-size:12.5px}
+#sim{margin-top:0}#premio{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(5,5,7,.55);animation:prIn .3s ease}#premio.fue{opacity:0;transition:opacity .4s}#premio canvas{position:absolute;inset:0;pointer-events:none}#premio .pc{position:relative;max-width:360px;margin:16px;padding:20px 22px;text-align:center;background:#151517;border:2px solid #e0b43a;box-shadow:0 0 40px rgba(224,180,58,.35);color:#ece4d0;animation:prPop .45s cubic-bezier(.2,1.4,.4,1)}#premio img{width:74px;filter:drop-shadow(0 0 12px rgba(75,213,127,.7))}#premio h3{margin:4px 0 6px;font:900 22px Cinzel,serif;color:#e0b43a}#premio p{margin:6px 0;font-size:14.5px}#premio .pd{color:#4bd57f}#premio .pt{color:#ffe28a}#premio .pb{height:8px;background:#2a2a2e;border:1px solid #6b5318;margin:10px 0 4px}#premio .pb i{display:block;height:100%;background:linear-gradient(90deg,#4bd57f,#e0b43a)}#premio small{color:#a99f88}#premio button{display:block;margin:14px auto 0}@keyframes prIn{from{opacity:0}}@keyframes prPop{from{transform:scale(.6);opacity:0}}.mejl{margin:6px 0 0 20px;padding:0}.mejl li{margin:8px 0;line-height:1.45}.mejl li>span{font-size:13.5px;opacity:.95}.mejn{color:#e0702a;font-weight:700}.mejl .mejs{margin-left:6px;padding:3px 10px;font-size:12.5px}
 section{background:#f8efc9;border:12px solid #8a5426;border-radius:22px;padding:18px 20px 22px;margin-bottom:26px;
  box-shadow:0 6px 0 #3b200b,inset 0 0 0 3px #d9bd77,inset 0 0 40px rgba(170,120,40,.25)}
 .ban{width:max-content;max-width:100%;margin:-4px auto 16px;background:linear-gradient(#fffdf2,#f6e7b8);border:4px solid #8a5426;border-radius:16px;
@@ -409,6 +409,28 @@ function mejores(){const el=$('mejores'); if(!el)return;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.mejs'); if(!b)return; $('s1').value=b.dataset.a;$('s2').value=b.dataset.b;$('s1').dispatchEvent(new Event('input',{bubbles:true}));$('s2').dispatchEvent(new Event('input',{bubbles:true}));if(typeof sim==='function')sim();$('sim').scrollIntoView({behavior:'smooth',block:'start'})});
 {const _di=drawInv; drawInv=function(){_di.apply(this,arguments);try{mejores()}catch(e){}}; setTimeout(()=>{try{mejores()}catch(e){}},0)}
+// ---------- 🎉 Recompensa al registrar una mezcla ----------
+const TITULOS=[[1,'Aprendiz de alquimista'],[3,'Alquimista de almas'],[7,'Mezclador experto'],[15,'Maestro del Soul Mixer'],[30,'Archinigromante de las almas']];
+const titulo=n=>{let t=null;for(const x of TITULOS)if(n>=x[0])t=x;return t};
+function misMezclas(){const ses=window.necrosSesion&&necrosSesion(); if(!ses||typeof GUILD==='undefined')return 0; const yo=String(ses.usuario).toLowerCase(); return GUILD.filter(m=>String(m.jugador||'').toLowerCase()===yo).length}
+function parejaExiste(a,b){const k=[String(a.id),String(b.id)].sort().join('+'); return (typeof GUILD!=='undefined'?GUILD:[]).some(m=>m.pareja===k)}
+function premio(a,b,nueva,antes){const ses=window.necrosSesion&&necrosSesion(); const n=misMezclas(), t=titulo(n), t0=titulo(antes), sube=t&&(!t0||t[0]!==t0[0]);
+ const sig=TITULOS.find(x=>x[0]>n), base=t?t[0]:0, pct=sig?Math.round((n-base)/(sig[0]-base)*100):100;
+ let o=document.getElementById('premio'); if(o)o.remove(); o=document.createElement('div'); o.id='premio';
+ o.innerHTML=`<canvas></canvas><div class="pc"><img src="emblema.png" alt=""><h3>¡Gracias${ses?', '+esc(ses.usuario):''}!</h3>
+ <p>Registraste <b>${esc(a.n)} + ${esc(b.n)}</b>. Gracias a ti, todo el gremio mezcla con más certeza.</p>
+ ${nueva?'<p class="pd">🧭 <b>¡Pareja descubierta!</b> Eres el primero del gremio en registrarla.</p>':''}
+ ${sube?`<p class="pt">⬆️ ¡Nuevo título: <b>${t[1]}</b>!</p>`:t?`<p class="pt">Tu título: <b>${t[1]}</b></p>`:''}
+ <div class="pb"><i style="width:${pct}%"></i></div><small>Llevas <b>${n}</b> mezcla${n!==1?'s':''} registrada${n!==1?'s':''}${sig?` · te falta${sig[0]-n>1?'n':''} ${sig[0]-n} para «${sig[1]}»`:' · ¡título máximo!'}</small>
+ <button type="button" class="b">💀 Seguir</button></div>`;
+ document.body.appendChild(o); const cerrar=()=>{o.classList.add('fue');setTimeout(()=>o.remove(),400)}; o.querySelector('button').onclick=cerrar; o.onclick=e=>{if(e.target===o)cerrar()}; setTimeout(cerrar,9000);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const cv=o.querySelector('canvas'),x=cv.getContext('2d'); cv.width=innerWidth; cv.height=innerHeight; const cx=cv.width/2, cy=cv.height*.42, P=[];
+ const cols=sube||nueva?['#e0b43a','#ffe28a','#4bd57f','#ffffff']:['#4bd57f','#a0ffbe','#e0b43a'];
+ for(let i=0;i<(sube||nueva?160:90);i++){const an=Math.random()*Math.PI*2, v=3+Math.random()*7; P.push({x:cx,y:cy,vx:Math.cos(an)*v,vy:Math.sin(an)*v-2,r:1.5+Math.random()*3.5,c:cols[i%cols.length],t:0,alma:Math.random()<.12})}
+ let f0=0;(function pinta(){f0++; x.clearRect(0,0,cv.width,cv.height); for(const p of P){p.t++; p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy=p.vy*.985+.09; const a=Math.max(0,1-p.t/110); x.globalAlpha=a;
+  if(p.alma){x.font='18px serif';x.fillText('👻',p.x,p.y)}else{x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}} x.globalAlpha=1; if(f0<120&&document.body.contains(cv))requestAnimationFrame(pinta)})();
+}
 function route(){
  const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige una tropa para ver el plan.';return}
  if(route.last!==t.id){TPK=5;route.last=t.id}
@@ -456,9 +478,9 @@ async function pkSend(){
  if(!a||!b||!PK.set.size)return;
  const ses=window.necrosSesion&&necrosSesion(); if(!ses){necrosLogin();return say('Primero identifícate, nigromante.')}
  const res=[...PK.set].map(id=>{const u=U.get(id);return {n:u.n,id:u.id,pct:0,r:KR[u.id]||''}});
- $('pksend').disabled=true; say('Registrando…',true);
+ $('pksend').disabled=true; say('Registrando…',true); const _nueva=!parejaExiste(a,b), _antes=misMezclas();
  try{const d=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:(window.necrosToken?necrosToken():''),gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:''})})).json();
-  if(d.ok){PK.set=new Set(); await loadGuild(); sim(); const mm=$('pkmsg'); if(mm){mm.textContent='¡Mezcla registrada! La cripta lo recordará.';mm.style.color='#4bd57f'}}
+  if(d.ok){PK.set=new Set(); await loadGuild(); sim(); try{premio(a,b,_nueva,_antes)}catch(e){} const mm=$('pkmsg'); if(mm){mm.textContent='¡Mezcla registrada! La cripta lo recordará.';mm.style.color='#4bd57f'}}
   else {say(d.error||'No se pudo registrar.'); $('pksend').disabled=false}
  }catch(err){say('Error de conexión.'); $('pksend').disabled=false}
 }
@@ -521,6 +543,7 @@ async function loadGuild(){
   const pj=new Set(GUILD.map(m=>m.pareja)).size, js=new Set(GUILD.map(m=>m.jugador)).size;
   if(typeof hist==='function')hist(); if(typeof route==='function')route();
   $('gst').textContent=`Base del gremio: ${GUILD.length} mezcla${GUILD.length!==1?'s':''} registrada${GUILD.length!==1?'s':''} (${pj} pareja${pj!==1?'s distintas':''}, ${js} jugador${js!==1?'es':''}).`;
+  {const C=new Map(); GUILD.forEach(m=>{if(m.jugador)C.set(m.jugador,(C.get(m.jugador)||0)+1)}); const top=[...C].sort((a,b)=>b[1]-a[1]).slice(0,3); if(top.length)$('gst').innerHTML=esc($('gst').textContent)+'<br>🏆 Alquimistas del gremio: '+top.map((x,i)=>['🥇','🥈','🥉'][i]+' '+esc(x[0])+' ('+x[1]+(titulo(x[1])?' · '+titulo(x[1])[1]:'')+')').join(' · ')}
   sim();
  }catch(e){$('gst').textContent='No se pudo leer la base del gremio. Revisa la conexión o la URL de config.js.'}
 }
@@ -545,10 +568,10 @@ $('rsend').onclick=async()=>{
   return {n:u?u.n:n,id:u?u.id:'',pct:parseFloat(tr.querySelector('.rp').value.replace(',','.'))||0,r:tr.querySelector('.rr').value}}).filter(x=>x.n);
  if(!res.length)return msg('Agrega al menos un resultado.');
  const t=rsum(); if(Math.abs(t-100)>5)return msg(`Los porcentajes suman ${t.toLocaleString('es')} %; deben sumar ~100 %.`);
- $('rsend').disabled=true; msg('Enviando…',true);
+ $('rsend').disabled=true; msg('Enviando…',true); const _nueva2=!parejaExiste(a,b), _antes2=misMezclas();
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:(window.necrosToken?necrosToken():''),gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:$('rn').value.trim()})});
   const d=await r.json();
-  if(d.ok){msg('¡Mezcla registrada! La cripta lo recordará. Gracias por aportar, nigromante.',true);$('rt').querySelector('tbody').innerHTML='';for(let i=0;i<3;i++)addRow();$('rn').value='';await loadGuild()}
+  if(d.ok){msg('¡Mezcla registrada! La cripta lo recordará. Gracias por aportar, nigromante.',true);$('rt').querySelector('tbody').innerHTML='';for(let i=0;i<3;i++)addRow();$('rn').value='';await loadGuild();try{premio(a,b,_nueva2,_antes2)}catch(e){}}
   else msg(d.error||'No se pudo registrar.');
  }catch(e){msg('Error de conexión. Inténtalo de nuevo.')}
  $('rsend').disabled=false;
