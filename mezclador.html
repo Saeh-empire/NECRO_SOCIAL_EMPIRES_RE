@@ -331,9 +331,17 @@ function finals(items,t,needL){const P=t.pw,R=[];
 function hdist(items,P){let d=9;const L=P/0.78,H=P/0.55;
  for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j]; if(!comp(a.pw,b.pw))continue; const S=a.pw+b.pw, x=S<L?Math.log(L/S):S>H?Math.log(S/H):0; if(x<d)d=x}
  return d}
+function alcanzable(start,P){ // cota optimista: mezclando siempre las 2 más fuertes y con el mejor resultado, ¿se llega en 9 mezclas?
+ const s=start.map(x=>x.pw).sort((a,b)=>b-a); if(s.length<2)return false;
+ for(let k=0;k<=9;k++){const S=s[0]+s[1]; if(Math.max(S*0.78,s[0]*1.26)>=P)return true; s.unshift(Math.max(S*0.78,s[0]*1.26)); s.sort((a,b)=>b-a)}
+ return false}
 function plan(start,t,mode,cry,needL){
- const P=t.pw; let beam=[{items:start,steps:[]}], seen=new Set();
+ const P=t.pw; if(!alcanzable(start,P))return null;
+ const T0=performance.now();
+ const poda=it=>it.length<=16?it:it.slice().sort((a,b)=>b.pw-a.pw).slice(0,16);
+ let beam=[{items:poda(start),steps:[]}], seen=new Set();
  for(let depth=0;depth<=9;depth++){
+  if(performance.now()-T0>1500){plan.lento=true;return null}
   const done=beam.map(s=>({s,f:finals(s.items,t,needL)})).filter(x=>x.f.length).sort((x,y)=>x.f[0].sc-y.f[0].sc);
   if(done.length)return {steps:done[0].s.steps,fin:done[0].f.slice(0,5)};
   const next=[];
@@ -341,11 +349,11 @@ function plan(start,t,mode,cry,needL){
    for(let i=0;i<it.length;i++)for(let j=i+1;j<it.length;j++){const a=it[i],b=it[j]; if(!comp(a.pw,b.pw)||a.pw>=P||b.pw>=P)continue;
     const o=out1(a,b,mode); if(o.lo>=P)continue;
     const nw={n:'Resultado '+(s.steps.length+1),pw:Math.round(o.pw),L:a.L&&b.L,gen:true};
-    const items=(cry?it.slice():it.filter((_,k)=>k!==i&&k!==j)); items.push(nw);
+    const items=poda((cry?it.slice():it.filter((_,k)=>k!==i&&k!==j)).concat([nw]));
     const key=items.map(x=>x.id||Math.round(x.pw/50)).sort().join(','); if(seen.has(key))continue; seen.add(key);
     next.push({items,steps:s.steps.concat([{a,b,o,nw}]),h:hdist(items,P)})}});
   if(!next.length)return null;
-  next.sort((x,y)=>x.h-y.h); beam=next.slice(0,140);
+  next.sort((x,y)=>x.h-y.h); beam=next.slice(0,80);
  }
  return null}
 
@@ -388,8 +396,8 @@ function route(){
  let h=`<div class="big">${t.n} · poder ${f(P)}${needL?' · <span style="color:#d8323c">Legendaria</span>':''}</div><div>Necesitas dos tropas compatibles que sumen entre <b>${f(P/0.78)}</b> y <b>${f(P/0.55)}</b> (lo ideal, cerca de <b>${f(P/0.72)}</b>).</div>`;
  h+=topHtml(t);
  if(!start.length){$('res').innerHTML=h+'<p class="warn">Agrega tus tropas en el paso 2 para calcular el plan.</p>';return}
- const E=plan(start,t,'exp',cry,needL);
- if(!E){$('res').innerHTML=h+`<p class="warn">Con tus tropas actuales no encontré un camino (hasta 9 mezclas) que llegue a ${t.n}. Agrega tropas más fuertes o elige una meta menor.</p>`;return}
+ plan.lento=false; const E=plan(start,t,'exp',cry,needL);
+ if(!E){$('res').innerHTML=h+(plan.lento?`<p class="warn">El cálculo con tantas tropas tardaba demasiado y lo detuve. Prueba con una meta menor o quita tropas que no vayas a mezclar.</p>`:(P<Math.max(...start.map(x=>x.pw))?`<p class="warn">Con tus tropas actuales no encontré un camino a ${t.n}: para llegar hacen falta parejas compatibles más débiles que ${f(P)} y no tienes suficientes. Agrega más tropas o elige otra meta.</p>`:`<p class="warn">Con tus tropas actuales no se llega a ${t.n} en 9 mezclas o menos: está demasiado lejos de tu tropa más fuerte. Apunta primero a una meta intermedia.</p>`));return}
  const nm=u=>u.gen?`<i>${u.n}</i>`:u.n, fin=E.fin[0];
  if(!E.steps.length){h+=`<p class="ok">¡Ya puedes intentarlo!</p><ol>`+E.fin.map(x=>`<li>${x.known?'✅ ':''}<b>${x.a.n} + ${x.b.n}</b>${x.known?' (registrada por el gremio: '+t.n+' sale en su lista)':` (suma ${f(x.a.pw+x.b.pw)})`}${needL&&!(x.a.L&&x.b.L)?' · <span style="color:#e08a3c">no son dos Legendarias: solo 3 % de Legendaria</span>':''}</li>`).join('')+'</ol>'}
  else{
