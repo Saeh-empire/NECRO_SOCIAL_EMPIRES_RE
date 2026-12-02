@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jugar · Necros</title><script>if(/[?&]mini=1/.test(location.search))document.documentElement.classList.add("mini")</script><style>html.mini .guard,html.mini header.hd,html.mini footer.ft,html.mini #subir,html.mini #sug,html.mini #sugb,html.mini .frase,html.mini #nieblaw,html.mini .niebla,html.mini #nov,html.mini .wrapp>.intro,html.mini .cuenta{display:none!important}html.mini body{padding:0!important;margin:0!important;background:#0f0f11!important}html.mini main,html.mini .wrap,html.mini .wrapp{padding-top:6px!important;margin-top:0!important}</style><meta name="robots" content="noindex,nofollow"><script src="config.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151517"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Necros"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script><link rel="icon" href="icon-192.png"><style>
+html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:#0f0f11;color:#ece4d0;font:14px Inter,sans-serif;overflow:hidden}
+.jb{display:flex;align-items:center;gap:8px;padding:5px 10px;background:linear-gradient(#1a1416,#121214);border-bottom:2px solid #6b5318;flex:0 0 auto;flex-wrap:wrap}
+.jb img{width:30px;height:30px;object-fit:contain}.jb b{font:900 16px Cinzel,serif;color:#e0b43a;margin-right:auto}
+.jb a,.jb button{cursor:pointer;padding:6px 10px;background:#1a1a1c;border:1px solid #6b5318;color:#e0b43a;font:700 13px Cinzel,serif;text-decoration:none;white-space:nowrap}
+.jb button.on{background:#6e1016;color:#ece4d0;border-color:#e0b43a}
+.jz{flex:1;display:flex;min-height:0;position:relative}
+.jg{flex:1;position:relative;background:#000}.jg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.jg .nota{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#a99f88;z-index:0}
+.jg iframe{z-index:1}
+.jp{flex:0 0 380px;border-left:2px solid #6b5318;position:relative;background:#0f0f11}.jp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.jp[hidden]{display:none}
+@media(max-width:800px){.jp{position:absolute;right:0;top:0;bottom:0;width:min(92vw,400px);z-index:5;box-shadow:-8px 0 30px rgba(0,0,0,.7)}.jb b{font-size:14px}}
+</style></head><body><div class="jb"><img src="emblema.png" alt=""><b>Necros · Jugando</b>
+<button id="jpb" type="button" title="Mostrar u ocultar el panel de Necros">🪟 Panel Necros</button>
+<button id="jfs" type="button" title="Pantalla completa">⛶</button>
+<a href="https://empires.socialreborn.com/client/" target="_blank" rel="noopener" title="Si el juego no carga aquí">↗ Abrir aparte</a>
+<a href="./" title="Volver al portal">🏠</a></div>
+<div class="jz"><div class="jg"><div class="nota">Cargando Empires Reborn…<br>Si se queda en blanco o sale un error, el juego no permite abrirse dentro de otra página: usa «↗ Abrir aparte».</div>
+<iframe src="https://empires.socialreborn.com/client/" title="Empires Reborn" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe></div>
+<div class="jp" id="jp"><iframe src="mini.html?pip=1" title="Necros mini"></iframe></div></div><script>
+(function(){var p=document.getElementById('jp'),b=document.getElementById('jpb');
+ var abierto=innerWidth>800;try{var g=localStorage.getItem('necros_jugar_panel');if(g!==null&&innerWidth>800)abierto=g==='1'}catch(e){}
+ function pon(v){p.hidden=!v;b.classList.toggle('on',v);try{if(innerWidth>800)localStorage.setItem('necros_jugar_panel',v?'1':'0')}catch(e){}}
+ b.onclick=function(){pon(p.hidden)};pon(abierto);
+ document.getElementById('jfs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()};
+})();
+</script></body></html>
