@@ -403,13 +403,7 @@ function route(){
  else{
   h+=`<p class="ok">Plan óptimo: ${E.steps.length+1} mezcla${E.steps.length?'s':''} en total.</p><ol>`+E.steps.map((x,i)=>`<li><b>${nm(x.a)} + ${nm(x.b)}</b> → ${x.o.known?`✅ registrada por el gremio: sale una de ${x.o.known.map(u=>u.n+' ('+f(u.pw)+')').join(', ')}`:`sale una tropa de <b>${f(x.o.lo)}</b> a <b>${f(x.o.hi)}</b> de poder (lo esperado, ~${f(x.nw.pw)})`} = <i>${x.nw.n}</i>${x.nw.L?' · Legendaria':''}</li>`).join('')
    +`<li><b>${nm(fin.a)} + ${nm(fin.b)}</b> → aquí ya puede salir <b>${t.n}</b>${needL&&!(fin.a.L&&fin.b.L)?' · <span style="color:#e08a3c">ojo: no son dos Legendarias, solo 3 % de Legendaria</span>':''}</li></ol>`;
-  const W=plan(start,t,'worst',cry,needL), B=plan(start,t,'best',cry,needL), n=E.steps.length+1;
-  const cnt=x=>x?(x.steps.length+1)+' mezcla'+(x.steps.length?'s':''):'no alcanza con tus tropas';
-  h+=`<div class="pkbar" style="margin-top:10px"><b>¿Y si la suerte varía?</b> Cada resultado puede salir más débil o más fuerte de lo esperado:<ul style="margin:6px 0 0 18px;padding:0">
-   <li>😣 <b>Si siempre te toca lo más débil:</b> ${cnt(W)}${W&&W.steps.length+1>n?` (${W.steps.length+1-n} más que el plan)`:''}.</li>
-   <li>🙂 <b>Lo esperado:</b> ${n} mezcla${n>1?'s':''}.</li>
-   <li>🤩 <b>Si siempre te toca lo más fuerte:</b> ${cnt(B)}.</li></ul>
-   <div style="font-size:12.5px;opacity:.85;margin-top:6px">Después de cada mezcla, agrega en el paso 2 lo que te salió de verdad: el plan se recalcula con eso.</div></div>`;
+  h+=`<div style="font-size:12.5px;opacity:.85;margin-top:6px">Después de cada mezcla, agrega en el paso 2 lo que te salió de verdad: el plan se recalcula con eso.</div>`;
   h+=`<div>Cada mezcla pide de 1 a 8 cristales de almas y de 5 a 106 horas (según la generación).</div>`;
  }
  h+=`<div class="warn">Es una estimación por rango de poder. Las parejas con ✅ ya las registró el gremio y son seguras. En las demás, cada pareja tiene una lista fija: antes de mezclar, mira «Posibles resultados» y comprueba qué puede salir.</div>`;
