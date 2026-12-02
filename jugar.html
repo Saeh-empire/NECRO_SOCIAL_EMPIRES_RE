@@ -1,28 +1,37 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jugar · Necros</title><script>if(/[?&]mini=1/.test(location.search))document.documentElement.classList.add("mini")</script><style>html.mini .guard,html.mini header.hd,html.mini footer.ft,html.mini #subir,html.mini #sug,html.mini #sugb,html.mini .frase,html.mini #nieblaw,html.mini .niebla,html.mini #nov,html.mini .wrapp>.intro,html.mini .cuenta{display:none!important}html.mini body{padding:0!important;margin:0!important;background:#0f0f11!important}html.mini main,html.mini .wrap,html.mini .wrapp{padding-top:6px!important;margin-top:0!important}</style><meta name="robots" content="noindex,nofollow"><script src="config.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151517"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Necros"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script><link rel="icon" href="icon-192.png"><style>
-html,body{height:100%}body{margin:0;display:flex;flex-direction:column;background:#0f0f11;color:#ece4d0;font:14px Inter,sans-serif;overflow:hidden}
-.jb{display:flex;align-items:center;gap:8px;padding:5px 10px;background:linear-gradient(#1a1416,#121214);border-bottom:2px solid #6b5318;flex:0 0 auto;flex-wrap:wrap}
-.jb img{width:30px;height:30px;object-fit:contain}.jb b{font:900 16px Cinzel,serif;color:#e0b43a;margin-right:auto}
-.jb a,.jb button{cursor:pointer;padding:6px 10px;background:#1a1a1c;border:1px solid #6b5318;color:#e0b43a;font:700 13px Cinzel,serif;text-decoration:none;white-space:nowrap}
-.jb button.on{background:#6e1016;color:#ece4d0;border-color:#e0b43a}
-.jz{flex:1;display:flex;min-height:0;position:relative}
-.jg{flex:1;position:relative;background:#000}.jg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.jg .nota{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#a99f88;z-index:0}
-.jg iframe{z-index:1}
-.jp{flex:0 0 380px;border-left:2px solid #6b5318;position:relative;background:#0f0f11}.jp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.jp[hidden]{display:none}
-@media(max-width:800px){.jp{position:absolute;right:0;top:0;bottom:0;width:min(92vw,400px);z-index:5;box-shadow:-8px 0 30px rgba(0,0,0,.7)}.jb b{font-size:14px}}
-</style></head><body><div class="jb"><img src="emblema.png" alt=""><b>Necros · Jugando</b>
-<button id="jpb" type="button" title="Mostrar u ocultar el panel de Necros">🪟 Panel Necros</button>
-<button id="jfs" type="button" title="Pantalla completa">⛶</button>
-<a href="https://empires.socialreborn.com/client/" target="_blank" rel="noopener" title="Si el juego no carga aquí">↗ Abrir aparte</a>
-<a href="./" title="Volver al portal">🏠</a></div>
-<div class="jz"><div class="jg"><div class="nota">Cargando Empires Reborn…<br>Si se queda en blanco o sale un error, el juego no permite abrirse dentro de otra página: usa «↗ Abrir aparte».</div>
-<iframe src="https://empires.socialreborn.com/client/" title="Empires Reborn" allow="fullscreen; autoplay; clipboard-read; clipboard-write" allowfullscreen></iframe></div>
-<div class="jp" id="jp"><iframe src="mini.html?pip=1" title="Necros mini"></iframe></div></div><script>
-(function(){var p=document.getElementById('jp'),b=document.getElementById('jpb');
- var abierto=innerWidth>800;try{var g=localStorage.getItem('necros_jugar_panel');if(g!==null&&innerWidth>800)abierto=g==='1'}catch(e){}
- function pon(v){p.hidden=!v;b.classList.toggle('on',v);try{if(innerWidth>800)localStorage.setItem('necros_jugar_panel',v?'1':'0')}catch(e){}}
- b.onclick=function(){pon(p.hidden)};pon(abierto);
- document.getElementById('jfs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()};
+body{margin:0;min-height:100vh;background:#0f0f11 radial-gradient(ellipse at top,#2a0d12,#0f0f11 60%);color:#ece4d0;font:15px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+.lz{max-width:520px;margin:20px;padding:24px;border:2px solid #6b5318;background:rgba(15,15,17,.92);text-align:center}
+.lz img{width:84px}.lz h1{font:900 24px Cinzel,serif;color:#e0b43a;margin:6px 0 4px}.lz p{color:#c9bfa6;margin:6px 0}
+.paso{display:flex;gap:12px;align-items:center;text-align:left;margin:14px 0;padding:12px;border:1px solid #3a2e12;background:#151517}
+.paso .n{flex:0 0 34px;height:34px;border-radius:50%;background:#6e1016;border:1px solid #e0b43a;display:flex;align-items:center;justify-content:center;font:900 17px Cinzel,serif;color:#e0b43a}
+.paso.ok .n{background:#1d4a32;border-color:#4bd57f;color:#bff5d2}
+.paso button,.paso a{margin-left:auto;cursor:pointer;padding:9px 14px;background:#6e1016;border:1px solid #e0b43a;color:#ece4d0;font:700 14px Cinzel,serif;text-decoration:none;white-space:nowrap}
+.paso button:disabled{opacity:.4;cursor:default}
+.lz small{color:#8f8672}.lz .vol{display:inline-block;margin-top:10px;color:#e0b43a}
+</style></head><body><div class="lz"><img src="emblema.png" alt=""><h1>Jugar con Necros encima</h1>
+<p>El juego no permite abrirse dentro de otra página, así que Necros va <b>flotando encima del juego</b>.</p>
+<div id="pc"><div class="paso" id="p1"><span class="n">1</span><span>Abre Necros flotante. Arrástralo a una esquina.</span><button id="b1" type="button">🪟 Abrir</button></div>
+<div class="paso" id="p2"><span class="n">2</span><span>Abre el juego en otra pestaña. Necros se queda encima.</span><a href="https://empires.socialreborn.com/client/" target="_blank" rel="noopener">⚔️ Jugar ↗</a></div>
+<small>No cierres esta pestaña: si la cierras, la ventana flotante también se cierra.</small></div>
+<div id="cel" hidden><p>En este navegador la ventana flotante no está disponible. Usa la <a href="mini.html" style="color:#e0b43a">versión mini</a> en pantalla dividida (ahí están los pasos) y abre el juego aparte.</p>
+<div class="paso"><span class="n">⚔️</span><span>Abrir el juego</span><a href="https://empires.socialreborn.com/client/" target="_blank" rel="noopener">Jugar ↗</a></div></div>
+<a class="vol" href="./">🏠 Volver al portal</a></div><script>
+window.necrosFlotar=async function(){
+ var url=new URL('mini.html?pip=1',location.href).href;
+ if('documentPictureInPicture' in window){
+  try{if(documentPictureInPicture.window){documentPictureInPicture.window.focus();return true}
+   var w=await documentPictureInPicture.requestWindow({width:400,height:660});
+   var d=w.document;d.title='Necros mini';
+   var st=d.createElement('style');st.textContent='html,body{margin:0;height:100%;background:#0f0f11}iframe{border:0;width:100%;height:100%;display:block}';d.head.appendChild(st);
+   var f=d.createElement('iframe');f.src=url;d.body.appendChild(f);return true}catch(e){}
+ }
+ var p=window.open(url.replace('pip=1','pop=1'),'necros_mini','popup,width=400,height=680');
+ return !!p};
+</script><script>
+(function(){var pip='documentPictureInPicture' in window;
+ var p1=document.getElementById('p1'),p2=document.getElementById('p2'),b1=document.getElementById('b1');
+ if(!pip){document.getElementById('pc').hidden=true;document.getElementById('cel').hidden=false;return}
+ b1.onclick=async function(){var ok=await window.necrosFlotar();if(ok&&documentPictureInPicture.window){p1.classList.add('ok');b1.textContent='✓ Abierto';
+   documentPictureInPicture.window.addEventListener('pagehide',function(){p1.classList.remove('ok');b1.textContent='🪟 Abrir'})}};
 })();
 </script></body></html>
