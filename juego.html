@@ -236,7 +236,7 @@ section::before{left:8px}section::after{right:8px}
 #def .puerta.golpe{animation:golpe .35s}@keyframes golpe{25%{transform:translateX(-6px);background:#6e1016}75%{transform:translateX(6px)}}
 #def .en{position:absolute;cursor:crosshair;z-index:3;transform:translate(-50%,-50%)}#def .en img{width:100%;pointer-events:none;filter:drop-shadow(0 0 6px rgba(216,50,60,.6))}
 #def .en .hp{position:absolute;left:15%;right:15%;top:-6px;height:5px;background:#3a1a1a}#def .en .hp i{display:block;height:100%;background:#4bd57f}
-#def .en.hit img{filter:brightness(2.2) drop-shadow(0 0 10px #fff)}#def .en.boss img{filter:drop-shadow(0 0 12px rgba(224,180,58,.9))}
+#def .en .sk{text-align:center;line-height:1;filter:drop-shadow(0 0 8px rgba(75,213,127,.8))}#def .en.hit .sk,#def .en.hit img{filter:brightness(2.2) drop-shadow(0 0 10px #fff)}#def .en.boss img{filter:drop-shadow(0 0 12px rgba(224,180,58,.9))}
 #def .pts{position:absolute;z-index:5;pointer-events:none;font:900 18px Cinzel,serif;color:#e0b43a;text-shadow:0 2px 4px #000;animation:pts .8s ease-out forwards}@keyframes pts{to{transform:translateY(-40px);opacity:0}}
 #def .ola{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6;pointer-events:none;font:900 34px 'Cinzel Decorative',serif;color:#e0b43a;text-shadow:0 0 18px #000;animation:ola 1.6s ease-out forwards}@keyframes ola{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
 #def .inicio{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(10,10,12,.82);text-align:center;padding:16px}
@@ -294,12 +294,14 @@ const DEF=(function(){const A=[{"i":509,"p":32},{"i":510,"p":54},{"i":511,"p":99
   g.querySelector('.inicio')?.remove();const m=document.createElement('div');m.className='inicio';
   m.innerHTML=(t||`<h3>Defiende la cripta</h3><p>Las tropas bajan hacia la puerta. <b>Tócalas</b> antes de que lleguen.<br>Las grandes aguantan más golpes. No dejes que entren 10.</p>`)+`<p>Récord: <b>${mejorD}</b> pts</p><button class="jbtn" id="dgo">⚔️ ${t?'Otra vez':'Empezar'}</button>`;
   g.appendChild(m);$('dgo').onclick=start;$('dhud').innerHTML=''}
+ let POOL=[];function precarga(){const n=Math.min(60,A.length);for(let k=0;k<n;k++){const u=A[Math.random()*A.length|0],im=new Image();im.onload=()=>POOL.push({u,src:im.src});im.onerror=()=>{const m=new Image();m.onload=()=>POOL.push({u,src:m.src});m.src='mini/'+u.i+'.webp'};im.src='anim/'+u.i+'_andar.webp'}}
+ precarga();
  function start(){el().scrollIntoView({behavior:'smooth',block:'center'});el().querySelector('.inicio')?.remove();E.forEach(x=>x.d.remove());E=[];pts=0;muros=10;ola=1;muertes=0;combo=0;sp=0;vivo=true;anuncia('Ola 1');hud();last=performance.now();raf=requestAnimationFrame(loop)}
  function parar(){vivo=false;cancelAnimationFrame(raf)}
  function anuncia(t){const o=document.createElement('div');o.className='ola';o.textContent=t;el().appendChild(o);setTimeout(()=>o.remove(),1700)}
- function nuevo(){const g=el(),W=g.clientWidth,u=A[Math.random()*A.length|0],hp=u.p<1500?1:u.p<5000?2:u.p<10000?3:5,boss=hp>=5;
+ function nuevo(){const g=el(),W=g.clientWidth,pk=POOL.length?POOL[Math.random()*POOL.length|0]:null,u=pk?pk.u:A[Math.random()*A.length|0],hp=u.p<1500?1:u.p<5000?2:u.p<10000?3:5,boss=hp>=5;
   const sz=(innerWidth<600?68:82)*(boss?1.5:1)*(.85+hp*.08),d=document.createElement('div');d.className='en'+(boss?' boss':'');d.style.width=sz+'px';
-  d.innerHTML=`<div class="hp"><i style="width:100%"></i></div><img src="anim/${u.i}_andar.webp" alt="" onerror="this.src='mini/${u.i}.webp'">`;g.appendChild(d);
+  d.innerHTML=`<div class="hp"><i style="width:100%"></i></div>`+(pk?`<img src="${pk.src}" alt="">`:`<div class="sk" style="font-size:${sz*.7}px">💀</div>`);if(POOL.length<20)precarga();g.appendChild(d);
   const e={d,u,hp,h0:hp,x:sz/2+Math.random()*(W-sz),y:-sz/2,v:(28+ola*7+Math.random()*12)*(boss?.6:1),w:Math.random()*6,sz};
   d.onpointerdown=ev=>{ev.preventDefault();golpe(e,ev)};E.push(e)}
  function golpe(e,ev){if(!vivo||e.hp<=0)return;e.hp--;e.d.classList.add('hit');setTimeout(()=>e.d.classList.remove('hit'),90);e.d.querySelector('.hp i').style.width=(100*e.hp/e.h0)+'%';
