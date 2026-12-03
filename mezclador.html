@@ -81,7 +81,7 @@ footer{color:#f3e5b4;text-align:center;font-size:12px;padding:6px 0 26px}
 #rt td:first-child{width:55%}#rt td:first-child input{width:100%;box-sizing:border-box}#rt input[type=number]{width:72px;box-sizing:border-box}#rt select{max-width:120px}
 @media(max-width:700px){#rt input[type=number]{width:56px}#rt select{max-width:96px;font-size:12px}#reg .regf input{flex:1;min-width:0}}
 #rt .x{background:none;border:0;color:#a33;font-weight:900;font-size:18px;cursor:pointer}
-#rsum{font-weight:800;color:#5c3613}#rmsg{font-weight:800}
+#rsum{display:none}#rt th:nth-child(2),#rt td:nth-child(2){display:none}#rmsg{font-weight:800}
 .rules{font-size:13px;color:#5c3613;margin-top:10px}
 @media(max-width:700px){#sim .cols{grid-template-columns:1fr}#mix .cols{grid-template-columns:1fr}.row{grid-template-columns:1fr}.lab{text-align:left}.title h1{font-size:28px}section{border-width:8px;padding:12px}}.nav{display:inline-block;margin-top:10px;font:800 15px 'Trebuchet MS',sans-serif;color:#fff3cf;background:linear-gradient(#2c6b58,#174a3c);border:2px solid #e5b445;border-radius:10px;padding:8px 16px;text-decoration:none}.nav:hover{filter:brightness(1.15)}main{display:flex;flex-direction:column}#sim{order:1}#mej{order:2}#hist{order:3}#mix{order:4}#mix,#sim{margin-bottom:22px}#mixd>summary.big{cursor:pointer;display:block;text-align:center;margin:6px auto 4px;max-width:340px;padding:10px 14px;border:1px solid #e0b43a;background:#2a2214;color:#e0b43a;font:700 15px Cinzel,serif;list-style:none}#mixd>summary.big::-webkit-details-marker{display:none}#mixd[open]>summary.big{background:#6e1016;color:#ece4d0}.spick{display:flex;gap:10px;align-items:center}.spick input{flex:1;font-size:16px;padding:10px 12px}.sph{width:64px;height:58px;flex:0 0 64px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 65%,#2d4034 0,#161a18 60%,#0f1011 100%);border:1px solid #3a3322}.sph img{max-width:60px;max-height:56px}.splus{text-align:center;font:700 22px Cinzel,serif;color:#e0b43a;margin:4px 0 -4px}details.mas{margin-top:12px}details.mas>summary{cursor:pointer;font-size:13px;opacity:.85}#hist{margin-top:22px}.hbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}.hbar input{flex:1;min-width:220px;background:#0d0d0e;color:#ece4d0;border:1px solid #6b5318;padding:8px 10px;font:14px Inter,sans-serif}#hn{font-size:13px;opacity:.8}
 .hc{border:1px solid rgba(224,180,58,.35);background:rgba(15,15,17,.75);padding:10px 12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:12px;align-items:center}
@@ -292,8 +292,8 @@ section::before{left:8px}section::after{right:8px}
  <div class="regf" id="rses"></div>
  <div class="mxcap"><label class="b mxb">📷 Registrar desde capturas<input type="file" id="mxfile" accept="image/*" multiple hidden></label> <button type="button" class="b mxb" id="mxpeg">📋 Pegar</button><span class="note">Sube o pega (Ctrl + V) la captura del <b>Mezclador de Almas</b> con tus dos tropas y la de <b>Posibles resultados</b>.</span></div>
  <div id="mxres" hidden></div>
- <details><summary style="cursor:pointer;font-weight:700">Registro con porcentajes (opcional)</summary>
- <p class="note" style="text-align:left;margin:8px 0">Si quieres dejar también los porcentajes de «Probabilidades», copia aquí cada resultado con su %. Lo normal es marcar los resultados arriba, en el simulador.</p>
+ <details><summary style="cursor:pointer;font-weight:700">Registrar resultados a mano</summary>
+ <p class="note" style="text-align:left;margin:8px 0">Escribe cada tropa que te aparece en «Posibles resultados». No hace falta poner porcentajes.</p>
  <table id="rt"><thead><tr><th>Resultado</th><th>%</th><th>Rareza</th><th></th></tr></thead><tbody></tbody></table>
  <div class="regf"><button class="b" id="radd">+ Resultado</button><span id="rsum"></span></div>
  <textarea id="rn" rows="2" placeholder="Notas (opcional): cristales que pidió, horas, qué salió…"></textarea>
@@ -482,7 +482,7 @@ function mxSel(it,cls){return `<div class="mxi${it.R[0].sc<.7?' dud':''}"><img s
 function mxPinta(){const {P,H}=MXC.res,el=$('mxres');
  el.innerHTML=(P.length?`<h5>Tropas que mezclaste</h5><div class="mxl">${P.map(p=>mxSel(p,'mxp')).join('')}</div>`:'<p class="warn">Falta la captura con las dos tropas en el Mezclador.</p>')+
   (H.length?`<h5>Posibles resultados (${H.length})</h5><div class="mxl">${H.map(h=>mxSel(h,'mxh')).join('')}</div>`:'<p class="warn">Falta la captura de «Posibles resultados».</p>')+
-  `<p class="note" style="text-align:left">Revisa las ⚠️. Luego toca <b>Pasar al registro</b>: se llena el simulador y el formulario; puedes agregar los % y enviar.</p><div class="regf"><button class="b" id="mxok">✔ Pasar al registro</button><button class="b" id="mxno" style="background:#1a1a1c">Cancelar</button></div>`}
+  `<p class="note" style="text-align:left">Revisa las ⚠️. Luego toca <b>Pasar al registro</b>: se llena el simulador y el formulario; solo toca <b>Enviar mezcla</b>.</p><div class="regf"><button class="b" id="mxok">✔ Pasar al registro</button><button class="b" id="mxno" style="background:#1a1a1c">Cancelar</button></div>`}
 function mxPasar(){const el=$('mxres'),ps=[...el.querySelectorAll('.mxp')].map(s=>U.get(s.value)).filter(Boolean),hs=[...el.querySelectorAll('.mxh')].map(s=>U.get(s.value)).filter(Boolean);
  if(ps.length===2){$('s1').value=ps[0].n;$('s2').value=ps[1].n;['s1','s2'].forEach(i=>$(i).dispatchEvent(new Event('input',{bubbles:true})));sim()}
  if(hs.length){const d=$('rt').closest('details');if(d)d.open=true;$('rt').querySelector('tbody').innerHTML='';hs.forEach(u=>addRow(u.n,'',KR[u.id]||''));if(typeof rsum==='function')rsum()}
@@ -631,7 +631,6 @@ $('rsend').onclick=async()=>{
  const res=[...document.querySelectorAll('#rt tbody tr')].map(tr=>{const n=tr.querySelector('.rnm').value.trim(), u=byName.get(n.toLowerCase());
   return {n:u?u.n:n,id:u?u.id:'',pct:parseFloat(tr.querySelector('.rp').value.replace(',','.'))||0,r:tr.querySelector('.rr').value}}).filter(x=>x.n);
  if(!res.length)return msg('Agrega al menos un resultado.');
- const t=rsum(); if(Math.abs(t-100)>5)return msg(`Los porcentajes suman ${t.toLocaleString('es')} %; deben sumar ~100 %.`);
  $('rsend').disabled=true; msg('Enviando…',true); const _nueva2=!parejaExiste(a,b), _antes2=misMezclas();
  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({t:(window.necrosToken?necrosToken():''),gremio:ses.gremio,jugador:ses.usuario,u1:a.n,u1_id:a.id,u2:b.n,u2_id:b.id,resultados:res,notas:$('rn').value.trim()})});
   const d=await r.json();
