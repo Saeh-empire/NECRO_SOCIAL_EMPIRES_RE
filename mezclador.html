@@ -468,8 +468,12 @@ async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML
   if(fila&&fila.length>=2&&!hijos){hijos=fila.sort((a,b)=>a.x-b.x).map(b=>{const w=Math.round(b.w*1.35),cx=b.x+b.w/2,bot=b.y-Math.round(b.w*.12);return{x:Math.round(cx-w/2),y:bot-w,w,h:w}}).filter(b=>b.y>=0&&b.x>=0&&b.x+b.w<=W)
    .map(b=>({b,v:mxVec(px,W,b,.04),foto:mxFoto(cv,b)}));continue}
   // ¿pantalla de padres? dos marcos oscuros grandes en la misma fila
-  const fr=mxComp(px,W,H,(r,g,b)=>r<120&&g<90&&b<70&&r>g,W*.06,W*.3,(w,h)=>Math.abs(w-h)<Math.max(w,h)*.2);
-  let par=null;for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j];if(Math.abs(a.w-b.w)<a.w*.12&&Math.abs(a.y-b.y)<a.h*.3&&(!par||a.w>par[0].w))par=[a,b].sort((p,q)=>p.x-q.x)}
+  // botones marrones «ELEGIR» debajo de cada tropa: el retrato está justo encima
+  const eb=mxComp(px,W,H,(r,g,b)=>r>70&&r<180&&g>30&&g<110&&b<70&&r-g>25&&g-b>10,W*.08,W*.3,(w,h)=>w>2.3*h&&h>W*.02);
+  let par=null,sep=0;for(let i=0;i<eb.length;i++)for(let j=i+1;j<eb.length;j++){const a=eb[i],b=eb[j];if(Math.abs(a.w-b.w)<a.w*.08&&Math.abs(a.y-b.y)<a.h*.5&&Math.abs(a.x-b.x)>a.w*1.5&&Math.abs(a.x-b.x)>sep){sep=Math.abs(a.x-b.x);par=[a,b]}}
+  if(par)par=par.sort((p,q)=>p.x-q.x).map(b=>{const sd=Math.round(b.w*1.12),cx=b.x+b.w/2,bot=b.y-Math.round(b.w*.16);return{x:Math.max(0,Math.round(cx-sd/2)),y:Math.max(0,bot-sd),w:sd,h:sd}});
+  else{const fr=mxComp(px,W,H,(r,g,b)=>r<120&&g<90&&b<70&&r>g,W*.06,W*.3,(w,h)=>Math.abs(w-h)<Math.max(w,h)*.2);
+   for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j];if(Math.abs(a.w-b.w)<a.w*.12&&Math.abs(a.y-b.y)<a.h*.3&&(!par||a.w>par[0].w))par=[a,b].sort((p,q)=>p.x-q.x)}}
   if(par&&!padres)padres=par.map(b=>({b,v:mxVec(px,W,b,.1),foto:mxFoto(cv,b)}))}
  if(!padres&&!hijos){el.innerHTML='<p class="warn">No reconocí esas capturas. Usa la pantalla del <b>Mezclador de Almas</b> con las dos tropas puestas y la de <b>Posibles resultados</b>.</p>';return}
  const P=padres?padres.map(p=>({...p,R:mxRank(p.v,C,id=>U.has(id))})):[];
