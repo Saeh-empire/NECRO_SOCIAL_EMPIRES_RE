@@ -311,7 +311,7 @@ function drawTropas(keep){const q=keep&&$('tq')?$('tq').value:'';
  <p>Escribe el nombre de una tropa que tengas y <b>tócala para agregarla</b>. Si tienes varias iguales, usa <b>＋</b>.</p>
  <div class="row"><input id="tq" placeholder="Escribe una tropa… (p. ej. ent, valquiria, dragón)" style="flex:1;min-width:240px;font-size:16px;padding:10px 12px" autocomplete="off"></div>
  <div id="tres"></div>
- <label class="capbtn">📷 Agregar desde capturas del juego<input type="file" id="capfile" accept="image/*" multiple></label> <span class="mut">Sube capturas del <b>Almacén de unidades</b> (todas sus páginas) o de la <b>barra de tropas con «×N»</b>.</span>
+ <label class="capbtn">📷 Agregar desde capturas del juego<input type="file" id="capfile" accept="image/*" multiple></label> <button type="button" class="capbtn" id="cappeg">📋 Pegar captura</button> <span class="mut">Sube o <b>pega</b> (Ctrl + V) capturas del <b>Almacén de unidades</b> (todas sus páginas) o de la <b>barra de tropas con «×N»</b>. En PC: <b>Windows + Shift + S</b>, recortas y pegas aquí.</span>
  <div id="capres" hidden></div>
  <p class="mut">${ses?'✔ Se guarda sola en tu cuenta.':'Se guarda en este dispositivo. <b>Inicia sesión</b> para no perderla y verla en otros dispositivos.'}</p></div>
  <div class="box"><h3>Mi colección</h3><div id="tcol"></div></div>`;
@@ -570,6 +570,17 @@ document.addEventListener('change',e=>{if(e.target.id==='capfile'&&e.target.file
  if(e.target.classList.contains('capsel')){const i=+e.target.closest('.capi').dataset.i;if(e.target.value==='buscar'){const q=nrm((prompt('¿Qué tropa es? Escribe su nombre:')||'').trim());const u=q&&U.filter(u=>u.pw>0&&nrm(u.n).includes(q)).sort((a,b)=>(nrm(a.n)===q?0:nrm(a.n).startsWith(q)?1:2)-(nrm(b.n)===q?0:nrm(b.n).startsWith(q)?1:2))[0];if(!u){alert('No encontré esa tropa.');e.target.value=String(CAP.G[i].id);return}const o=document.createElement('option');o.value=u.id;o.textContent=u.n;e.target.insertBefore(o,e.target.firstChild);e.target.value=String(u.id)}CAP.G[i].id=e.target.value==='x'?'x':+e.target.value;const u=UB.get(CAP.G[i].id),p=e.target.closest('.capi').querySelector('.capp');if(p)p.innerHTML=u?img(u):''}});
 document.addEventListener('click',e=>{const m=e.target.closest('.capm');if(m){const it=m.closest('.capi'),g=CAP.G[+it.dataset.i];g.n=Math.max(0,g.n+(+m.dataset.d));it.querySelector('.capn').textContent=g.n}
  if(e.target.id==='capsum')capGuardar(false);if(e.target.id==='caprep'&&confirm('¿Reemplazar toda tu lista de tropas por lo que encontré en las capturas?'))capGuardar(true);if(e.target.id==='capno'){$('capres').hidden=true;CAP.G=[]}});
+
+// ---- Pegar captura (Ctrl+V o botón) ----
+const CAP_PEG=[];let capPegT=0;
+function capEncolar(fs){if(!fs.length)return;CAP_PEG.push(...fs);clearTimeout(capPegT);const el=$('capres');if(el){el.hidden=false;el.innerHTML=`<p class="mut">📋 ${CAP_PEG.length} captura${CAP_PEG.length>1?'s':''} pegada${CAP_PEG.length>1?'s':''}… si tienes más páginas, pégalas ahora.</p>`}
+ capPegT=setTimeout(()=>{const f=CAP_PEG.splice(0);capProcesar(f)},1800)}
+document.addEventListener('paste',e=>{if(!$('capfile'))return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')&&t.type!=='file')return;
+ const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith('image/'));if(fs.length){e.preventDefault();capEncolar(fs)}});
+document.addEventListener('click',async e=>{if(e.target.id!=='cappeg')return;
+ try{const it=await navigator.clipboard.read();const fs=[];for(const i of it){const ty=i.types.find(t=>t.startsWith('image/'));if(ty)fs.push(new File([await i.getType(ty)],'captura.png',{type:ty}))}
+  if(fs.length)capEncolar(fs);else alert('No hay ninguna imagen copiada. Toma la captura (en PC: Windows + Shift + S) y vuelve a tocar «Pegar».')}
+ catch(err){alert('Tu navegador no deja pegar con el botón. En PC usa Ctrl + V aquí en la página; en el celular, guarda la captura y usa «📷 Agregar desde capturas».')}});
 
 </script>
 <footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Portal del gremio Necros · Empires Reborn · <a href="galeria.html">🖼️ Galería</a></p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
