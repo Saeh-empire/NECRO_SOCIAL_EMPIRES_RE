@@ -311,7 +311,7 @@ function drawTropas(keep){const q=keep&&$('tq')?$('tq').value:'';
  <p>Escribe el nombre de una tropa que tengas y <b>tócala para agregarla</b>. Si tienes varias iguales, usa <b>＋</b>.</p>
  <div class="row"><input id="tq" placeholder="Escribe una tropa… (p. ej. ent, valquiria, dragón)" style="flex:1;min-width:240px;font-size:16px;padding:10px 12px" autocomplete="off"></div>
  <div id="tres"></div>
- <label class="capbtn">📷 Agregar desde capturas del juego<input type="file" id="capfile" accept="image/*" multiple></label> <span class="mut">Toma captura de la pantalla «Usar unidad» (todas sus páginas) y súbelas.</span>
+ <label class="capbtn">📷 Agregar desde capturas del juego<input type="file" id="capfile" accept="image/*" multiple></label> <span class="mut">Toma captura del <b>Almacén de unidades</b> (todas sus páginas) y súbelas.</span>
  <div id="capres" hidden></div>
  <p class="mut">${ses?'✔ Se guarda sola en tu cuenta.':'Se guarda en este dispositivo. <b>Inicia sesión</b> para no perderla y verla en otros dispositivos.'}</p></div>
  <div class="box"><h3>Mi colección</h3><div id="tcol"></div></div>`;
@@ -526,7 +526,7 @@ async function capProcesar(files){const el=$('capres');el.innerHTML='<p class="m
    const key=top.id;let g=G.get(key);if(!g){const t=document.createElement('canvas');t.width=64;t.height=64;const tx=t.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,64,64);const s=Math.max(f.box.w,f.box.h);tx.drawImage(cv,f.box.x-(s-f.box.w)/2,f.box.y-(s-f.box.h)/2,s,s,0,0,64,64);
     g={id:key,n:0,sc:top.sc,alt:R.map(r=>r.id),foto:t.toDataURL()};G.set(key,g)}g.n++;g.sc=Math.min(g.sc,top.sc)}}
  CAP.G=[...G.values()].sort((a,b)=>a.sc-b.sc);capPintar(total)}
-function capPintar(total){const el=$('capres');if(!CAP.G.length){el.innerHTML='<p class="mut">No encontré tropas en esa captura. Usa la pantalla de <b>«Usar unidad»</b> (tropas con fondo blanco) y que se vean completas.</p>';return}
+function capPintar(total){const el=$('capres');if(!CAP.G.length){el.innerHTML='<p class="mut">No encontré tropas en esa captura. Usa capturas del <b>Almacén de unidades</b> (tropas con fondo blanco y botón «Usar unidad») y que se vean completas.</p>';return}
  const dud=CAP.G.filter(g=>g.sc<.75).length;
  el.innerHTML=`<p>Encontré <b>${total}</b> tropa${total!==1?'s':''} de <b>${CAP.G.length}</b> tipos.${dud?` Revisa las <b>${dud}</b> marcadas con ⚠️ (no estoy seguro).`:' Revisa que todo esté bien.'}</p>
  <div class="capl">${CAP.G.map((g,i)=>{const u=UB.get(g.id);return `<div class="capi${g.sc<.75?' dud':''}" data-i="${i}"><img class="capf" src="${g.foto}" alt=""><div class="capd">
