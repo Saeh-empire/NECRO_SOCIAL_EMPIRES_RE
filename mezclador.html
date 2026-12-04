@@ -264,7 +264,7 @@ section::before{left:8px}section::after{right:8px}
 <li><b>Qué sale:</b> metes 2 tropas y sale <b>1 tropa nueva al azar</b>, siempre más fuerte que la mejor de las dos.</li>
 <li><b>Qué tan fuerte:</b> suma el poder de las dos; el resultado suele quedar entre el <b>55 % y el 78 %</b> de esa suma. <i>Ej.: King Kong (9.500) + Araña espinosa (6.600) = 16.100 → sale entre ~9.500 y ~12.560.</i></li>
 <li><b>Tropa muy débil:</b> si una de las dos es muy débil, el resultado puede llegar hasta <b>1,26 veces la más fuerte</b>. <i>Ej.: Caballero arquero poderoso (180) + Valquiria (845) dio tropas de ~1.050.</i></li>
-<li><b>Con quién se mezcla:</b> solo tropas del mismo escalón de poder o de uno vecino: hasta 100 · 100–300 · 300–1.000 · 1.000–2.000 · 2.000–6.000 · 6.000–20.000 · 20.000–60.000 · 60.000–200.000 · 200.000–600.000 · más de 600.000. <i>Los escalones por encima de 2.000 son una estimación (coinciden con todas las mezclas registradas por el gremio) y se irán afinando.</i></li>
+<li><b>Con quién se mezcla:</b> solo tropas del mismo escalón de poder o de uno vecino: hasta 100 · 100–300 · 300–1.000 · 1.000–2.000 · 2.000–7.000 · 7.000–16.000 · 16.000–25.000 · 25.000–60.000 · 60.000–200.000 · 200.000–600.000 · más de 600.000. <i>Hasta 25.000 están comprobados con el juego y las mezclas del gremio; por encima son una estimación. Además, algunas parejas el juego las rechaza aunque estén en escalones vecinos (por ejemplo, Dragón estelar con cualquier tropa de 20.720 o menos).</i></li>
 <li><b>Rareza:</b> dos Normales dan una Especial; dos Legendarias dan siempre una Legendaria.</li>
 <li><b>Pierdes las dos tropas</b>, salvo que uses <b>cristales de almas</b> (de 1 a 8, según la tropa). Sin cristal: 14 % de que te devuelva una y 6 % de que te devuelva las dos.</li>
 <li><b>Espera:</b> de 5 a 106 horas, según la tropa.</li>
@@ -315,13 +315,13 @@ let inv; try{inv=JSON.parse(localStorage.getItem('codice_leg')||'null')}catch(e)
 const save=()=>{try{localStorage.setItem('codice_leg',JSON.stringify(inv))}catch(e){} if(window.necrosPerfilCambio)necrosPerfilCambio()};
 document.addEventListener('necros-perfil',()=>{try{const v=JSON.parse(localStorage.getItem('codice_leg')||'[]');inv=Array.isArray(v)?v.map(String):[]}catch(e){inv=[]} drawInv(); route()});
 const f=n=>Math.round(n).toLocaleString('es');
-// Escalones de mezcla. Hasta 2.000 son los del juego; por encima, estimados (provisional) y comprobados con las 54 mezclas registradas.
-const CORTES=[100,300,1000,2000,6000,20000,60000,200000,600000];
+// Escalones de mezcla. Hasta 2.000 son los del juego; 7.000, 16.000 y 25.000 salen de las listas «Elegir» del juego (Saeh, 03/12/2026) y de las mezclas del gremio; por encima de 25.000, estimados.
+const CORTES=[100,300,1000,2000,7000,16000,25000,60000,200000,600000];
 const tier=p=>{let i=0;while(i<CORTES.length&&p>=CORTES[i])i++;return i}, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
 // Parejas que el juego NO deja mezclar aunque el poder encaje (comprobadas en el juego).
 // Rechazos comprobados en el juego. NOTOP: esa tropa, como la más fuerte de la pareja, no se mezcla con nada de ese poder o menos
-// (Dragón estelar 25.600 no se mezcla con Dragón dinastía 20.720 ni con nada más débil: comprobado por Saeh el 03/12/2026).
-const NOMIX=new Set([]), NOTOP={'2063':20720}, nomix=(a,b)=>{if(!a.id||!b.id)return false; if(NOMIX.has([String(a.id),String(b.id)].sort().join('+')))return true; const hi=a.pw>=b.pw?a:b, lo=hi===a?b:a, v=NOTOP[String(hi.id)]; return v!=null&&lo.pw<=v}, mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
+// (Dragón estelar 25.600 no se mezcla con Dragón dinastía 20.720 ni con nada más débil; Dragón dinastía no se mezcla con Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
+const NOMIX=new Set(['2013+837']), NOTOP={'2063':20720}, nomix=(a,b)=>{if(!a.id||!b.id)return false; if(NOMIX.has([String(a.id),String(b.id)].sort().join('+')))return true; const hi=a.pw>=b.pw?a:b, lo=hi===a?b:a, v=NOTOP[String(hi.id)]; return v!=null&&lo.pw<=v}, mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
 function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
