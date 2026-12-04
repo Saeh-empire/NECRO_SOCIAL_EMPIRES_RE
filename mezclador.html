@@ -264,7 +264,7 @@ section::before{left:8px}section::after{right:8px}
 <li><b>Qué sale:</b> metes 2 tropas y sale <b>1 tropa nueva al azar</b>, siempre más fuerte que la mejor de las dos.</li>
 <li><b>Qué tan fuerte:</b> suma el poder de las dos; el resultado suele quedar entre el <b>55 % y el 78 %</b> de esa suma. <i>Ej.: King Kong (9.500) + Araña espinosa (6.600) = 16.100 → sale entre ~9.500 y ~12.560.</i></li>
 <li><b>Tropa muy débil:</b> si una de las dos es muy débil, el resultado puede llegar hasta <b>1,26 veces la más fuerte</b>. <i>Ej.: Caballero arquero poderoso (180) + Valquiria (845) dio tropas de ~1.050.</i></li>
-<li><b>Con quién se mezcla:</b> solo tropas del mismo escalón de poder o de uno vecino: hasta 100 · 100–300 · 300–1.000 · 1.000–2.000 · 2.000–7.000 · 7.000–16.000 · 16.000–25.000 · 25.000–60.000 · 60.000–200.000 · 200.000–600.000 · más de 600.000. <i>Hasta 25.000 están comprobados con el juego y las mezclas del gremio; por encima son una estimación. Además, algunas parejas el juego las rechaza aunque estén en escalones vecinos (por ejemplo, Dragón estelar con cualquier tropa de 20.720 o menos).</i></li>
+<li><b>Con quién se mezcla:</b> la tropa más débil necesita un poder mínimo, que depende de la más fuerte: hasta 345 → cualquiera · 346–1.999 → 100 · 2.000–2.599 → 700 · 2.600–3.999 → 1.000 · 4.000–5.999 → 1.700 · 6.000–12.399 → 2.500 · 12.400–12.599 → 4.000 · 12.600–16.499 → 5.900 · 16.500–24.999 → 7.000 · desde 25.000 → unos 4/5 de su poder. <i>Sale de las listas «Elegir» del juego y de las mezclas del gremio; por encima de 25.000 es una estimación. Algunas parejas el juego las rechaza aunque el poder encaje.</i></li>
 <li><b>Rareza:</b> dos Normales dan una Especial; dos Legendarias dan siempre una Legendaria.</li>
 <li><b>Pierdes las dos tropas</b>, salvo que uses <b>cristales de almas</b> (de 1 a 8, según la tropa). Sin cristal: 14 % de que te devuelva una y 6 % de que te devuelva las dos.</li>
 <li><b>Espera:</b> de 5 a 106 horas, según la tropa.</li>
@@ -315,13 +315,13 @@ let inv; try{inv=JSON.parse(localStorage.getItem('codice_leg')||'null')}catch(e)
 const save=()=>{try{localStorage.setItem('codice_leg',JSON.stringify(inv))}catch(e){} if(window.necrosPerfilCambio)necrosPerfilCambio()};
 document.addEventListener('necros-perfil',()=>{try{const v=JSON.parse(localStorage.getItem('codice_leg')||'[]');inv=Array.isArray(v)?v.map(String):[]}catch(e){inv=[]} drawInv(); route()});
 const f=n=>Math.round(n).toLocaleString('es');
-// Escalones de mezcla. Hasta 2.000 son los del juego; 7.000, 16.000 y 25.000 salen de las listas «Elegir» del juego (Saeh, 03/12/2026) y de las mezclas del gremio; por encima de 25.000, estimados.
-const CORTES=[100,300,1000,2000,7000,16000,25000,60000,200000,600000];
-const tier=p=>{let i=0;while(i<CORTES.length&&p>=CORTES[i])i++;return i}, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
-// Parejas que el juego NO deja mezclar aunque el poder encaje (comprobadas en el juego).
-// Rechazos comprobados en el juego. NOTOP: esa tropa, como la más fuerte de la pareja, no se mezcla con nada de ese poder o menos
-// (Dragón estelar 25.600 no se mezcla con Dragón dinastía 20.720 ni con nada más débil; Dragón dinastía no se mezcla con Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
-const NOMIX=new Set(['2013+837']), NOTOP={'2063':20720}, nomix=(a,b)=>{if(!a.id||!b.id)return false; if(NOMIX.has([String(a.id),String(b.id)].sort().join('+')))return true; const hi=a.pw>=b.pw?a:b, lo=hi===a?b:a, v=NOTOP[String(hi.id)]; return v!=null&&lo.pw<=v}, mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
+// Con quién se mezcla una tropa: la más débil de la pareja necesita un poder mínimo que depende de la más fuerte.
+// Tabla sacada de las listas «Elegir» del juego (Saeh, 04/12/2026) y de todas las mezclas del gremio. Por encima de 25.000, estimada.
+const MINP=[[0,0],[346,100],[2000,700],[2600,1000],[4000,1700],[6000,2500],[12400,4000],[12600,5900],[16500,7000],[25000,21000]];
+const minPareja=x=>{if(x>=25000)return Math.max(21000,Math.round(x*.82)); let m=0; for(const [t,v] of MINP) if(x>=t) m=v; return m};
+const comp=(a,b)=>Math.min(a,b)>=minPareja(Math.max(a,b));
+// Parejas que el juego rechaza aunque el poder encaje (Dragón dinastía + Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
+const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))), mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
 function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
@@ -531,7 +531,6 @@ drawInv(); route();
 // ---- Simulador del Soul Mixer ----
 const KR={"606": "S", "607": "S", "550": "S", "603": "E", "578": "E", "577": "E", "613": "E", "809": "E", "629": "E", "646": "E", "614": "E", "752": "E", "2021": "E", "2030": "E", "612": "E", "619": "E", "632": "E", "621": "E", "645": "E", "701": "E", "750": "E", "687": "E", "760": "E", "705": "E", "759": "E", "761": "E", "560": "E", "774": "E", "702": "E", "754": "E", "867": "E", "780": "E", "635": "E", "749": "E", "640": "L", "638": "L", "536": "L", "557": "L", "533": "L", "796": "L", "618": "L", "534": "L", "554": "L", "652": "L", "712": "L", "727": "L", "706": "L", "683": "L", "878": "L", "2006": "L", "641": "L", "556": "L", "555": "L", "850": "L", "868": "L", "854": "L", "876": "L", "890": "L", "715": "L", "694": "L", "2128": "L", "643": "L", "661": "L", "651": "L", "672": "L", "698": "L", "710": "L", "725": "L", "768": "L", "769": "L", "784": "L", "790": "L", "813": "L", "814": "L", "820": "L", "849": "L", "892": "L", "2001": "L", "2004": "L", "2014": "L", "2017": "L", "2024": "L", "2040": "L", "2044": "L", "2049": "L", "2064": "L", "2070": "L", "2076": "L", "2078": "L", "2083": "L", "2084": "L", "2091": "L", "2092": "L", "2096": "L", "2110": "L", "2122": "L", "2130": "L", "2133": "L", "2141": "L", "2146": "L", "2147": "L", "2172": "L", "2175": "L", "2178": "L", "2181": "L", "2184": "L", "2187": "L", "2191": "L", "2194": "L", "2197": "L", "2200": "L", "2203": "L", "2206": "L", "2209": "L", "2212": "L", "2215": "L", "2218": "L", "2221": "L", "2224": "L", "2227": "L", "2230": "L", "2233": "L", "2239": "L", "2242": "L", "2245": "L", "2248": "L", "2251": "L", "2254": "L", "2257": "L", "2260": "L", "2276": "L", "2279": "L", "2282": "L", "2285": "L", "2288": "L", "2290": "L", "2293": "L", "2296": "L", "2303": "L", "2306": "L", "2314": "L", "2309": "L", "2310": "L", "2311": "L", "2312": "L", "2316": "L", "2319": "L", "2328": "L", "2331": "L", "2322": "L", "2325": "L", "2334": "L", "2340": "L", "2337": "L", "2342": "L", "2343": "L", "2345": "L", "2348": "L", "2352": "L", "2355": "L", "2358": "L", "2361": "L", "2364": "L", "2367": "L", "2371": "L", "2372": "L", "2373": "L", "2374": "L"}, RN={N:'Normal',S:'Especial',R:'Rara',E:'Épica',L:'Legendaria'}; let TESTS=[];
 U.forEach(u=>{if(u.base&&KR[u.base]&&!KR[u.id])KR[u.id]=KR[u.base]});
-const TN=CORTES.map((c,i)=>(i?CORTES[i-1].toLocaleString('es')+'–':'hasta ')+c.toLocaleString('es')).concat(['más de '+CORTES[CORTES.length-1].toLocaleString('es')]);
 let PK={key:'',set:new Set(),all:false};
 document.addEventListener('click',e=>{
  const q=e.target.closest('.pkx'); if(q){PK.set.delete(q.dataset.id); sim(); return}
@@ -564,7 +563,7 @@ function sim(){
  [a,b].forEach(u=>{if(u.eq) h+=`<div class="leg">🐴 <b>${u.n}</b>: si lo subiste al caballo desde un ${u.eq}, el juego lo mezcla con <b>${f(u.pw)}</b> de poder (el del ${u.eq}), no con su poder real ${f(u.pc)}. El juego mismo avisa que no conviene mezclarlo. Si salió del Soul Mixer, cuenta su poder real.</div>`});
  if(jin.length) h+=`<div class="leg">🐉 ${jin.map(u=>u.n+(u.dr?`: poder real <b>${f(u.pc)}</b>, pero en el Soul Mixer cuenta <b>${f(u.pw)}</b> (su dragón ${u.dr} + 20 %)`:'')).join(' · ')}.</div>`;
  if(nomix(a,b)){h+=`<p class="warn">Las almas se rechazan: el juego no deja mezclar ${a.n} con ${b.n} (comprobado en el juego).</p>`;$('sres').innerHTML=h;return}
- if(!mixable(a,b)){h+=`<p class="warn">Las almas se rechazan: no se pueden mezclar. ${a.n} está en el escalón ${TN[tier(a.pw)]} y ${b.n} en el ${TN[tier(b.pw)]}. Solo se mezclan escalones vecinos.</p>`;$('sres').innerHTML=h;return}
+ if(!mixable(a,b)){const hi=a.pw>=b.pw?a:b,lo=hi===a?b:a;h+=`<p class="warn">Las almas se rechazan: la diferencia de poder es demasiado grande. Con ${hi.n} (${f(hi.pw)}), la otra tropa necesita al menos ${f(minPareja(hi.pw))} de poder, y ${lo.n} tiene ${f(lo.pw)}.</p>`;$('sres').innerHTML=h;return}
  [a,b].forEach(u=>{if(u.g==='DragonRider'&&!u.dr) h+=`<div class="leg">🐉 <b>${u.n}</b>: no encontramos su dragón sin jinete, así que aquí usamos su poder real (${u.pw.toLocaleString('es')}). Su valor de mezcla está pendiente.</div>`});
  h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder (centro ~${f(c)}).</div>`;
  const mode=$('sr').value, LL= mode==='LL' || (mode==='auto' && ra==='L' && rb==='L');
