@@ -300,6 +300,35 @@ function pon(){var c=C[k%C.length];t.textContent=c[0]+' '+c[1]}
 pon();m.addEventListener('click',function(){k++;n++;h.textContent='Otro consejo';im.src='mascota/'+P[n%P.length]+'.webp';m.classList.remove('toc');void m.offsetWidth;m.classList.add('toc');pon()});
 })();</script>
 
+<!-- Votación del nombre de la mascota (requiere el Code.gs con 'votos'). -->
+<div class="vmas" id="vmas">
+ <div class="vm-cab"><img src="mascota/saludo.webp" alt="" loading="lazy"><div><h3>🗳️ Ponle nombre a la mascota</h3><p>La calaverita será la mascota de Necros. ¡Vota por su nombre o propón uno!</p></div></div>
+ <div id="vmcuerpo"><p class="vm-nota">Cargando…</p></div>
+</div>
+<style>
+.vmas{max-width:560px;margin:18px auto 0;padding:14px 16px;background:rgba(15,15,17,.92);border:1px solid #6b5318;border-left:4px solid #e0b43a}
+.vm-cab{display:flex;gap:12px;align-items:center}.vm-cab img{width:64px;flex:0 0 64px;animation:vmMece 1.6s ease-in-out infinite}.vm-cab h3{margin:0;font:900 18px Cinzel,serif;color:#e0b43a}.vm-cab p{margin:3px 0 0;font-size:14px;color:#c9bfa6}
+@keyframes vmMece{50%{transform:rotate(-6deg) translateY(-2px)}}
+.vm-op{display:flex;align-items:center;gap:8px;width:100%;margin:6px 0;padding:8px 10px;background:#1a1a1c;border:1px solid #3a2e12;color:#ece4d0;font:600 15px Inter,sans-serif;cursor:pointer;text-align:left;position:relative;overflow:hidden}
+.vm-op i{position:absolute;left:0;top:0;bottom:0;background:rgba(75,213,127,.14);transition:width .5s}.vm-op span,.vm-op b{position:relative}.vm-op b{margin-left:auto;color:#e0b43a}
+.vm-op.mio{border-color:#4bd57f}.vm-op.mio span::after{content:' ✔ tu voto';color:#4bd57f;font-size:12.5px}
+.vm-op:disabled{cursor:default}.vm-otra{display:flex;gap:6px;margin-top:8px}.vm-otra input{flex:1;min-width:0;padding:7px 9px;background:#0f0f11;border:1px solid #6b5318;color:#ece4d0}
+.vm-otra button,.vm-log{cursor:pointer;padding:7px 12px;background:#6e1016;border:1px solid #e0b43a;color:#ece4d0;font:700 13px Cinzel,serif}
+.vm-nota{font-size:13px;color:#a99f88;margin:8px 0 0}
+</style>
+<script>(function(){var API=(window.API_URL||'').trim(),c=document.getElementById('vmcuerpo');
+function esc(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})}
+function pinta(d){var O=Object.keys(d.opciones).map(function(k){return[k,d.opciones[k]]}).sort(function(a,b){return b[1]-a[1]}),T=d.total||0,M=Math.max(1,O[0]?O[0][1]:1);
+ c.innerHTML=O.map(function(o){return '<button type="button" class="vm-op'+(d.mio===o[0]?' mio':'')+'" data-o="'+esc(o[0])+'"'+(d.cerrada?' disabled':'')+'><i style="width:'+Math.round(o[1]/M*100)+'%"></i><span>'+esc(o[0])+'</span><b>'+o[1]+'</b></button>'}).join('')
+  +(d.cerrada?'<p class="vm-nota">🔒 La votación cerró. ¡Gracias por votar!</p>':'<div class="vm-otra"><input id="vmin" maxlength="20" placeholder="¿Otro nombre? Escríbelo aquí"><button type="button" id="vmok">Proponer</button></div><p class="vm-nota">'+T+' voto'+(T!==1?'s':'')+' · Un voto por miembro: si vuelves a votar, se cambia.</p>')}
+function sinSesion(){c.innerHTML='<p class="vm-nota">Inicia sesión para ver los votos y votar.</p><button type="button" class="vm-log" onclick="window.necrosLogin&&necrosLogin()">👤 Iniciar sesión</button>'}
+function carga(){if(!API){c.innerHTML='<p class="vm-nota">Votación no disponible en esta versión.</p>';return}if(!(window.necrosSesion&&necrosSesion())){sinSesion();return}
+ fetch(necrosURL(API,'votos=mascota')).then(function(r){return r.json()}).then(function(d){if(d&&d.ok)pinta(d);else if(d&&d.auth)sinSesion();else c.innerHTML='<p class="vm-nota">No se pudo cargar la votación.</p>'}).catch(function(){c.innerHTML='<p class="vm-nota">No se pudo cargar la votación.</p>'})}
+function vota(o){o=String(o||'').trim();if(!o)return;c.style.opacity=.6;
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'voto',t:necrosToken(),encuesta:'mascota',opcion:o})}).then(function(r){return r.json()}).then(function(d){c.style.opacity=1;if(d&&d.ok)pinta(d);else alert(d&&d.error||'No se pudo votar.')}).catch(function(){c.style.opacity=1})}
+c.addEventListener('click',function(e){var b=e.target.closest('.vm-op');if(b&&!b.disabled)vota(b.dataset.o);if(e.target.id==='vmok')vota((document.getElementById('vmin')||{}).value)});
+c.addEventListener('keydown',function(e){if(e.target.id==='vmin'&&e.key==='Enter')vota(e.target.value)});
+document.addEventListener('necros-sesion',carga);carga()})();</script>
 
 <p class="jugarw"><a class="jugar" href="jugar.html">⚔️ Jugar Empires Reborn <small>con Necros flotando encima</small></a></p><script>
 window.necrosFlotar=async function(){
@@ -324,7 +353,7 @@ function set(s){try{if(s)localStorage.setItem(K,JSON.stringify(s));else localSto
 var btn=document.getElementById('ses');
 function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para ver y registrar las mezclas del gremio'}
 var m=document.createElement('div');m.id='sesm';m.hidden=true;
-m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Primera vez: clave del gremio</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="La encuentras en el chat de Necros"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Tu PIN queda guardado: la próxima vez solo necesitas tu nombre y tu PIN. No uses el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
+m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Clave del gremio (cambia cada semana)</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="Está en la descripción del gremio en el juego"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Solo la pedimos la primera vez y cuando cambia. No uses como PIN el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
 document.body.appendChild(m);
 function $s(i){return document.getElementById(i)}
 function open(msg){m.hidden=false;$s('sese').textContent=msg||'';$s('sesk').value='';setTimeout(function(){$s('sesu').focus()},30)}
@@ -342,14 +371,14 @@ function enter(){if(ocupado)return;var u=$s('sesu').value.trim(),k=$s('sesk').va
  ocupado=true;er.style.color='#b3a890';er.textContent='Abriendo la cripta…';
  fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'login',usuario:u,clave:k,gremio_clave:$s('sesr').hidden?'':g,disp:devId(),equipo:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'})})
  .then(function(r){return r.json()}).then(function(d){ocupado=false;er.style.color='';
-  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=was?'Es tu primera vez: escribe la clave del gremio y vuelve a tocar Entrar.':(d.error||'');setTimeout(function(){$s('sesg').focus()},30);return}
+  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=(d.error||'Escribe la clave del gremio y vuelve a tocar Entrar.');setTimeout(function(){$s('sesg').focus()},30);return}
    er.textContent=(d&&d.error)||'No se pudo. Inténtalo de nuevo.';return}
   $s('sesg').value='';$s('sesr').hidden=true;set({gremio:'NECROS',usuario:d.usuario,token:d.token});close()})
  .catch(function(){ocupado=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}
 $s('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
 window.necrosToken=function(){var s=get();return s?s.token:''};
 window.necrosURL=function(a,extra){var s=get();return a+(a.indexOf('?')<0?'?':'&')+(extra?extra+'&':'')+'t='+encodeURIComponent(s?s.token:'')};
-var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con Saeh.'};
+var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con un líder.',clave:'La clave del gremio cambió esta semana. Vuelve a entrar con tu nombre, tu PIN y la clave nueva (está en la descripción del gremio en el juego).'};
 window.necrosAuthFail=function(d){if(!d||!d.auth||!get())return false;set(null);open(MOT[d.auth]||'Vuelve a iniciar sesión.');return true};
 if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)')){try{fetch((window.API_URL||'').trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'salir',t:s.token}),keepalive:true}).catch(function(){})}catch(e){}set(null)}}else open()});
 function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}

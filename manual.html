@@ -214,7 +214,7 @@ section::before{left:8px}section::after{right:8px}
 <li><b>Busca cualquier tropa</b> en el <a href="codice.html">Códice</a>: poder, habilidades y animaciones.</li>
 <li><b>Para ver qué te sale al mezclar</b>, ve al <a href="mezclador.html">Soul Mixer</a> y escribe las dos tropas.</li>
 <li><b>Agrega tus tropas</b> en <a href="herramientas.html#tropas">🎒 Mis tropas</a>: escribes el nombre y la tocas. Con eso el portal te dice qué te conviene.</li>
-<li><b>Inicia sesión</b> (botón 👤 arriba) con tu nombre del juego y un PIN para ver y registrar las mezclas del gremio. La clave del gremio está en el Discord.</li>
+<li><b>Inicia sesión</b> (botón 👤 arriba) con tu nombre del juego y un PIN para ver y registrar las mezclas del gremio. La clave del gremio está en la descripción del gremio dentro del juego.</li>
 <li><b>¿Dudas o ideas?</b> Usa el botón 💡 Sugerencias.</li></ol>
 <p class="mut2">Eso es lo básico. Abajo está todo con más detalle: toca un tema para abrirlo.</p></div>
 <nav class="toc"><a href="#bienvenida">Bienvenida</a><a href="#sesion">Iniciar sesión</a><a href="#codice">Códice</a><a href="#notas">Notas y rareza</a><a href="#mixer">Soul Mixer</a><a href="#misiones">Misiones</a><a href="#app">App</a><a href="#combate">Daño</a><a href="#novedades">Novedades</a><a href="#reglas">Reglas</a><a href="#extras">Extras</a></nav><section class="sec" id="bienvenida">
@@ -231,12 +231,13 @@ Solo necesitas guardar <b>un link</b>: el de la página de <b>Inicio</b>, donde 
 <div class="g"><img loading="lazy" decoding="async" src="guardian_der_m.webp" alt=""><b>Necroseñor oscuro</b></div>
 <div class="bub"><h3>Iniciar sesión</h3>
 <p>Las <b>mezclas del gremio</b>, las mezclas ya probadas, las notas y los votos de rareza son de Necros y solo se ven con sesión iniciada. El Códice, el Manual y la Tier list son para todos.</p>
+<p>🔒 <b>La clave del gremio cambia cada semana.</b> Está en la <b>descripción del gremio dentro del juego</b>, que solo ven los miembros de Necros. Cuando cambia, el portal te la pide una vez y sigues como siempre.</p>
 <h4>La primera vez</h4>
 <ol><li>Toca <b>👤 Iniciar sesión</b> (arriba).</li>
-<li>Escribe <b>tu nombre en el juego</b>, tal como te conocemos, y elige un <b>PIN de 4 a 6 números</b>.</li>
-<li>Toca <b>Entrar</b>. Te pedirá la <b>clave del gremio</b>: la encuentras en el chat de Necros. Escríbela y vuelve a tocar Entrar. ¡Listo, ya estás dentro!</li></ol>
+<li>Escribe <b>tu nombre en el juego</b>, exactamente como sale en el juego, y elige un <b>PIN de 4 a 6 números</b>.</li>
+<li>Toca <b>Entrar</b>. Te pedirá la <b>clave del gremio</b>: la encuentras en la descripción del gremio dentro del juego. Escríbela y vuelve a tocar Entrar. ¡Listo, ya estás dentro!</li></ol>
 <h4>Las siguientes veces</h4>
-<p>Solo tu nombre y tu PIN. Y la sesión se recuerda en ese dispositivo durante 2 meses de uso, así que casi nunca tendrás que volver a escribirlos.</p>
+<p>Solo tu nombre y tu PIN, más la clave nueva cuando cambie cada semana. La sesión se recuerda en ese dispositivo durante 2 meses de uso, así que el resto del tiempo no tendrás que escribir nada.</p>
 <h4>Bueno saber</h4>
 <ul><li>Puedes tener sesión en <b>2 dispositivos a la vez</b> (por ejemplo, celular y computadora). Si entras en un tercero, se cierra la sesión más antigua.</li>
 <li>Tu nombre aparece arriba (👤). Tócalo para <b>cerrar sesión</b>.</li>
@@ -447,7 +448,7 @@ function set(s){try{if(s)localStorage.setItem(K,JSON.stringify(s));else localSto
 var btn=document.getElementById('ses');
 function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para ver y registrar las mezclas del gremio'}
 var m=document.createElement('div');m.id='sesm';m.hidden=true;
-m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Primera vez: clave del gremio</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="La encuentras en el chat de Necros"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Tu PIN queda guardado: la próxima vez solo necesitas tu nombre y tu PIN. No uses el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
+m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Clave del gremio (cambia cada semana)</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="Está en la descripción del gremio en el juego"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Solo la pedimos la primera vez y cuando cambia. No uses como PIN el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
 document.body.appendChild(m);
 function $s(i){return document.getElementById(i)}
 function open(msg){m.hidden=false;$s('sese').textContent=msg||'';$s('sesk').value='';setTimeout(function(){$s('sesu').focus()},30)}
@@ -465,14 +466,14 @@ function enter(){if(ocupado)return;var u=$s('sesu').value.trim(),k=$s('sesk').va
  ocupado=true;er.style.color='#b3a890';er.textContent='Abriendo la cripta…';
  fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'login',usuario:u,clave:k,gremio_clave:$s('sesr').hidden?'':g,disp:devId(),equipo:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'})})
  .then(function(r){return r.json()}).then(function(d){ocupado=false;er.style.color='';
-  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=was?'Es tu primera vez: escribe la clave del gremio y vuelve a tocar Entrar.':(d.error||'');setTimeout(function(){$s('sesg').focus()},30);return}
+  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=(d.error||'Escribe la clave del gremio y vuelve a tocar Entrar.');setTimeout(function(){$s('sesg').focus()},30);return}
    er.textContent=(d&&d.error)||'No se pudo. Inténtalo de nuevo.';return}
   $s('sesg').value='';$s('sesr').hidden=true;set({gremio:'NECROS',usuario:d.usuario,token:d.token});close()})
  .catch(function(){ocupado=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}
 $s('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
 window.necrosToken=function(){var s=get();return s?s.token:''};
 window.necrosURL=function(a,extra){var s=get();return a+(a.indexOf('?')<0?'?':'&')+(extra?extra+'&':'')+'t='+encodeURIComponent(s?s.token:'')};
-var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con Saeh.'};
+var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con un líder.',clave:'La clave del gremio cambió esta semana. Vuelve a entrar con tu nombre, tu PIN y la clave nueva (está en la descripción del gremio en el juego).'};
 window.necrosAuthFail=function(d){if(!d||!d.auth||!get())return false;set(null);open(MOT[d.auth]||'Vuelve a iniciar sesión.');return true};
 if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)')){try{fetch((window.API_URL||'').trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'salir',t:s.token}),keepalive:true}).catch(function(){})}catch(e){}set(null)}}else open()});
 function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}
