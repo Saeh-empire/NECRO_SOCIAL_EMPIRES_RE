@@ -316,15 +316,29 @@ function drawTropas(keep){const q=keep&&$('tq')?$('tq').value:'';
  <label class="capbtn">📷 Agregar desde capturas del juego<input type="file" id="capfile" accept="image/*" multiple></label> <button type="button" class="capbtn" id="cappeg">📋 Pegar captura</button> <span class="mut">Sube o <b>pega</b> (Ctrl + V) capturas del <b>Almacén de unidades</b> (todas sus páginas) o de tus tropas en el <b>JcJ</b> (las caritas con «×N»). En PC: <b>Windows + Shift + S</b>, recortas y pegas aquí.</span>
  <div id="capres" hidden></div>
  <p class="mut">${ses?'✔ Se guarda sola en tu cuenta.':'Se guarda en este dispositivo. <b>Inicia sesión</b> para no perderla y verla en otros dispositivos.'}</p></div>
- <div class="box"><h3>Mi colección</h3><div id="tcol"></div></div>`;
+ <div class="box"><h3>Mi colección</h3><div id="tcol"></div></div>
+ <div class="box"><h3>🔥 Mezclables sin miedo</h3><div id="tquem"></div></div>`;
  $('tq').value=q; drawTRes(); drawTCol(); if(keep)$('tq').focus()}
 function drawTRes(){const q=nrm($('tq').value.trim()), el=$('tres'); if(!q){el.innerHTML='';return}
  const L=U.filter(u=>u.pw>0&&nrm(u.n).includes(q)).sort((a,b)=>(nrm(a.n).startsWith(q)?0:1)-(nrm(b.n).startsWith(q)?0:1)||a.pw-b.pw).slice(0,12);
  el.innerHTML=L.length?`<div class="ugrid" style="margin-top:10px">${L.map(u=>{const n=INV.get(u.id)||0;return `<div class="uc tadd" data-add="${u.id}" style="cursor:pointer"><div class="ph">${img(u)}</div><h5>${esc(u.n)}</h5><div class="mut">Poder ${fmt(u.pw)}</div><div class="go">${n?'✔ Tienes '+n+' · ＋ otra':'＋ Agregar'}</div></div>`}).join('')}</div>`:'<p class="mut">No encuentro esa tropa. Prueba con otra palabra.</p>'}
+// Tropas que no entran en tu mejor equipo de Arena (o copias de más): se pueden mezclar sin perder fuerza
+function drawQuema(){const el=$('tquem'); if(!el)return;
+ if(!INV.size){el.innerHTML='<p class="mut">Agrega tus tropas arriba y aquí verás cuáles puedes mezclar sin perder fuerza en la Arena.</p>';return}
+ const nv=+P.nivel||0, abiertas=LIGAS.filter(l=>!nv||nv>=l[3]), usa=new Map();
+ abiertas.forEach(L=>{const m=new Map(); armar(L[0],INV,0).team.forEach(u=>m.set(u.id,(m.get(u.id)||0)+1)); m.forEach((k,id)=>usa.set(id,Math.max(usa.get(id)||0,k)))});
+ const X=[...INV].map(([id,n])=>({u:UB.get(id),n,us:usa.get(id)||0})).filter(x=>x.u&&x.u.pw>0&&x.n>x.us).map(x=>({...x,l:x.n-x.us}));
+ const nido=X.filter(x=>x.u.ap0===2500), ok=X.filter(x=>x.u.ap0!==2500).sort((a,b)=>b.l-a.l||a.u.pw-b.u.pw), tot=ok.reduce((s,x)=>s+x.l,0);
+ const card=x=>`<div class="uc"><div class="ph">${img(x.u)}</div><h5>${esc(x.u.n)}</h5><div class="mut">Poder ${fmt(x.u.pw)}</div><div class="go">🔥 ${x.l} libre${x.l>1?'s':''}</div><div class="mut">${x.us?`Tienes ${x.n} · la Arena usa ${x.us}`:`Tienes ${x.n} · no la usa ningún equipo`}</div></div>`;
+ el.innerHTML=`<p>Estas tropas <b>no entran en tu mejor equipo de Arena</b> ${nv?`en las ligas que tienes abiertas (${abiertas.map(l=>l[1]).join(', ')})`:'en ninguna liga'}, o son <b>copias de más</b> (la Arena usa máximo 3 de cada una, y 1 de Neptuno). Puedes mezclarlas sin perder fuerza.</p>
+ <div class="row"><label>Mi nivel en el juego <input type="number" min="1" data-p="nivel" value="${P.nivel||''}" placeholder="p. ej. 30"></label><span class="mut">${nv?'':'Ponlo para tener en cuenta solo las ligas que tienes abiertas.'}</span></div>
+ ${ok.length?`<p><b>${tot}</b> tropas para mezclar:</p><div class="ugrid">${ok.map(card).join('')}</div>`:'<p class="mut">Ahora mismo todas tus tropas están en algún equipo de Arena. Cuando consigas más, aquí verás las que sobran.</p>'}
+ ${nido.length?`<h4>⚠️ Piénsalo antes</h4><p class="mut">Si estas son del <b>nido</b>, en el Mezclador cuentan como 2.500 de poder, pero en Emperador valen su poder real.</p><div class="ugrid">${nido.map(card).join('')}</div>`:''}
+ <p class="mut">Antes de mezclar, mira siempre «Posibles resultados» en el juego, o pruébalo en el <a href="mezclador.html">🧪 Soul Mixer</a>.</p>`}
 function drawTCol(){const L=[...INV].map(([id,n])=>({u:UB.get(id),n})).filter(x=>x.u).sort((a,b)=>b.u.pw-a.u.pw), tot=L.reduce((s,x)=>s+x.n,0);
  $('tcol').innerHTML=L.length?`<p>Tienes <b>${tot}</b> tropas (${L.length} distintas).</p><div class="ugrid">${L.map(x=>`<div class="uc"><div class="ph">${img(x.u)}</div><h5>${esc(x.u.n)}</h5><div class="mut">Poder ${fmt(x.u.pw)}</div>
   <div class="cnt"><button class="bt" data-sub="${x.u.id}" title="Quitar una">−</button><b>${x.n}</b><button class="bt" data-add="${x.u.id}" title="Agregar otra">＋</button></div></div>`).join('')}</div>`
- :'<p class="mut">Todavía no agregaste tropas. Busca arriba la primera.</p>'}
+ :'<p class="mut">Todavía no agregaste tropas. Busca arriba la primera.</p>'; drawQuema()}
 document.addEventListener('input',e=>{if(e.target.id==='tq')drawTRes()});
 document.addEventListener('click',e=>{const a=e.target.closest('#tropas [data-add]'),b=e.target.closest('#tropas [data-sub]'); if(a)addU(+a.dataset.add,1); else if(b)addU(+b.dataset.sub,-1)});
 
