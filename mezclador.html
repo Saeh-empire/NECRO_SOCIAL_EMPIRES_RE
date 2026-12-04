@@ -319,7 +319,9 @@ const f=n=>Math.round(n).toLocaleString('es');
 const CORTES=[100,300,1000,2000,6000,20000,60000,200000,600000];
 const tier=p=>{let i=0;while(i<CORTES.length&&p>=CORTES[i])i++;return i}, comp=(a,b)=>Math.abs(tier(a)-tier(b))<=1;
 // Parejas que el juego NO deja mezclar aunque el poder encaje (comprobadas en el juego).
-const NOMIX=new Set([]), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))), mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
+// Rechazos comprobados en el juego. NOTOP: esa tropa, como la más fuerte de la pareja, no se mezcla con nada de ese poder o menos
+// (Dragón estelar 25.600 no se mezcla con Dragón dinastía 20.720 ni con nada más débil: comprobado por Saeh el 03/12/2026).
+const NOMIX=new Set([]), NOTOP={'2063':20720}, nomix=(a,b)=>{if(!a.id||!b.id)return false; if(NOMIX.has([String(a.id),String(b.id)].sort().join('+')))return true; const hi=a.pw>=b.pw?a:b, lo=hi===a?b:a, v=NOTOP[String(hi.id)]; return v!=null&&lo.pw<=v}, mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
 function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
@@ -678,7 +680,7 @@ function set(s){try{if(s)localStorage.setItem(K,JSON.stringify(s));else localSto
 var btn=document.getElementById('ses');
 function paint(){if(!btn)return;var s=get();btn.textContent=s?('👤 '+s.usuario):'👤 Iniciar sesión';btn.classList.toggle('on',!!s);btn.title=s?('Sesión: '+s.usuario+' · Necros (toca para salir)'):'Inicia sesión para ver y registrar las mezclas del gremio'}
 var m=document.createElement('div');m.id='sesm';m.hidden=true;
-m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Primera vez: clave del gremio</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="La encuentras en el chat de Necros"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Tu PIN queda guardado: la próxima vez solo necesitas tu nombre y tu PIN. No uses el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
+m.innerHTML='<div class="box"><h3>Identifícate, nigromante</h3><p>Escribe tu nombre del juego y tu PIN. Las mezclas del gremio solo se ven con sesión.</p><label>Tu nombre en el juego</label><input id="sesu" maxlength="40" autocomplete="username"><label>PIN (4 a 6 números)</label><input id="sesk" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password"><div id="sesr" hidden><label>Clave del gremio (cambia cada semana)</label><input id="sesg" maxlength="40" autocomplete="off" placeholder="Está en la descripción del gremio en el juego"><p style=\'font-size:12px;opacity:.8;margin:6px 0 0\'>Solo la pedimos la primera vez y cuando cambia. No uses como PIN el mismo número que en otros lados.</p></div><p style=\'font-size:12px;opacity:.75;margin-top:10px\'>Tus accesos quedan anotados en la hoja del gremio, que solo ve Saeh.</p><div class="er" id="sese"></div><div class="b"><button class="ok" id="seso">Entrar a la cripta</button><button class="no" id="sesc">Solo mirar</button></div></div>';
 document.body.appendChild(m);
 function $s(i){return document.getElementById(i)}
 function open(msg){m.hidden=false;$s('sese').textContent=msg||'';$s('sesk').value='';setTimeout(function(){$s('sesu').focus()},30)}
@@ -696,14 +698,14 @@ function enter(){if(ocupado)return;var u=$s('sesu').value.trim(),k=$s('sesk').va
  ocupado=true;er.style.color='#b3a890';er.textContent='Abriendo la cripta…';
  fetch(api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'login',usuario:u,clave:k,gremio_clave:$s('sesr').hidden?'':g,disp:devId(),equipo:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC'})})
  .then(function(r){return r.json()}).then(function(d){ocupado=false;er.style.color='';
-  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=was?'Es tu primera vez: escribe la clave del gremio y vuelve a tocar Entrar.':(d.error||'');setTimeout(function(){$s('sesg').focus()},30);return}
+  if(!d||!d.ok){if(d&&d.nuevo){var was=$s('sesr').hidden;$s('sesr').hidden=false;er.textContent=(d.error||'Escribe la clave del gremio y vuelve a tocar Entrar.');setTimeout(function(){$s('sesg').focus()},30);return}
    er.textContent=(d&&d.error)||'No se pudo. Inténtalo de nuevo.';return}
   $s('sesg').value='';$s('sesr').hidden=true;set({gremio:'NECROS',usuario:d.usuario,token:d.token});close()})
  .catch(function(){ocupado=false;er.style.color='';er.textContent='Sin conexión. Inténtalo de nuevo.'})}
 $s('seso').onclick=enter;m.addEventListener('keydown',function(e){if(e.key==='Enter')enter();if(e.key==='Escape')close()});
 window.necrosToken=function(){var s=get();return s?s.token:''};
 window.necrosURL=function(a,extra){var s=get();return a+(a.indexOf('?')<0?'?':'&')+(extra?extra+'&':'')+'t='+encodeURIComponent(s?s.token:'')};
-var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con Saeh.'};
+var MOT={cerrada:'Tu sesión se cerró: entraste en otros 2 dispositivos o la cerraste en otro lado. Vuelve a entrar con tu nombre y PIN.',expirada:'Tu sesión caducó. Vuelve a entrar con tu nombre y PIN.',retirado:'Tu acceso está desactivado. Habla con un líder.',clave:'La clave del gremio cambió esta semana. Vuelve a entrar con tu nombre, tu PIN y la clave nueva (está en la descripción del gremio en el juego).'};
 window.necrosAuthFail=function(d){if(!d||!d.auth||!get())return false;set(null);open(MOT[d.auth]||'Vuelve a iniciar sesión.');return true};
 if(btn)btn.addEventListener('click',function(){var s=get();if(s){if(confirm('¿Abandonar la cripta, '+s.usuario+'? (cerrar sesión)')){try{fetch((window.API_URL||'').trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'salir',t:s.token}),keepalive:true}).catch(function(){})}catch(e){}set(null)}}else open()});
 function anonId(){var k='necros_anon',v=null;try{v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,6).toUpperCase();localStorage.setItem(k,v)}}catch(e){v='----'}return 'Visitante #'+v}
