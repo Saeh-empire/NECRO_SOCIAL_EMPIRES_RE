@@ -568,7 +568,7 @@ function route(){
   h+=`<p class="ok">Plan óptimo: ${E.steps.length+1} mezcla${E.steps.length?'s':''} en total.</p><ol>`+E.steps.map((x,i)=>`<li><b>${nm(x.a)} + ${nm(x.b)}</b> → ${x.o.known?`✅ registrada por el gremio: sale una de ${x.o.known.map(u=>u.n+' ('+f(u.pw)+')').join(', ')}`:`sale una tropa de <b>${f(x.o.lo)}</b> a <b>${f(x.o.hi)}</b> de poder (lo esperado, ~${f(x.nw.pw)})`} = <i>${x.nw.n}</i>${x.nw.L?' · Legendaria':''}</li>`).join('')
    +`<li><b>${nm(fin.a)} + ${nm(fin.b)}</b> → aquí ya puede salir <b>${t.n}</b>${needL&&!(fin.a.L&&fin.b.L)?' · <span style="color:#e08a3c">ojo: no son dos Legendarias, solo 3 % de Legendaria</span>':''}</li></ol>`;
   h+=`<div style="font-size:12.5px;opacity:.85;margin-top:6px">Después de cada mezcla, agrega en el paso 2 lo que te salió de verdad: el plan se recalcula con eso.</div>`;
-  h+=`<div>Cada mezcla pide de 1 a 8 cristales de almas y de 5 a 106 horas (según la generación).</div>`;
+  h+=`<div>Cada mezcla pide de 1 a 8 cristales de almas y de 5 a 106 horas, según la generación de la tropa que salga: A 5 h · B 8 h · C 16 h · D por confirmar · E 36 h · F 48 h · G 72 h · H 106 h. Los héroes (Thor, Valquiria…) se consumen y no van al Cementerio de Héroes.</div>`;
  }
  h+=`<div class="warn">Es una estimación por rango de poder. Las parejas con ✅ ya las registró el gremio y son seguras. En las demás, cada pareja tiene una lista fija: antes de mezclar, mira «Posibles resultados» y comprueba qué puede salir.</div>`;
  $('res').innerHTML=h;
@@ -602,6 +602,14 @@ async function pkSend(){
   else {say(d.error||'No se pudo registrar.'); $('pksend').disabled=false}
  }catch(err){say('Error de conexión.'); $('pksend').disabled=false}
 }
+// Generación (A–H) de la mezcla: fija los cristales para proteger las dos tropas (A=1…H=8) y la espera.
+// Se calcula con el poder máximo que puede salir (hi del simulador), con cortes ajustados a 10 mezclas vistas en el juego.
+// Horas confirmadas en el juego (Saeh y el gremio, 04/12/2026); D pendiente.
+const GENS=[['A',1200,5],['B',3600,8],['C',4000,16],['D',6000,null],['E',11000,36],['F',22000,48],['G',45000,72],['H',1e12,106]];
+const genDe=p=>{for(let i=0;i<GENS.length;i++)if(p<=GENS[i][1])return i;return 7};
+const horasTxt=i=>GENS[i][2]==null?'16 a 36 h (por confirmar)':GENS[i][2]+' h';
+function genInfo(hi){const g=genDe(hi);
+ return `<div class="leg">⏱️ Tarda unas <b>${horasTxt(g)}</b> (Gen. ${GENS[g][0]}; algo menos si sale una tropa más chica) · 💎 cristal para que vuelvan las dos tropas: <b>${g+1}</b>. <i>Aproximado: el número exacto lo ves en el juego.</i></div>`}
 function sim(){
  const a=byName.get($('s1').value.trim().toLowerCase()), b=byName.get($('s2').value.trim().toLowerCase());
  if(!a||!b){$('sres').textContent='Elige dos unidades.';return}
@@ -615,6 +623,7 @@ function sim(){
  if(!mixable(a,b)){const hi=a.pw>=b.pw?a:b,lo=hi===a?b:a;h+=`<p class="warn">Las almas se rechazan: la diferencia de poder es demasiado grande. Con ${hi.n} (${f(hi.pw)}), la otra tropa necesita al menos ${f(minPareja(hi.pw))} de poder, y ${lo.n} tiene ${f(lo.pw)}.</p>`;$('sres').innerHTML=h;return}
  [a,b].forEach(u=>{if(u.g==='DragonRider'&&!u.dr) h+=`<div class="leg">🐉 <b>${u.n}</b>: no encontramos su dragón sin jinete, así que aquí usamos su poder real (${u.pw.toLocaleString('es')}). Su valor de mezcla está pendiente.</div>`});
  h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder (centro ~${f(c)}).</div>`;
+ h+=genInfo(hi);
  const mode=$('sr').value, LL= mode==='LL' || (mode==='auto' && ra==='L' && rb==='L');
  const known = ra&&rb;
  h+= (ra==='N'&&rb==='N') ? `<div class="ok">Dos Normales → sale una Especial (si hay una compatible en su rango de poder).</div>` : LL ? `<div class="ok">Dos Legendarias → 100 % Legendaria.</div>` : (mode==='auto'&&!known ? `<div>Rareza de alguna tropa sin confirmar. Si las dos son Legendarias: 100 % Legendaria. Si no: 97 % Épica y 3 % Legendaria.</div>` : `<div class="ok">97 % Épica · 3 % Legendaria.</div>`);
