@@ -302,6 +302,21 @@ function armar(liga,C,tope){
 // En la Arena solo se pueden llevar 10 entre dragones (con Draggys y dragones montados; los Jinetes de dragón I, II y III no cuentan), dioses y colosos.
 const MAXDR=10, esDragon=u=>String(u.sg||'').toLowerCase()==='dragons'||/^(Dios|Coloso|Pequeño dios)\b/.test(u.n||'');
 // Mochila con el límite de dragones: si salen más de 10, encarece a los dragones hasta que quepan (búsqueda binaria).
+// 🏆 Tier list de la liga elegida (misma ⭐ del armador: poder + habilidades + tu Academia)
+const TL_CUT=[['S',.10],['A',.30],['B',.60],['C',.85],['D',1]], TL_DESC={S:'Élite',A:'Muy buenas',B:'Sólidas',C:'Normales',D:'Flojas'};
+function tierHTML(){const L=ligaDe(P.liga), cap=L[2], mias=!!P.tlmias;
+ const list=U.filter(u=>u.pw>0&&(!cap||ap(u)<=cap)&&!ban(P.liga,u)).sort((a,b)=>score(b)-score(a)), n=list.length, T={S:[],A:[],B:[],C:[],D:[]};
+ list.forEach((u,i)=>{const q=(i+1)/n; T[TL_CUT.find(c=>q<=c[1])[0]].push(u)});
+ const card=u=>{const t=INV.get(u.id)||0;return `<a class="tlu" href="codice.html#q=${encodeURIComponent(u.n)}" title="${esc(u.n)} · poder ${fmt(ap(u))} · ⭐ ${fmt(score(u))}"><div class="ph">${img(u)}</div><span>${esc(u.n)}</span><b>⭐ ${fmt(score(u))}</b>${t?`<i>✔ Tienes ${t}</i>`:''}<em>${acMult(u)>1.001?'🏛️':''}${esDragon(u)?'🐉':''}${u.m1?' máx. 1':''}</em></a>`};
+ return `<details class="box plg" data-k="tier"${PLG.tier===false?'':' open'}><summary><h3>🏆 Tier list de Arena · ${L[1]} <span class="plgf">▾</span></h3></summary>
+ <style>.tlt{border:1px solid #6b5318}.tlr{display:flex;border-bottom:1px solid #2c2416;min-height:84px}.tlr:last-child{border-bottom:0}.tll{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 26px Cinzel,serif;color:#0d0d0e}.tll small{font:700 9.5px Inter,sans-serif;opacity:.8}
+ .tlS{background:#d8323c}.tlA{background:#e08a3c}.tlB{background:#e0c43a}.tlC{background:#4bd57f}.tlD{background:#6fb2e0}.tlx{flex:1;display:flex;flex-wrap:wrap;gap:6px;padding:8px;align-content:flex-start}
+ .tlu{flex:0 0 70px;width:70px;text-decoration:none;color:#e6dfcf;text-align:center;font:11px/1.2 Inter,sans-serif}.tlu .ph{width:70px;height:64px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 65%,#2d4034 0,#161a18 60%,#0f1011 100%);border:1px solid #3a3322}
+ .tlu:hover .ph{border-color:#e0b43a}.tlu img{max-width:66px;max-height:62px}.tlu span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tlu b{display:block;color:#e0b43a;font-size:10.5px}.tlu i{display:block;font:normal 700 9.5px Inter,sans-serif;color:#4bd57f}.tlu em{display:block;font:normal 9.5px Inter,sans-serif;color:#e08a3c;min-height:12px}
+ @media(max-width:600px){.tll{flex-basis:38px;font-size:20px}.tll small{font-size:8px}.tlx{gap:4px;padding:5px}.tlu{flex-basis:52px;width:52px;font-size:9.5px}.tlu .ph{width:52px;height:50px}.tlu img{max-width:50px;max-height:48px}.tlu b,.tlu i,.tlu em{font-size:9px}}</style>
+ <p>Las ${fmt(n)} tropas que entran en <b>${L[1]}</b>${cap?` (hasta ${fmt(cap)} de poder)`:''}, ordenadas por la misma ⭐ del armador: poder, habilidades y tu 🏛️ Academia. 🐉 = cuenta en el límite de 10 dragones, dioses y colosos. Toca una tropa para ver su ficha.</p>
+ <div class="row"><label><input type="checkbox" data-p="tlmias" ${mias?'checked':''}> 👤 Solo mis tropas</label></div>
+ <div class="tlt">${Object.keys(T).map(k=>{const v=T[k].filter(u=>!mias||INV.get(u.id));return `<div class="tlr"><div class="tll tl${k}">${k}<small>${TL_DESC[k]}</small></div><div class="tlx">${v.map(card).join('')||'<span class="mut">—</span>'}</div></div>`}).join('')}</div></details>`}
 function mochilaDr(pool,tope){const cuenta=r=>r.team.filter(esDragon).length;
  let r=mochila(pool,tope,0); if(cuenta(r)<=MAXDR)return r;
  let lo=0, hi=Math.max(...pool.map(score)), best=null;
@@ -514,6 +529,7 @@ function drawTienda(){const L=ligaDe(P.liga), lv=+P.gremio||1, bl=+P.blas||0;
 document.addEventListener('change',e=>{if(e.target.id==='tord'){tOrd=e.target.value; drawTienda()}});
 
 // =================== 4. ARENA ===================
+const drawArenaTL=()=>{const el=$('arena'); if(el)el.insertAdjacentHTML('beforeend',tierHTML())};
 function drawArena(){const L=ligaDe(P.liga), tope=+P.tope||0, A=armar(P.liga,INV,tope);
  const falt=20-A.team.length;
  // mejoras: tropas que no tienes (o tienes menos de 3) que más subirían el equipo
@@ -561,7 +577,7 @@ function drawPlan(){const nv=+P.nivel||0, abiertas=LIGAS.filter(l=>!nv||nv>=l[3]
 const TABS=['tropas','rutina','misiones','tienda','arena','plan'], GRP={tropas:['tropas'],reco:['arena']}, G2=k=>GRP[k]?k:(Object.keys(GRP).find(g=>GRP[g].includes(k))||null);
 let tab=G2(location.hash.slice(1))||'tropas';
 function draw(){document.querySelectorAll('.htabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab)); TABS.forEach(t=>$(t).hidden=!GRP[tab].includes(t));
- GRP[tab].forEach(k=>({tropas:drawTropas,rutina:drawRut,misiones:drawMis,tienda:drawTienda,arena:drawArena,plan:drawPlan})[k]())}
+ GRP[tab].forEach(k=>({tropas:drawTropas,rutina:drawRut,misiones:drawMis,tienda:drawTienda,arena:()=>{drawArena();drawArenaTL()},plan:drawPlan})[k]())}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t],[data-tab]'); if(!b)return; e.preventDefault(); const k=b.dataset.t||b.dataset.tab; tab=G2(k)||'hoy'; history.replaceState(null,'','#'+tab); draw(); const el=(k!==tab&&$(k))||$('htabs'); window.scrollTo({top:el.getBoundingClientRect().top+scrollY-10,behavior:'smooth'})});
 document.addEventListener('change',e=>{const i=e.target.closest('[data-p]'); if(!i)return; P[i.dataset.p]=i.type==='checkbox'?i.checked:i.value; saveP(); draw()});
 document.addEventListener('necros-perfil',()=>{INV=inv(); W=pesos(); draw()});
