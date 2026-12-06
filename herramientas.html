@@ -313,8 +313,8 @@ const tgs=u=>u.tg.map(t=>`<span title="${ICO[t][1]}">${ICO[t][0]}</span>`).join(
 const ligaDe=k=>LIGAS.find(l=>l[0]===k);
 // Tropas prohibidas por liga (Mago de tierra no entra en Recluta: confirmado por Saeh, 04/12/2026)
 const BAN={recluta:new Set([683])}, ban=(k,u)=>!!(BAN[k]&&BAN[k].has(+u.id));
-// Tropas que el juego deja entrar aunque pasen el límite de poder de la liga (Caballero y Paladín alado en Recluta: vistos en la Arena)
-const PERM={recluta:new Set([662,655])};
+// Tropas que el juego deja entrar aunque pasen el límite de poder de la liga (Caballero alado en Recluta: visto en la Arena)
+const PERM={recluta:new Set([662])};
 // El límite de la liga se mide con el poder del Códice.
 const entra=(k,u)=>{const L=ligaDe(k), c=L&&L[2]; return (!c||u.pw<=c||!!(PERM[k]&&PERM[k].has(+u.id)))&&!ban(k,u)};
 // ---------- Armador: 20 huecos, máx. 3 de cada (1 si es de los de «máx. 1»), tope por tropa de la liga y tope del equipo ----------
