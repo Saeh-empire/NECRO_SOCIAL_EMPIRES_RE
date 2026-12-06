@@ -322,8 +322,9 @@ function pinta(){var inv=[];try{inv=JSON.parse(localStorage.getItem('codice_leg'
   res.push([l[0],t.reduce(function(a,i){return a+byId[i][2]},0),t.length])});
  var libres=ids.reduce(function(a,i){return a+Math.max(0,C[i]-(usa[i]||0))},0);
  mt.innerHTML='<div class="big">'+inv.length+' <small>tropas · '+ids.length+' distintas</small></div><div class="dch">'+ids.slice(0,3).map(function(i){var u=byId[i];return '<span><img src="mini/'+i+'.webp" alt="" onerror="this.remove()">'+u[1]+' <b>'+F(u[2])+'</b></span>'}).join('')+'</div>'+(libres?'<p class="dfire">🔥 <b>'+libres+'</b> se pueden mezclar sin miedo</p>':'');
- var mx=Math.max.apply(null,res.map(function(r){return r[1]}))||1;
- ar.innerHTML=res.map(function(r){return '<div class="dbar"><span>'+r[0]+'</span><i><u style="width:'+Math.round(r[1]/mx*100)+'%"></u></i><b>'+F(r[1])+'</b></div>'}).join('')+'<p style="font-size:12px;color:#a99f88;margin-top:4px">Poder de tu mejor equipo de 20 en cada liga.</p>'}
+ var TOP={"Recluta": 12436, "Soldado": 55636, "Comandante": 174420};
+ ar.innerHTML=res.map(function(r){var t=TOP[r[0]];if(!t)return '<div class="dbar"><span>'+r[0]+'</span><i style="background:none"></i><b>'+F(r[1])+'</b></div>';var pc=Math.min(100,Math.round(r[1]/t*100));
+  return '<div class="dbar" title="Máximo posible en '+r[0]+': '+F(t)+'"><span>'+r[0]+'</span><i><u style="width:'+pc+'%"></u></i><b>'+pc+' %</b></div>'}).join('')+'<p style="font-size:12px;color:#a99f88;margin-top:4px">Cuánto de lo máximo posible en cada liga tiene tu mejor equipo de 20. Emperador no tiene tope.</p>'}
 var TIT=[[1,'Aprendiz de alquimista'],[3,'Alquimista de almas'],[7,'Mezclador experto'],[15,'Maestro del Soul Mixer'],[30,'Archinigromante de las almas'],[100,'Señor eterno de la cripta']];
 function gremio(){var el=document.getElementById('dgr'),API=(window.API_URL||'').trim(),ses=window.necrosSesion&&necrosSesion();
  if(!API||!ses){el.innerHTML='<p>🔒 Inicia sesión para ver las mezclas del gremio y tu título de alquimista.</p>';return}
