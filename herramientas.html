@@ -314,7 +314,7 @@ function tierHTML(){const L=ligaDe(P.liga), cap=L[2], mias=!!P.tlmias;
  .tlu{flex:0 0 70px;width:70px;text-decoration:none;color:#e6dfcf;text-align:center;font:11px/1.2 Inter,sans-serif}.tlu .ph{width:70px;height:64px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(circle at 50% 65%,#2d4034 0,#161a18 60%,#0f1011 100%);border:1px solid #3a3322}
  .tlu:hover .ph{border-color:#e0b43a}.tlu img{max-width:66px;max-height:62px}.tlu span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tlu b{display:block;color:#e0b43a;font-size:10.5px}.tlu i{display:block;font:normal 700 9.5px Inter,sans-serif;color:#4bd57f}.tlu em{display:block;font:normal 9.5px Inter,sans-serif;color:#e08a3c;min-height:12px}
  @media(max-width:600px){.tll{flex-basis:38px;font-size:20px}.tll small{font-size:8px}.tlx{gap:4px;padding:5px}.tlu{flex-basis:52px;width:52px;font-size:9.5px}.tlu .ph{width:52px;height:50px}.tlu img{max-width:50px;max-height:48px}.tlu b,.tlu i,.tlu em{font-size:9px}}</style>
- <p>Las ${fmt(n)} tropas que entran en <b>${L[1]}</b>${cap?` (hasta ${fmt(cap)} de poder)`:''}, ordenadas por la misma ⭐ del armador: poder, habilidades y tu 🏛️ Academia. 🐉 = cuenta en el límite de 10 dragones, dioses y colosos. Toca una tropa para ver su ficha.</p>
+ <p>Las ${fmt(n)} tropas que entran en <b>${L[1]}</b>${cap?` (hasta ${fmt(cap)} de poder)`:''}, ordenadas por la misma ⭐ del armador: el poder real con tu 🏛️ Academia (ataque × vida ÷ 10, como calcula el juego) más un extra por habilidades. 🐉 = cuenta en el límite de 10 dragones, dioses y colosos. Toca una tropa para ver su ficha.</p>
  <div class="row"><label><input type="checkbox" data-p="tlmias" ${mias?'checked':''}> 👤 Solo mis tropas</label></div>
  <div class="tlt">${Object.keys(T).map(k=>{const v=T[k].filter(u=>!mias||INV.get(u.id));return `<div class="tlr"><div class="tll tl${k}">${k}<small>${TL_DESC[k]}</small></div><div class="tlx">${v.map(card).join('')||'<span class="mut">—</span>'}</div></div>`}).join('')}</div></details>`}
 function mochilaDr(pool,tope){const cuenta=r=>r.team.filter(esDragon).length;
@@ -377,9 +377,9 @@ function acStats(u,cl){const cu=AC_CUARTEL.has(u.id), mae=!!(cu&&AC_MAE[u.id]&&P
   let a=Math.floor(a0*(100+acPc(cl+'_a')*f)/100+1e-9), l=Math.floor(l0*(100+acPc(cl+'_v')*f)/100+1e-9), ta=0, tl=0;
   if(cu){const TA=mae?40:36, TL=mae?450:380; if(a>TA){a=Math.max(TA,a0);ta=1} if(l>TL){l=Math.max(TL,l0);tl=1}}
   return {cu,mae,a0,l0,a,l,ta,tl}}
-// Cuánto más fuerte queda una tropa con la Academia (ataque × vida), para el Armador de Arena. 1 = sin cambio.
+// Poder real con la Academia ÷ poder base (el juego calcula el poder como ataque × vida ÷ 10). 1 = sin cambio.
 function acMult(u){const sg=AC_CLASE(u.id), k=(AC_CL.find(c=>c[2]===sg)||[])[0]; if(!k||!(u.a>0)||!(u.l>0))return 1;
-  const x=acStats(u,k); return Math.sqrt((x.a/u.a)*(x.l/u.l))}
+  const x=acStats(u,k); return (x.a/u.a)*(x.l/u.l)}
 function drawAcad(){const el=$('acad'); if(!el)return;
  const fila=(u,cl)=>{const {cu,mae,a0,l0,a,l,ta,tl}=acStats(u,cl);
   const n=INV.get(u.id)||0;
