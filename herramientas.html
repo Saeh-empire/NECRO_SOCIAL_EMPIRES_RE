@@ -299,8 +299,8 @@ function armar(liga,C,tope){
  team.sort((a,b)=>score(b)-score(a));
  return {team,pw,sc:team.reduce((s,u)=>s+score(u),0)};
 }
-// En la Arena solo se pueden llevar 10 dragones (incluye Draggys y Jinetes de dragón).
-const MAXDR=10, esDragon=u=>String(u.sg||'').toLowerCase()==='dragons';
+// En la Arena solo se pueden llevar 10 entre dragones (con Draggys, sin Jinetes de dragón), dioses y colosos.
+const MAXDR=10, esDragon=u=>(String(u.sg||'').toLowerCase()==='dragons'&&u.g!=='Jin')||/^(Dios|Coloso|Pequeño dios)\b/.test(u.n||'');
 // Mochila con el límite de dragones: si salen más de 10, encarece a los dragones hasta que quepan (búsqueda binaria).
 function mochilaDr(pool,tope){const cuenta=r=>r.team.filter(esDragon).length;
  let r=mochila(pool,tope,0); if(cuenta(r)<=MAXDR)return r;
