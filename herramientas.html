@@ -443,13 +443,14 @@ function drawTRes(){const q=nrm($('tq').value.trim()), el=$('tres'); if(!q){el.i
 // Tropas que no entran en tu mejor equipo de Arena (o copias de más): se pueden mezclar sin perder fuerza
 function drawQuema(){const el=$('tquem'); if(!el)return;
  if(!INV.size){el.innerHTML='<p class="mut">Agrega tus tropas arriba y aquí verás cuáles puedes mezclar sin tocar tu equipo de Arena.</p>';return}
- // Solo cuenta el equipo que arma la pestaña Arena (liga y tope elegidos). Ese equipo ya respeta el límite de 10 dragones, dioses y colosos.
- const L=ligaDe(P.liga), A=armar(P.liga,INV,+P.tope||0), usa=new Map(); A.team.forEach(u=>usa.set(u.id,(usa.get(u.id)||0)+1));
+ // Cuenta el mejor equipo de cada liga (Recluta, Soldado, Comandante y Emperador): una tropa es libre si ningún equipo la usa.
+ // Cada equipo ya respeta el límite de 10 dragones, dioses y colosos.
+ const usa=new Map(); LIGAS.forEach(L=>{const m=new Map(); armar(L[0],INV,0).team.forEach(u=>m.set(u.id,(m.get(u.id)||0)+1)); m.forEach((k,id)=>usa.set(id,Math.max(usa.get(id)||0,k)))});
  const X=[...INV].map(([id,n])=>({u:UB.get(id),n,us:usa.get(id)||0})).filter(x=>x.u&&x.u.pw>0&&x.n>x.us).map(x=>({...x,l:x.n-x.us}));
- const ok=X.sort((a,b)=>b.u.pw-a.u.pw||b.l-a.l), tot=ok.reduce((s,x)=>s+x.l,0), ndr=A.team.filter(esDragon).length;
- const card=x=>`<div class="uc"><div class="ph">${img(x.u)}</div><h5>${esc(x.u.n)}</h5><div class="mut">Poder ${fmt(x.u.pw)}</div><div class="go">🔥 ${x.l} libre${x.l>1?'s':''}</div><div class="mut">${x.us?`Tienes ${x.n} · tu equipo usa ${x.us}`:`Tienes ${x.n}`}${esDragon(x.u)?' · 🐉':''}</div></div>`;
- el.innerHTML=`<p>Tropas que <b>no están en tu equipo de Arena</b> (${L[1]}${+P.tope?`, tope ${fmt(+P.tope)}`:''}), o copias de más. Puedes mezclarlas sin tocar tu equipo. Ordenadas de mayor a menor poder.</p>
- <p class="mut">🐉 En la Arena solo sirven 10 entre dragones, dioses y colosos (tu equipo usa ${ndr}): los que pasen de ahí salen aquí. Cambias la liga o el tope en la pestaña <a href="#reco" data-t="reco">🏟️ Arena</a>.</p>
+ const ok=X.sort((a,b)=>b.u.pw-a.u.pw||b.l-a.l), tot=ok.reduce((s,x)=>s+x.l,0);
+ const card=x=>`<div class="uc"><div class="ph">${img(x.u)}</div><h5>${esc(x.u.n)}</h5><div class="mut">Poder ${fmt(x.u.pw)}</div><div class="go">🔥 ${x.l} libre${x.l>1?'s':''}</div><div class="mut">${x.us?`Tienes ${x.n} · la Arena usa ${x.us}`:`Tienes ${x.n}`}${esDragon(x.u)?' · 🐉':''}</div></div>`;
+ el.innerHTML=`<p>Tropas que <b>no usa tu mejor equipo de ninguna liga</b> (Recluta, Soldado, Comandante ni Emperador), o copias de más. Puedes mezclarlas sin tocar tus equipos. Ordenadas de mayor a menor poder.</p>
+ <p class="mut">🐉 Cada equipo lleva máximo 10 entre dragones, dioses y colosos: los que no entren en ninguno salen aquí.</p>
  ${ok.length?`<p><b>${tot}</b> tropas para mezclar:</p><div class="ugrid">${ok.map(card).join('')}</div>`:'<p class="mut">Ahora mismo todas tus tropas están en tu equipo de Arena.</p>'}
  <p class="mut">Antes de mezclar, mira siempre «Posibles resultados» en el juego, o pruébalo en el <a href="mezclador.html">🧪 Soul Mixer</a>.</p>`}
 function drawTCol(){const L=[...INV].map(([id,n])=>({u:UB.get(id),n})).filter(x=>x.u).sort((a,b)=>b.u.pw-a.u.pw), tot=L.reduce((s,x)=>s+x.n,0);
