@@ -326,7 +326,7 @@ function drawTropas(keep){const q=keep&&$('tq')?$('tq').value:'';
 const AC_CL=[['inf','Infantería','Infantry','⚔️'],['arq','Arqueros','Archery','🏹'],['cab','Caballería','Cavalry','🐎']];
 const AC_CUARTEL=new Set([509,510,511,539,608,525,526,527,528,529,516,517,518,540,609,512,513,514,541,610,572,515,573,574,611]);
 // Tropas de temporada que el juego mejora con la Academia (lista «En tus tropas» del Veterano de temporada)
-const AC_TEMP={606:'Infantry',619:'Infantry',626:'Infantry',613:'Infantry',578:'Infantry',623:'Infantry',620:'Archery',779:'Archery',751:'Archery',628:'Archery',627:'Archery',607:'Archery',621:'Cavalry',622:'Cavalry'};
+const AC_TEMP={606:'Infantry',619:'Infantry',626:'Infantry',613:'Infantry',578:'Infantry',623:'Infantry',620:'Archery',779:'Archery',751:'Archery',628:'Archery',627:'Archery',607:'Archery',865:'Archery',621:'Cavalry',622:'Cavalry'};
 const AC_CLASE=id=>AC_TEMP[id]||(AC_CUARTEL.has(id)&&(UB.get(id)||{}).sg)||(id===611?'Cavalry':'');
 const AC_MAE={539:[30,297],608:[33,350],528:[30,250],529:[37,400],540:[13,240],609:[15,300],541:[30,336],610:[33,400]};
 function drawAcad(){const el=$('acad'); if(!el)return;
