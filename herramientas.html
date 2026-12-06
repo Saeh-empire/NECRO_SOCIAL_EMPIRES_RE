@@ -386,7 +386,7 @@ function acStats(u,cl){const cu=AC_CUARTEL.has(u.id), mae=!!(cu&&AC_MAE[u.id]&&P
   return {cu,nor,mae,a0,l0,a,l,ta,tl}}
 // Poder real con la Academia ÷ poder base (el juego calcula el poder como ataque × vida ÷ 10). 1 = sin cambio.
 function acMult(u){const sg=AC_CLASE(u.id), k=(AC_CL.find(c=>c[2]===sg)||[])[0]; if(!k||!(u.a>0)||!(u.l>0))return 1;
-  const x=acStats(u,k); return (x.a/u.a)*(x.l/u.l)}
+  const x=acStats(u,k); return u.pw>0?(x.a*x.l/10)/u.pw:1}
 function drawAcad(){const el=$('acad'); if(!el)return;
  const fila=(u,cl)=>{const {cu,nor,mae,a0,l0,a,l,ta,tl}=acStats(u,cl);
   const n=INV.get(u.id)||0;
