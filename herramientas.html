@@ -693,8 +693,9 @@ async function capProcesar(files){const el=$('capres');el.innerHTML='<p class="m
  for(const file of files){let im;try{im=await capLeer(file)}catch(e){continue}
   const k=Math.min(1,1400/Math.max(im.width,im.height)),W=Math.round(im.width*k),H=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);
   const px=x.getImageData(0,0,W,H).data;
-  const tb=await capBarra(px,W,H,cv,G);if(tb){total+=tb;continue}
-  for(const c of capCuadros(px,W,H)){const f=capFeat(px,W,c);if(!f)continue;const R=capRank(f,F),top=R[0];total++;
+  // Primero el Almacén (cuadros blancos); solo si no hay, la barra del JcJ (caritas con ×N)
+  const CQ=capCuadros(px,W,H); if(CQ.length<3){const tb=await capBarra(px,W,H,cv,G);if(tb){total+=tb;continue}}
+  for(const c of CQ){const f=capFeat(px,W,c);if(!f)continue;const R=capRank(f,F),top=R[0];total++;
    const key=top.id;let g=G.get(key);if(!g){const t=document.createElement('canvas');t.width=64;t.height=64;const tx=t.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,64,64);const s=Math.max(f.box.w,f.box.h);tx.drawImage(cv,f.box.x-(s-f.box.w)/2,f.box.y-(s-f.box.h)/2,s,s,0,0,64,64);
     g={id:key,n:0,sc:top.sc,alt:R.map(r=>r.id),foto:t.toDataURL()};G.set(key,g)}g.n++;g.sc=Math.min(g.sc,top.sc)}}
  CAP.G=[...G.values()].sort((a,b)=>a.sc-b.sc);capPintar(total)}
