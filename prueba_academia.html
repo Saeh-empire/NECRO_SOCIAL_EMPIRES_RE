@@ -330,7 +330,7 @@ const AC_TEMP={606:'Infantry',619:'Infantry',626:'Infantry',613:'Infantry',578:'
 const AC_CLASE=id=>AC_TEMP[id]||(AC_CUARTEL.has(id)&&(UB.get(id)||{}).sg)||(id===611?'Cavalry':'');
 const AC_MAE={539:[30,297],608:[33,350],528:[30,250],529:[37,400],540:[13,240],609:[15,300],541:[30,336],610:[33,400]};
 function drawAcad(){const el=$('acad'); if(!el)return;
- const pc=k=>Math.max(0,+P['ac_'+k]||0);
+ const pc=k=>Math.min(/_v$/.test(k)?40:20,Math.max(0,+P['ac_'+k]||0));
  const fila=(u,cl)=>{const cu=AC_CUARTEL.has(u.id), mae=cu&&AC_MAE[u.id]&&P['mae_'+u.id];
   const a0=mae?AC_MAE[u.id][0]:u.a, l0=mae?AC_MAE[u.id][1]:u.l, f=cu?1:1.5;
   let a=Math.floor(a0*(100+pc(cl+'_a')*f)/100+1e-9), l=Math.floor(l0*(100+pc(cl+'_v')*f)/100+1e-9), ta=0, tl=0;
@@ -343,8 +343,8 @@ function drawAcad(){const el=$('acad'); if(!el)return;
   const L=U.filter(u=>AC_CLASE(u.id)===sg).sort((x,y)=>(AC_CUARTEL.has(y.id)-AC_CUARTEL.has(x.id))||x.pw-y.pw);
   const maes=L.filter(u=>AC_MAE[u.id]);
   return `<details class="accl" ${P['acopen_'+k]===false?'':'open'}><summary>${ic} ${nom} <span class="mut">· ${L.length} tropas</span></summary>
-  <div class="row"><label>Vida +<input type="number" min="0" max="200" step="1" data-p="ac_${k}_v" value="${P['ac_'+k+'_v']||''}" placeholder="0"> %</label>
-  <label>Ataque +<input type="number" min="0" max="200" step="1" data-p="ac_${k}_a" value="${P['ac_'+k+'_a']||''}" placeholder="0"> %</label></div>
+  <div class="row"><label>Vida +<input type="number" min="0" max="40" step="2" data-p="ac_${k}_v" value="${P['ac_'+k+'_v']||''}" placeholder="0"> %</label>
+  <label>Ataque +<input type="number" min="0" max="20" step="1" data-p="ac_${k}_a" value="${P['ac_'+k+'_a']||''}" placeholder="0"> %</label></div>
   ${maes.length?`<div class="row acm">${maes.map(u=>`<label><input type="checkbox" data-p="mae_${u.id}" ${P['mae_'+u.id]?'checked':''}> Maestría ${esc(u.n)} (nivel 1)</label>`).join('')}</div>`:''}
   <div class="actw"><table class="act">${L.map(u=>fila(u,k)).join('')}</table></div></details>`}).join('');
  el.innerHTML=`<style>#acad .row label{display:inline-flex;align-items:center;gap:6px}#acad input[type=number]{width:70px}
@@ -354,7 +354,7 @@ function drawAcad(){const el=$('acad'); if(!el)return;
  .act img{width:34px;height:34px;object-fit:contain}.acq{color:#4bd57f}.actp{font-size:11px;background:#5a2a22;color:#ffd9a0;padding:1px 6px;border-radius:8px}@media(max-width:600px){.act,.act tbody{display:block}.act tr{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #2a2620;padding:4px 0}.act td{border:0;padding:3px 6px}.act td.acn{grid-column:1/-1}}</style>
  <h3>🏛️ Academia</h3>
  <p>Escribe los % que te da la Academia del juego en cada clase (los ves arriba en su pestaña, p. ej. «Infantería: +20 % vida, +11 % ataque»). Aquí salen <b>todas</b> las tropas que mejora la Academia en esa clase con su vida y ataque nuevos, sin el «y 11 tropas más».</p>
- <p class="mut">Cada nivel de Vida da +2 % y cada nivel de Ataque +1 % a las tropas de <b>cuartel</b>, que tienen tope de 36 de ataque y 380 de vida (con maestría: 40 y 450). Las de <b>temporada</b> ganan ×1,5 y no tienen tope.</p>
+ <p class="mut">Vida I–IV y Ataque I–IV tienen 5 niveles cada uno: cada nivel da +2 % de vida o +1 % de ataque a las tropas de <b>cuartel</b> (máximo +40 % de vida y +20 % de ataque), que tienen tope de 36 de ataque y 380 de vida (con maestría: 40 y 450). Las de <b>temporada</b> ganan ×1,5 y no tienen tope.</p>
  ${cls}
  <p class="mut">Pendiente: las maestrías de nivel 2 y 3, y «Veterano de temporada».</p>`}
 function drawTRes(){const q=nrm($('tq').value.trim()), el=$('tres'); if(!q){el.innerHTML='';return}
