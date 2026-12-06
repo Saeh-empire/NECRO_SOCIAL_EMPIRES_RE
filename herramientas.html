@@ -278,7 +278,9 @@ function pesos(){const W={...BASE}; try{Object.assign(W,JSON.parse(localStorage.
 let W=pesos();
 const score=u=>u.pw*Math.max(.1,1+u.tg.reduce((s,t)=>s+(+W[t]||0),0)/100)*(typeof acMult==='function'?acMult(u):1)*alcMult(u);
 // Extra por alcance: las que atacan de lejos pegan antes y desde atrás. % por cada casilla de alcance sobre 1 (se puede cambiar en la Arena).
-const ALC_DEF=3, alcPc=()=>{const v=P.alc; return (v===undefined||v==='')?ALC_DEF:Math.max(0,Math.min(20,+v||0))}, alcMult=u=>1+alcPc()/100*Math.max(0,Math.min(+u.r||1,10)-1);
+const ALC_DEF=3, alcPc=()=>{const v=P.alc; return (v===undefined||v==='')?ALC_DEF:Math.max(0,Math.min(20,+v||0))}, alcMult=u=>1+alcPc()/100*Math.max(0,Math.min(acAlc(u),12)-1);
+// Alcance con la Academia: «Alcance» da +1 por nivel (hasta +3) a los arqueros que mejora la Academia.
+const acAlc=u=>(+u.r||1)+((typeof AC_CLASE==='function'&&AC_CLASE(u.id)==='Archery')?Math.max(0,Math.min(3,+P.ac_arq_r||0)):0);
 // poder que cuenta en Arena (2.500 los del nido, 1.275 el Caballero montado)
 const ap=u=>u.ap0&&((u.ap0===2500&&P.nido)||(u.ap0===1275&&P.cab))?u.ap0:u.pw;
 function inv(){const C=new Map(); (LS.get('codice_leg',[])||[]).forEach(id=>{id=+id; C.set(id,(C.get(id)||0)+1)}); return C}
@@ -387,13 +389,15 @@ function drawAcad(){const el=$('acad'); if(!el)return;
   const n=INV.get(u.id)||0;
   return `<tr><td class="acn">${img(u)}<span>${esc(u.n)}${n?` <b class="acq">×${n}</b>`:''}<br><span class="mut">${cu?'Cuartel'+(mae?' · maestría 1':''):'Temporada'}</span></span></td>
   <td>🗡️ ${a0} → <b>${a}</b>${ta?' <span class="actp" title="Llegó al tope de la Academia">tope</span>':''}</td>
-  <td>❤️ ${fmt(l0)} → <b>${fmt(l)}</b>${tl?' <span class="actp" title="Llegó al tope de la Academia">tope</span>':''}</td></tr>`};
+  <td>❤️ ${fmt(l0)} → <b>${fmt(l)}</b>${tl?' <span class="actp" title="Llegó al tope de la Academia">tope</span>':''}</td>${cl==='arq'?`<td>🎯 ${u.r} → <b>${acAlc(u)}</b>${P.ac_arq_pl?' · 👟 +1':''}</td>`:''}</tr>`};
  const cls=AC_CL.map(([k,nom,sg,ic])=>{
   const L=U.filter(u=>AC_CLASE(u.id)===sg).sort((x,y)=>(AC_CUARTEL.has(y.id)-AC_CUARTEL.has(x.id))||x.pw-y.pw);
   const maes=L.filter(u=>AC_MAE[u.id]);
   return `<details class="accl" ${P['acopen_'+k]===false?'':'open'}><summary>${ic} ${nom} <span class="mut">· ${L.length} tropas</span></summary>
   <div class="row"><label>Vida +<input type="number" min="0" max="40" step="2" data-p="ac_${k}_v" value="${P['ac_'+k+'_v']||''}" placeholder="0"> %</label>
-  <label>Ataque +<input type="number" min="0" max="20" step="1" data-p="ac_${k}_a" value="${P['ac_'+k+'_a']||''}" placeholder="0"> %</label></div>
+  <label>Ataque +<input type="number" min="0" max="20" step="1" data-p="ac_${k}_a" value="${P['ac_'+k+'_a']||''}" placeholder="0"> %</label>
+  ${k==='arq'?`<label title="+1 de alcance por nivel (hasta +3)">🎯 Alcance nivel <select data-p="ac_arq_r">${[0,1,2,3].map(v=>`<option value="${v}" ${(+P.ac_arq_r||0)===v?'selected':''}>${v}/3</option>`).join('')}</select></label>
+  <label title="+1 de velocidad de movimiento"><input type="checkbox" data-p="ac_arq_pl" ${P.ac_arq_pl?'checked':''}> 👟 Paso ligero (+1 velocidad)</label>`:''}</div>
   ${maes.length?`<div class="row acm">${maes.map(u=>`<label><input type="checkbox" data-p="mae_${u.id}" ${P['mae_'+u.id]?'checked':''}> Maestría ${esc(u.n)} (nivel 1)</label>`).join('')}</div>`:''}
   <div class="actw"><table class="act">${L.map(u=>fila(u,k)).join('')}</table></div></details>`}).join('');
  el.innerHTML=`<style>#acad .row label{display:inline-flex;align-items:center;gap:6px}#acad input[type=number]{width:70px}
