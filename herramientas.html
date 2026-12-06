@@ -571,7 +571,7 @@ function drawArena(){const L=ligaDe(P.liga), tope=+P.tope||0, A=armar(P.liga,INV
  const tienda=new Map(); TU.forEach(([nv,pr,ids])=>ids.forEach(id=>tienda.set(id,[nv,pr])));
  $('arena').innerHTML=`<div class="box"><h3>🏟️ Armador de equipo de Arena</h3>
  <p>El mejor equipo de <b>20 huecos</b> con tus tropas: máximo 3 de cada una, dentro del límite de poder de la liga y con máximo 10 entre dragones, dioses y colosos. Cuenta tu 🏛️ Academia.</p>
- <div class="row"><label>Liga <select data-p="liga">${LIGAS.map(l=>`<option value="${l[0]}" ${l[0]===P.liga?'selected':''}>${l[1]} (nivel ${l[3]}+)</option>`).join('')}</select></label>
+ <div class="row"><label>Liga <select data-p="liga">${LIGAS.map(l=>`<option value="${l[0]}" ${l[0]===P.liga?'selected':''}>${l[1]}</option>`).join('')}</select></label>
  <label title="Lo ves en la Arena del juego: «Poder: X / Tope: Y»">Tope de tu equipo <input type="number" min="0" data-p="tope" value="${P.tope||''}" placeholder="opcional"></label>
  </div>
  <p class="mut">${L[2]?`${L[1]}: tropas de hasta ${fmt(L[2])} de poder.`:'Emperador: todas las tropas.'} El tope lo ves en la Arena del juego («Poder: X / Tope: Y»); si lo pones, el equipo no se pasa.</p>
