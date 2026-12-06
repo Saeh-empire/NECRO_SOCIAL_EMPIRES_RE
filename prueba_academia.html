@@ -276,7 +276,7 @@ const LIGAS=[['recluta','Recluta',650,8],['soldado','Soldado',2960,22],['comanda
 const BASE={}; ATG.forEach(t=>BASE[t[0]]=t[3]); const ICO={}; ATG.forEach(t=>ICO[t[0]]=[t[1],t[2]]);
 function pesos(){const W={...BASE}; try{Object.assign(W,JSON.parse(localStorage.getItem('necros_pesos')||'{}'))}catch(e){} return W}
 let W=pesos();
-const score=u=>u.pw*Math.max(.1,1+u.tg.reduce((s,t)=>s+(+W[t]||0),0)/100);
+const score=u=>u.pw*Math.max(.1,1+u.tg.reduce((s,t)=>s+(+W[t]||0),0)/100)*(typeof acMult==='function'?acMult(u):1);
 // poder que cuenta en Arena (2.500 los del nido, 1.275 el Caballero montado)
 const ap=u=>u.ap0&&((u.ap0===2500&&P.nido)||(u.ap0===1275&&P.cab))?u.ap0:u.pw;
 function inv(){const C=new Map(); (LS.get('codice_leg',[])||[]).forEach(id=>{id=+id; C.set(id,(C.get(id)||0)+1)}); return C}
@@ -329,12 +329,17 @@ const AC_CUARTEL=new Set([509,510,511,539,608,525,526,527,528,529,516,517,518,54
 const AC_TEMP={606:'Infantry',619:'Infantry',626:'Infantry',613:'Infantry',578:'Infantry',623:'Infantry',620:'Archery',779:'Archery',751:'Archery',628:'Archery',627:'Archery',607:'Archery',865:'Archery',621:'Cavalry',622:'Cavalry'};
 const AC_CLASE=id=>AC_TEMP[id]||(AC_CUARTEL.has(id)&&(UB.get(id)||{}).sg)||(id===611?'Cavalry':'');
 const AC_MAE={539:[30,297],608:[33,350],528:[30,250],529:[37,400],540:[13,240],609:[15,300],541:[30,336],610:[33,400]};
-function drawAcad(){const el=$('acad'); if(!el)return;
- const pc=k=>Math.min(/_v$/.test(k)?40:20,Math.max(0,+P['ac_'+k]||0));
- const fila=(u,cl)=>{const cu=AC_CUARTEL.has(u.id), mae=cu&&AC_MAE[u.id]&&P['mae_'+u.id];
+const acPc=k=>Math.min(/_v$/.test(k)?40:20,Math.max(0,+P['ac_'+k]||0));
+function acStats(u,cl){const cu=AC_CUARTEL.has(u.id), mae=!!(cu&&AC_MAE[u.id]&&P['mae_'+u.id]);
   const a0=mae?AC_MAE[u.id][0]:u.a, l0=mae?AC_MAE[u.id][1]:u.l, f=cu?1:1.5;
-  let a=Math.floor(a0*(100+pc(cl+'_a')*f)/100+1e-9), l=Math.floor(l0*(100+pc(cl+'_v')*f)/100+1e-9), ta=0, tl=0;
+  let a=Math.floor(a0*(100+acPc(cl+'_a')*f)/100+1e-9), l=Math.floor(l0*(100+acPc(cl+'_v')*f)/100+1e-9), ta=0, tl=0;
   if(cu){const TA=mae?40:36, TL=mae?450:380; if(a>TA){a=Math.max(TA,a0);ta=1} if(l>TL){l=Math.max(TL,l0);tl=1}}
+  return {cu,mae,a0,l0,a,l,ta,tl}}
+// Cuánto más fuerte queda una tropa con la Academia (ataque × vida), para el Armador de Arena. 1 = sin cambio.
+function acMult(u){const sg=AC_CLASE(u.id), k=(AC_CL.find(c=>c[2]===sg)||[])[0]; if(!k||!(u.a>0)||!(u.l>0))return 1;
+  const x=acStats(u,k); return Math.sqrt((x.a/u.a)*(x.l/u.l))}
+function drawAcad(){const el=$('acad'); if(!el)return;
+ const fila=(u,cl)=>{const {cu,mae,a0,l0,a,l,ta,tl}=acStats(u,cl);
   const n=INV.get(u.id)||0;
   return `<tr><td class="acn">${img(u)}<span>${esc(u.n)}${n?` <b class="acq">×${n}</b>`:''}<br><span class="mut">${cu?'Cuartel'+(mae?' · maestría 1':''):'Temporada'}</span></span></td>
   <td>🗡️ ${a0} → <b>${a}</b>${ta?' <span class="actp" title="Llegó al tope de la Academia">tope</span>':''}</td>
@@ -489,7 +494,7 @@ function drawArena(){const L=ligaDe(P.liga), tope=+P.tope||0, A=armar(P.liga,INV
   cand.forEach(u=>{const g=armar(P.liga,conUna(INV,u.id),tope).sc-A.sc; if(g>0)mej.push({u,g})}); mej.sort((a,b)=>b.g-a.g)}
  const tienda=new Map(); TU.forEach(([nv,pr,ids])=>ids.forEach(id=>tienda.set(id,[nv,pr])));
  $('arena').innerHTML=`<div class="box"><h3>🏟️ Armador de equipo de Arena</h3>
- <p>Arma el mejor equipo de <b>20 huecos</b> con las tropas que marcaste en el <a href="codice.html">Códice</a>: máximo 3 de cada una (1 en las de «máx. 1»), dentro del poder por tropa de la liga.</p>
+ <p>Arma el mejor equipo de <b>20 huecos</b> con las tropas que marcaste en el <a href="codice.html">Códice</a>: máximo 3 de cada una (1 en las de «máx. 1»), dentro del poder por tropa de la liga. Cuenta tu <b>🏛️ Academia</b> (pestaña Mis tropas): las tropas que mejora valen más.</p>
  <div class="row"><label>Liga <select data-p="liga">${LIGAS.map(l=>`<option value="${l[0]}" ${l[0]===P.liga?'selected':''}>${l[1]} (nivel ${l[3]}+)</option>`).join('')}</select></label>
  <label title="Lo ves en la Arena del juego: «Poder: X / Tope: Y»">Tope de tu equipo <input type="number" min="0" data-p="tope" value="${P.tope||''}" placeholder="opcional"></label></div>
  <div class="row"><label><input type="checkbox" data-p="nido" ${P.nido?'checked':''}> Mis tropas de nido salieron del nido (cuentan 2.500)</label><label><input type="checkbox" data-p="cab" ${P.cab?'checked':''}> Mi Caballero elfo imperial lo monté yo (cuenta 1.275)</label></div>
@@ -497,7 +502,7 @@ function drawArena(){const L=ligaDe(P.liga), tope=+P.tope||0, A=armar(P.liga,INV
  ${A.team.length?`<div class="box"><h3>Tu mejor equipo · ${L[1]}</h3>
  <div class="stat"><div><b>${A.team.length}/20</b><span>huecos</span></div><div><b>${fmt(A.pw)}</b><span>poder del equipo${tope?' / tope '+fmt(tope):''}</span></div><div><b>⭐ ${fmt(A.sc)}</b><span>puntuación</span></div></div>
  ${falt?`<div class="warn">Te faltan ${falt} huecos: marca más tropas en el Códice${tope?' o revisa el tope':''}.</div>`:''}
- <div class="ugrid">${A.team.map(u=>`<div class="uc"><div class="ph">${img(u)}</div><h5>${esc(u.n)}</h5>Poder ${fmt(ap(u))}<div class="tg">${tgs(u)}</div>⭐ ${fmt(score(u))}</div>`).join('')}${Array(falt).fill('<div class="uc slot">vacío</div>').join('')}</div>
+ <div class="ugrid">${A.team.map(u=>`<div class="uc"><div class="ph">${img(u)}</div><h5>${esc(u.n)}</h5>Poder ${fmt(ap(u))}<div class="tg">${tgs(u)}</div>⭐ ${fmt(score(u))}${acMult(u)>1.001?' <span title="Mejorada por tu Academia">🏛️</span>':''}</div>`).join('')}${Array(falt).fill('<div class="uc slot">vacío</div>').join('')}</div>
  <p class="mut">La puntuación ⭐ es la misma de la <a href="tiers.html#arena">Tier list de Arena</a>: el poder más un extra por cada habilidad útil (puedes cambiar los pesos allí). Para buscar rival, tu equipo debe tener al menos la mitad del poder de tu mejor equipo posible en esa liga.</p></div>
  <div class="box"><h3>📈 Lo que más subiría tu equipo</h3>${mej.length?`<div class="ugrid">${mej.slice(0,8).map(x=>{const t=tienda.get(x.u.id);
   return `<div class="uc"><div class="ph">${img(x.u)}</div><h5>${esc(x.u.n)}</h5><div class="go">+${fmt(x.g)}</div>${t?`<div>🛒 Tienda del gremio: ${fmt(t[1])}${t[0]>(+P.gremio||1)?` (Necros nivel ${t[0]})`:''}</div>`:''}${(RUTA_ON&&x.u.mx)?`<a href="mezclador.html#ruta=${x.u.id}">🧪 Cómo conseguirla</a>`:`<a href="codice.html#q=${encodeURIComponent(x.u.n)}">Ficha</a>`}</div>`}).join('')}</div>`:'<p class="mut">Tu equipo ya es el mejor posible con las tropas de esta liga.</p>'}</div>`
