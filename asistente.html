@@ -991,7 +991,7 @@ function topeDe(p){let m=0;LISTA.forEach(u=>{if(u.pw>m&&comp(p,u.pw))m=u.pw});re
 function R_mezcla(a,b){$('s1').value=a.n;$('s2').value=b.n;sim();const h=$('sres').innerHTML;
  return `<div class="asr">${h}</div>${ir('mezclador.html#sim='+a.id+','+b.id,'🧪 Abrir en el Soul Mixer')}`}
 function R_ruta(t){$('tg').value=t.n;route();const sin=!misIds().length;
- return `<div class="asr">${$('res').innerHTML}</div>${sin?'<p>Para un plan con tus tropas, agrégalas en '+ir('herramientas.html#tropas','🎒 Mis tropas')+'.</p>':''}${ir('mezclador.html#ruta='+t.id,'🗺️ Ver la ruta completa')}`}
+ return `<div class="asr">${$('res').innerHTML}</div>${sin?'<p>Para un plan con tus tropas, agrégalas en '+ir('herramientas.html#tropas','🎒 Mis tropas')+'.</p>':''}`}
 function R_conque(a){const mios=[...new Set(misIds())].map(i=>U.get(i)).filter(u=>u&&u.pw>0&&!u.nest);
  const ok=mios.filter(u=>(u.id!==a.id||misIds().filter(x=>x===a.id).length>1)&&mixable(a,u)).sort((x,y)=>y.pw-x.pw);
  const lo=minPareja(a.pw), hi=topeDe(a.pw);
@@ -1010,7 +1010,7 @@ function R_dedonde(a){const g=(typeof GUILD!=='undefined'?GUILD:[]);
  const M=new Map(); g.forEach(m=>{if((m.resultados||[]).some(r=>String(r.id)===a.id||N(r.n)===N(a.n)))M.set(m.pareja,m)});
  if(!M.size)return `${ficha(a)}<p>Nadie del gremio ha registrado una mezcla de la que salga ${E(a.n)}. Te puedo decir cómo llegar: ${'<span class="ac" data-q="¿Cómo consigo '+E(a.n)+'?">🗺️ Ruta</span>'}</p>`;
  return `${ficha(a)}<p>Sale de estas mezclas del gremio:</p><ul class="al">${[...M.values()].map(m=>`<li><span class="ac" data-q="${E(m.u1)} + ${E(m.u2)}">${E(m.u1)} + ${E(m.u2)}</span></li>`).join('')}</ul>`}
-function R_mejores(){mejores();return `<div class="asr">${$('mejores').innerHTML}</div>${ir('mezclador.html#mej','💡 Ver en el Soul Mixer')}`}
+function R_mejores(){mejores();return `<div class="asr">${$('mejores').innerHTML}</div>`}
 function R_mis(){const c=new Map();misIds().forEach(i=>c.set(i,(c.get(i)||0)+1));const L=[...c.keys()].map(i=>U.get(i)).filter(Boolean).sort((a,b)=>b.pw-a.pw);
  if(!L.length)return `<p>Todavía no tienes tropas guardadas. Agrégalas en ${ir('herramientas.html#tropas','🎒 Mis tropas')} (también desde capturas del juego).</p>`;
  return `<p>Tienes <b>${misIds().length}</b> tropas (${L.length} distintas). Las más fuertes:</p><div class="acs">${L.slice(0,18).map(u=>chip(u).replace('</b>','</b>'+(c.get(u.id)>1?' ×'+c.get(u.id):''))).join('')}</div>`}

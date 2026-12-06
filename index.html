@@ -332,6 +332,17 @@ c.addEventListener('click',function(e){var b=e.target.closest('.vm-op');if(b&&!b
 c.addEventListener('keydown',function(e){if(e.target.id==='vmin'&&e.key==='Enter')vota(e.target.value)});
 document.addEventListener('necros-sesion',carga);carga()})();</script>
 
+<div class="gkpi" id="gkpi"><h3>🏆 El gremio en el Soul Mixer</h3><div class="gk-n"><div><b id="gkm">—</b><span>mezclas registradas</span></div><div><b id="gkp">—</b><span>parejas distintas</span></div><div><b id="gkj">—</b><span>alquimistas</span></div></div><div class="gk-top" id="gktop">Cargando…</div><a class="gk-a" href="mezclador.html">🧪 Ver el historial y registrar →</a></div>
+<style>.gkpi{max-width:560px;margin:18px auto 0;padding:14px 16px;background:rgba(15,15,17,.92);border:1px solid #6b5318;border-left:4px solid #e0b43a}.tri3 .gkpi{max-width:none;margin:16px 0 0}
+.gkpi h3{margin:0 0 10px;font:700 17px Cinzel,serif;color:#e0b43a}.gk-n{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.gk-n b{display:block;font:700 26px Cinzel,serif;color:#e0b43a}.gk-n span{font-size:12px;color:#a99f88}
+.gk-top{margin:10px 0 6px;font-size:13.5px;color:#d8cfb8;line-height:1.6}.gk-a{font:700 13px Cinzel,serif;color:#e0b43a;text-decoration:none}.gk-a:hover{text-decoration:underline}</style>
+<script>(function(){var API=(window.API_URL||'').trim(),T=document.getElementById('gktop');if(!T)return;var e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var tit=function(n){return n>=100?'Señor eterno de la cripta':n>=30?'Archinigromante de las almas':n>=15?'Maestro del Soul Mixer':n>=7?'Mezclador experto':n>=3?'Alquimista de almas':n>=1?'Aprendiz de alquimista':''};
+if(!API){T.textContent='Sin conexión a la base del gremio.';return}
+fetch(window.necrosURL?necrosURL(API):API).then(function(r){return r.json()}).then(function(d){if(d.publico||!d.mezclas){T.innerHTML='🔒 Inicia sesión para ver las mezclas y el ranking del gremio.';return}
+var G=d.mezclas,pj={},C={};G.forEach(function(m){pj[m.pareja]=1;if(m.jugador)C[m.jugador]=(C[m.jugador]||0)+1});var top=Object.keys(C).map(function(k){return[k,C[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,3);
+document.getElementById('gkm').textContent=G.length;document.getElementById('gkp').textContent=Object.keys(pj).length;document.getElementById('gkj').textContent=Object.keys(C).length;
+T.innerHTML=top.length?'Alquimistas del gremio:<br>'+top.map(function(x,i){return['🥇','🥈','🥉'][i]+' <b>'+e(x[0])+'</b> · '+x[1]+' mezcla'+(x[1]>1?'s':'')+(tit(x[1])?' <span style="opacity:.75">('+tit(x[1])+')</span>':'')}).join('<br>'):'Todavía nadie registró mezclas. ¡Sé el primero!'}).catch(function(){T.textContent='No se pudo leer la base del gremio.'})})();</script>
 </div></div>
 <style>@media (min-width:1200px){.tri3{display:grid;grid-template-columns:1.15fr .8fr 1fr;gap:22px;align-items:start;width:min(1280px,calc(100vw - 40px));margin-left:50%;transform:translateX(-50%);position:relative;z-index:1}.tri3 .big3{max-width:none;margin:0}.tri3 .b3{padding:12px 14px;gap:12px}.tri3 .pinon{margin:0 auto}.tri3 .mascon{margin:0 auto;flex-direction:column;text-align:center}.tri3 .vmas{max-width:none;margin:0}}</style>
 <p class="jugarw"><a class="jugar" href="jugar.html">⚔️ Jugar Empires Reborn <small>con Necros flotando encima</small></a></p><script>
