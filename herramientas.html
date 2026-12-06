@@ -378,19 +378,22 @@ const AC_NORMAL=new Set([809,612,547]);
 const AC_BASE={};
 const AC_CLASE=id=>AC_TEMP[id]||((AC_CUARTEL.has(id)||AC_NORMAL.has(id))&&(UB.get(id)||{}).sg)||(id===611?'Cavalry':'');
 const AC_MAE={539:[30,297],608:[33,350],528:[30,250],529:[37,400],540:[13,240],609:[15,300],541:[30,336],610:[33,400]};
+const AC_VET={1:[1.5,1.9],3:[1.8,2.5]};
 const acPc=k=>Math.min(/_v$/.test(k)?40:20,Math.max(0,+P['ac_'+k]||0));
 function acStats(u,cl){const cu=AC_CUARTEL.has(u.id), mae=!!(cu&&AC_MAE[u.id]&&P['mae_'+u.id]);
   const nor=AC_NORMAL.has(u.id), bb=AC_BASE[u.id], a0=mae?AC_MAE[u.id][0]:bb?bb[0]:u.a, l0=mae?AC_MAE[u.id][1]:bb?bb[1]:u.l, f=(cu||nor)?1:1.5;
   let a=Math.floor(a0*(100+acPc(cl+'_a')*f)/100+1e-9), l=Math.floor(l0*(100+acPc(cl+'_v')*f)/100+1e-9), ta=0, tl=0;
   if(cu){const TA=mae?40:36, TL=mae?450:380; if(a>TA){a=Math.max(TA,a0);ta=1} if(l>TL){l=Math.max(TL,l0);tl=1}}
-  return {cu,nor,mae,a0,l0,a,l,ta,tl}}
+  // Veterano de temporada (solo temporada): el juego deja el total en base ×1,5/×1,9 (nivel 1) y ×1,8/×2,5 (completo); no se suma a la Academia.
+  const V=AC_VET[+P.ac_vet||0]; let vet=0; if(V&&!cu&&!nor){const va=Math.floor(a0*V[0]+1e-9), vl=Math.floor(l0*V[1]+1e-9); if(va>a||vl>l)vet=1; a=Math.max(a,va); l=Math.max(l,vl)}
+  return {vet,cu,nor,mae,a0,l0,a,l,ta,tl}}
 // Poder real con la Academia ÷ poder base (el juego calcula el poder como ataque × vida ÷ 10). 1 = sin cambio.
 function acMult(u){const sg=AC_CLASE(u.id), k=(AC_CL.find(c=>c[2]===sg)||[])[0]; if(!k||!(u.a>0)||!(u.l>0))return 1;
   const x=acStats(u,k); return u.pw>0?(x.a*x.l/10)/u.pw:1}
 function drawAcad(){const el=$('acad'); if(!el)return;
- const fila=(u,cl)=>{const {cu,nor,mae,a0,l0,a,l,ta,tl}=acStats(u,cl);
+ const fila=(u,cl)=>{const {vet,cu,nor,mae,a0,l0,a,l,ta,tl}=acStats(u,cl);
   const n=INV.get(u.id)||0;
-  return `<tr><td class="acn">${img(u)}<span>${esc(u.n)}${n?` <b class="acq">×${n}</b>`:''}<br><span class="mut">${cu?'Cuartel'+(mae?' · maestría 1':''):nor?'Normal (sin ×1,5)':'Temporada'}</span></span></td>
+  return `<tr><td class="acn">${img(u)}<span>${esc(u.n)}${n?` <b class="acq">×${n}</b>`:''}<br><span class="mut">${cu?'Cuartel'+(mae?' · maestría 1':''):nor?'Normal (sin ×1,5)':'Temporada'+(vet?' · 🎖️ Veterano':'')}</span></span></td>
   <td>🗡️ ${a0} → <b>${a}</b>${ta?' <span class="actp" title="Llegó al tope de la Academia">tope</span>':''}</td>
   <td>❤️ ${fmt(l0)} → <b>${fmt(l)}</b>${tl?' <span class="actp" title="Llegó al tope de la Academia">tope</span>':''}</td>${cl==='arq'?`<td>🎯 ${u.r} → <b>${acAlc(u)}</b>${P.ac_arq_pl?' · 👟 +1':''}</td>`:''}</tr>`};
  const cls=AC_CL.map(([k,nom,sg,ic])=>{
@@ -411,8 +414,9 @@ function drawAcad(){const el=$('acad'); if(!el)return;
  <h3>🏛️ Academia</h3>
  <p>Escribe los % que te da la Academia del juego en cada clase (los ves arriba en su pestaña, p. ej. «Infantería: +20 % vida, +11 % ataque»). Aquí salen <b>todas</b> las tropas que mejora la Academia en esa clase con su vida y ataque nuevos, sin el «y 11 tropas más».</p>
  <p class="mut">Vida I–IV y Ataque I–IV tienen 5 niveles cada uno: cada nivel da +2 % de vida o +1 % de ataque a las tropas de <b>cuartel</b> (máximo +40 % de vida y +20 % de ataque), que tienen tope de 36 de ataque y 380 de vida (con maestría: 40 y 450). Las de <b>temporada</b> ganan ×1,5 y no tienen tope.</p>
+ <div class="row acvet"><label title="Se desbloquea con Infantería, Arqueros y Caballería completas. Solo afecta a las tropas de temporada.">🎖️ Veterano de temporada <select data-p="ac_vet">${[[0,'0/3'],[1,'1/3'],[3,'3/3 (completo)']].map(([v,t])=>`<option value="${v}" ${(+P.ac_vet||0)===v?'selected':''}>${t}</option>`).join('')}</select></label><span class="mut">Tropas de temporada: nivel 1 = ataque ×1,5 y vida ×1,9 de su base; completo = ×1,8 y ×2,5. Reemplaza el bono de la Academia, no se suma.</span></div>
  ${cls}
- <p class="mut">Pendiente: las maestrías de nivel 2 y 3, y «Veterano de temporada».</p>`}
+ <p class="mut">Pendiente: el nivel 2 del Veterano y las maestrías de nivel 2 y 3.</p>`}
 function drawTRes(){const q=nrm($('tq').value.trim()), el=$('tres'); if(!q){el.innerHTML='';return}
  const L=U.filter(u=>u.pw>0&&nrm(u.n).includes(q)).sort((a,b)=>(nrm(a.n).startsWith(q)?0:1)-(nrm(b.n).startsWith(q)?0:1)||a.pw-b.pw).slice(0,12);
  el.innerHTML=L.length?`<div class="ugrid" style="margin-top:10px">${L.map(u=>{const n=INV.get(u.id)||0;return `<div class="uc tadd" data-add="${u.id}" style="cursor:pointer"><div class="ph">${img(u)}</div><h5>${esc(u.n)}</h5><div class="mut">Poder ${fmt(u.pw)}</div><div class="go">${n?'✔ Tienes '+n+' · ＋ otra':'＋ Agregar'}</div></div>`}).join('')}</div>`:'<p class="mut">No encuentro esa tropa. Prueba con otra palabra.</p>'}
