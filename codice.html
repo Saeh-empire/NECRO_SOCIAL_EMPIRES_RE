@@ -9707,7 +9707,10 @@ cards.forEach(c=>{const b=document.createElement('button');b.className='nb';b.da
 function paint(){document.querySelectorAll('.nb').forEach(b=>{const n=(NOTAS[b.dataset.id]||[]).length;b.textContent=n?`📝 Notas (${n}) · ★ Rareza`:'📝 Nota · ★ Rareza';b.classList.toggle('has',!!n)})}
 async function loadNotas(){if(!API){paint();return}
  try{const d=await (await fetch(window.necrosURL?necrosURL(API):API)).json(); if(window.necrosAuthFail&&necrosAuthFail(d))return; NOTAS={}; (d.notas||[]).forEach(n=>(NOTAS[n.unidad_id]=NOTAS[n.unidad_id]||[]).push(n));
-  RAR={}; (d.rarezas||[]).forEach(v=>{const o=RAR[v.unidad_id]=RAR[v.unidad_id]||{N:0,S:0,R:0,E:0,L:0,by:{}}; if(o[v.rareza]!==undefined){o[v.rareza]++; o.by[String(v.jugador).toLowerCase()]=v.rareza}});}catch(e){} paint(); paintRar(); if(cur)openNotes(cur)}
+  RAR={}; (d.rarezas||[]).forEach(v=>{const o=RAR[v.unidad_id]=RAR[v.unidad_id]||{N:0,S:0,R:0,E:0,L:0,by:{}}; if(o[v.rareza]!==undefined){o[v.rareza]++; o.by[String(v.jugador).toLowerCase()]=v.rareza}});
+  // La rareza que se pone al registrar una mezcla en el Soul Mixer también cuenta (1 por jugador y tropa, si no votó ya)
+  (d.mezclas||[]).forEach(m=>(m.resultados||[]).forEach(x=>{let id=String(x.id||''); if(id==='759'&&/^valquiria$/i.test(String(x.n).trim()))id='554'; if(!id||!x.r)return;
+   const o=RAR[id]=RAR[id]||{N:0,S:0,R:0,E:0,L:0,by:{}}, j=String(m.jugador||'').toLowerCase(); o.mz=o.mz||{}; if(o[x.r]===undefined||o.by[j]||o.mz[j])return; o[x.r]++; o.mz[j]=x.r}));}catch(e){} paint(); paintRar(); if(cur)openNotes(cur)}
 let cur=null;
 const nm=document.createElement('div'); nm.id='nm'; nm.hidden=true; document.body.appendChild(nm);
 function openNotes(id){cur=id; const c=document.querySelector(`.card[data-id="${id}"]`), n=c.querySelector('h4').textContent, L=(NOTAS[id]||[]).slice().reverse();
