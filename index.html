@@ -392,16 +392,7 @@ c.addEventListener('click',function(e){var b=e.target.closest('.vm-op');if(b&&!b
 c.addEventListener('keydown',function(e){if(e.target.id==='vmin'&&e.key==='Enter')vota(e.target.value)});
 document.addEventListener('necros-sesion',carga);carga()})();</script>
 
-<style>.gkpi[hidden]{display:none!important}.b3m .pic img{object-fit:contain;padding:6px}</style><div class="gkpi" id="gkpi" hidden><h3>🏆 El gremio en el Soul Mixer</h3><div class="gk-n"><div><b id="gkm">—</b><span>mezclas registradas</span></div><div><b id="gkp">—</b><span>parejas distintas</span></div><div><b id="gkj">—</b><span>alquimistas</span></div></div><div class="gk-top" id="gktop">Cargando…</div><a class="gk-a" href="mezclador.html">🧪 Ver el historial y registrar →</a></div>
-
-<script>(function(){var API=(window.API_URL||'').trim(),T=document.getElementById('gktop');if(!T)return;var e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var tit=function(n){return n>=100?'Señor eterno de la cripta':n>=30?'Archinigromante de las almas':n>=15?'Maestro del Soul Mixer':n>=7?'Mezclador experto':n>=3?'Alquimista de almas':n>=1?'Aprendiz de alquimista':''};
-var K=document.getElementById('gkpi');K.hidden=true;if(!API)return;
-function go(){fetch(window.necrosURL?necrosURL(API):API).then(function(r){return r.json()}).then(function(d){if(d.publico||!d.mezclas){K.hidden=true;return}K.hidden=false;
-var G=d.mezclas,pj={},C={};G.forEach(function(m){pj[m.pareja]=1;if(m.jugador)C[m.jugador]=(C[m.jugador]||0)+1});var top=Object.keys(C).map(function(k){return[k,C[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,3);
-document.getElementById('gkm').textContent=G.length;document.getElementById('gkp').textContent=Object.keys(pj).length;document.getElementById('gkj').textContent=Object.keys(C).length;
-T.innerHTML=top.length?'Alquimistas del gremio:<br>'+top.map(function(x,i){return['🥇','🥈','🥉'][i]+' <b>'+e(x[0])+'</b> · '+x[1]+' mezcla'+(x[1]>1?'s':'')+(tit(x[1])?' <span style="opacity:.75">('+tit(x[1])+')</span>':'')}).join('<br>'):'Todavía nadie registró mezclas. ¡Sé el primero!'}).catch(function(){K.hidden=true})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();document.addEventListener('necros-sesion',function(){setTimeout(go,500)});})();</script>
+<style>.b3m .pic img{object-fit:contain;padding:6px}</style>
 </div></div>
 
 <p class="jugarw"><a class="jugar" href="jugar.html">⚔️ Jugar Empires Reborn <small>con Necros flotando encima</small></a></p><script>
