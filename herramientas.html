@@ -301,7 +301,11 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 // ---------- Ajustes compartidos ----------
 let P=Object.assign({liga:'recluta',nivel:'',gremio:3,blas:0,tope:'',nido:false,cab:false},LS.get('necros_prog',{}));
 function saveP(){LS.set('necros_prog',P)}
-const LIGAS=[['recluta','Recluta',650,8],['soldado','Soldado',2960,22],['comandante','Comandante',8820,35],['emperador','Emperador',0,45]];
+// Límite de poder por tropa: cambia cada temporada (Novedades del juego, 7 dic 2026). Tras la 7 vuelve al inicial.
+const TEMPS=[['2026-12-08','2026-12-20',6,[975,3780,12460]],['2026-12-21','2027-01-01',7,[1300,4600,16100]]];
+const TEMP=(function(){var d=new Date(Date.now()-18e6).toISOString().slice(0,10);return TEMPS.find(function(t){return d>=t[0]&&d<=t[1]})||null})();
+const CAPS=TEMP?TEMP[3]:[650,2960,8820];
+const LIGAS=[['recluta','Recluta',CAPS[0],8],['soldado','Soldado',CAPS[1],22],['comandante','Comandante',CAPS[2],35],['emperador','Emperador',0,45]];
 const BASE={}; ATG.forEach(t=>BASE[t[0]]=t[3]); const ICO={}; ATG.forEach(t=>ICO[t[0]]=[t[1],t[2]]);
 function pesos(){const W={...BASE}; try{Object.assign(W,JSON.parse(localStorage.getItem('necros_pesos')||'{}'))}catch(e){} return W}
 let W=pesos();
@@ -602,7 +606,7 @@ function drawArena(){const L=ligaDe(P.liga), tope=+P.tope||0, A=armar(P.liga,INV
  <div class="stat"><div><b>${A.team.length}/20</b><span>huecos</span></div><div><b>${fmt(A.pw)}</b><span>poder del equipo${tope?' / tope '+fmt(tope):''}</span></div><div><b>⭐ ${fmt(A.sc)}</b><span>puntuación</span></div></div>
  ${falt?`<div class="warn">Te faltan ${falt} huecos: marca más tropas en el Códice${tope?' o revisa el tope':''}.</div>`:''}
  <div class="ugrid">${A.team.map(u=>`<div class="uc"><div class="ph">${img(u)}</div><h5>${esc(u.n)}</h5>Poder ${fmt(ap(u))}<div class="tg">${tgs(u)}</div>⭐ ${fmt(score(u))}${acMult(u)>1.001?' <span title="Mejorada por tu Academia">🏛️</span>':''}</div>`).join('')}${Array(falt).fill('<div class="uc slot">vacío</div>').join('')}</div>
- <p class="mut">Para buscar rival, tu equipo debe tener al menos la mitad del poder de tu mejor equipo posible en esa liga.</p></div>
+ <p class="mut">${P.liga==='emperador'?'En Emperador no hay límite de poder ni de coronas: todos contra todos. Tu equipo debe tener al menos el <b>85 %</b> del poder de tu mejor equipo posible.':'Para buscar rival, tu equipo debe tener al menos la mitad del poder de tu mejor equipo posible en esa liga.'}${TEMP?` Temporada ${TEMP[2]} (hasta el ${+TEMP[1].slice(8)} de ${['','enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'][+TEMP[1].slice(5,7)]}).`:''}</p></div>
  <div class="box"><h3>📈 Lo que más subiría tu equipo</h3>${mej.length?`<div class="ugrid">${mej.slice(0,8).map(x=>{const t=tienda.get(x.u.id);
   return `<div class="uc"><div class="ph">${img(x.u)}</div><h5>${esc(x.u.n)}</h5><div class="go">+${fmt(x.g)}</div>${t?`<div>🛒 Tienda del gremio: ${fmt(t[1])}${t[0]>(+P.gremio||1)?` (Necros nivel ${t[0]})`:''}</div>`:''}${(RUTA_ON&&x.u.mx)?`<a href="mezclador.html#ruta=${x.u.id}" data-asq="${esc(x.u.n)}">🧪 Cómo conseguirla</a>`:`<a href="codice.html#q=${encodeURIComponent(x.u.n)}">Ficha</a>`}</div>`}).join('')}</div>`:'<p class="mut">Tu equipo ya es el mejor posible con las tropas de esta liga.</p>'}</div>`
  :`<div class="box"><p>No tienes tropas marcadas que entren en ${L[1]}. Agrégalas en <a href="#tropas" data-tab="tropas">🎒 Mis tropas</a>: escribes el nombre y la tocas.</p></div>`}`}
