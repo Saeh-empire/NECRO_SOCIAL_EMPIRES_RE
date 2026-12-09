@@ -351,9 +351,9 @@ const save=()=>{try{localStorage.setItem('codice_leg',JSON.stringify(inv))}catch
 document.addEventListener('necros-perfil',()=>{try{const v=JSON.parse(localStorage.getItem('codice_leg')||'[]');inv=Array.isArray(v)?v.map(String):[]}catch(e){inv=[]} drawInv(); route()});
 const f=n=>Math.round(n).toLocaleString('es');
 // Con quién se mezcla una tropa: la más débil de la pareja necesita un poder mínimo que depende de la más fuerte.
-// Tabla sacada de las listas «Elegir» del juego (Saeh, 04/12/2026) y de todas las mezclas del gremio. Por encima de 25.000, estimada.
+// Tabla sacada de las listas «Elegir» del juego (Saeh, 04/12/2026) y de todas las mezclas del gremio. Por encima de 25.000: 79 % de la más fuerte (el juego aceptó Dios elemental del bosque 39.780 + Jinete de dragón dinastía dorado, que cuenta 31.590 → 79,4 %; Rem, 08/12/2026).
 const MINP=[[0,0],[346,100],[2000,700],[2600,1000],[4000,1700],[6000,2500],[12400,4000],[12600,5900],[16500,7000],[25000,21000]];
-const minPareja=x=>{if(x>=25000)return Math.max(21000,Math.round(x*.82)); let m=0; for(const [t,v] of MINP) if(x>=t) m=v; return m};
+const minPareja=x=>{if(x>=25000)return Math.max(21000,Math.round(x*.79)); let m=0; for(const [t,v] of MINP) if(x>=t) m=v; return m};
 const comp=(a,b)=>Math.min(a,b)>=minPareja(Math.max(a,b));
 // Parejas que el juego rechaza aunque el poder encaje (Dragón dinastía + Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
 const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))), mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
