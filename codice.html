@@ -10015,4 +10015,45 @@ b.onclick=function(){if(!p.querySelector('iframe')){var f=document.createElement
 window.necrosPregunta=function(q){var f=p.querySelector('iframe');if(!f){f=document.createElement('iframe');f.title='Asistente de Necros';p.appendChild(f)}f.src='asistente.html?q='+encodeURIComponent(q)+'&t='+Date.now();p.hidden=false};
 p.querySelector('#asix').onclick=function(){p.hidden=true};
 })();
-</script></body></html>
+</script><style id="cmpcss">
+.card{position:relative}.cmpb{position:absolute;top:6px;right:6px;z-index:3;background:rgba(15,13,11,.85);color:#e0b43a;border:1px solid #6b5318;border-radius:8px;font:700 11.5px Inter,sans-serif;padding:4px 7px;cursor:pointer}
+.cmpb:hover{border-color:#e0b43a}.card.cmpon{outline:2px solid #e0b43a;outline-offset:-2px}.card.cmpon .cmpb{background:#e0b43a;color:#1a0d06}
+#cmpbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:250;display:flex;align-items:center;gap:8px;background:#17120e;border:1px solid #e0b43a;border-radius:14px;padding:8px 10px;box-shadow:0 8px 30px rgba(0,0,0,.6);max-width:calc(100vw - 24px)}
+#cmpbar[hidden],#cmpm[hidden]{display:none!important}#cmpbar img{width:38px;height:38px;object-fit:contain;background:#0f0d0b;border:1px solid #3a3322;border-radius:8px}
+#cmpbar .go{background:linear-gradient(#f3cf6b,#c8952c);color:#1a0d06;border:0;border-radius:9px;padding:8px 12px;font:700 14px Cinzel,serif;cursor:pointer;white-space:nowrap}#cmpbar .go:disabled{opacity:.5;cursor:default}
+#cmpbar .cl{background:none;border:0;color:#a99f8c;cursor:pointer;font-size:13px}
+#cmpm{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.78);display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+#cmpm .bx{background:linear-gradient(180deg,#17120e,#120f0c);border:1px solid #6b5318;border-radius:14px;padding:16px;max-width:980px;width:100%;color:#e6dfcf;font:14px Inter,sans-serif;position:relative}
+#cmpm h3{font:800 22px Cinzel,serif;color:#f0c75a;margin:0 0 10px}#cmpm .x{position:absolute;top:10px;right:12px;background:none;border:0;color:#e6dfcf;font-size:22px;cursor:pointer}
+#cmpm .tw{overflow-x:auto}#cmpm table{border-collapse:collapse;width:100%;min-width:480px}#cmpm th,#cmpm td{padding:7px 8px;border-bottom:1px solid #2a2620;text-align:center;vertical-align:top}
+#cmpm th:first-child,#cmpm td:first-child{text-align:left;color:#a99f8c;font-size:12.5px;white-space:nowrap}#cmpm thead img{width:64px;height:64px;object-fit:contain;display:block;margin:0 auto 4px}
+#cmpm thead b{font:700 14px Cinzel,serif;color:#f0c75a}#cmpm td.best{color:#4bd57f;font-weight:800}#cmpm td.best::after{content:' ★';color:#e0b43a}
+#cmpm td.cmpab{font-size:12px;color:#d8cfbd;text-align:left}#cmpm .ver{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(75,213,127,.08);border:1px solid rgba(75,213,127,.3);line-height:1.5}
+#cmpm .mut{color:#a99f8c;font-size:12.5px}#cmpimgs{display:flex;gap:6px}#cmpm th:not(:first-child),#cmpm td:not(:first-child){min-width:120px}#cmpm th:first-child,#cmpm td:first-child{position:sticky;left:0;background:#15110d;z-index:1}@media(max-width:600px){#cmpm{padding:10px 6px}#cmpm .bx{padding:12px}#cmpm h3{font-size:19px}#cmpm th:first-child,#cmpm td:first-child{white-space:normal;max-width:92px}#cmpbar .go{padding:8px 10px;font-size:13px}}
+</style>
+<div id="cmpbar" hidden><span id="cmpimgs"></span><button type="button" class="go" id="cmpgo">⚖️ Comparar</button><button type="button" class="cl" id="cmpclr">Quitar</button></div>
+<div id="cmpm" hidden><div class="bx"><button type="button" class="x" id="cmpx" aria-label="Cerrar">✕</button><h3>⚖️ Comparar tropas</h3><div class="tw" id="cmpt"></div><div class="ver" id="cmpv"></div><p class="mut">★ = el mejor en esa fila. «Fuerza en combate» es ataque × vida ÷ velocidad de ataque, la misma fórmula que usa el juego para el poder en la Arena. No incluye tu Academia ni las habilidades: léelas en la última fila.</p></div></div>
+<script id="cmpjs">(function(){var MAX=4,S=[],$=function(i){return document.getElementById(i)};
+function num(c,lab){var d=[].slice.call(c.querySelectorAll('.st div')).find(function(x){var s=x.querySelector('span');return s&&s.textContent.trim()===lab});return d?parseFloat(d.querySelector('b').textContent.replace(/\./g,'').replace(',','.'))||0:0}
+function info(id){var c=document.querySelector('.card[data-id="'+id+'"]');if(!c)return null;var a=num(c,'Ataque'),l=num(c,'Vida'),va=num(c,'Vel. ataque');
+ return {id:id,c:c,n:c.querySelector('h4').textContent.trim(),img:(c.querySelector('.img img')||{}).src||'',pw:+c.dataset.pw||0,a:a,l:l,r:num(c,'Alcance'),v:num(c,'Velocidad'),va:va,p:num(c,'Población'),f:va?Math.round(a*l/va):0,
+  tags:[].slice.call(c.querySelectorAll('.tags .tag')).map(function(t){return t.textContent}).join(' · '),ab:(c.querySelector('.ab')||{}).textContent||''}}
+function bar(){$('cmpbar').hidden=!S.length;$('cmpimgs').innerHTML=S.map(function(id){var u=info(id);return u?'<img src="'+u.img+'" alt="'+u.n+'" title="'+u.n+'">':''}).join(' ');$('cmpgo').disabled=S.length<2;$('cmpgo').textContent=S.length<2?'Elige otra':'⚖️ Comparar '+S.length;
+ document.querySelectorAll('.card').forEach(function(c){var on=S.indexOf(c.dataset.id)>=0;c.classList.toggle('cmpon',on);var b=c.querySelector('.cmpb');if(b)b.textContent=on?'✔ Comparar':'⚖️ Comparar'})}
+function fmt(n){return Number(n).toLocaleString('es-PE')}
+function abrir(){var U=S.map(info).filter(Boolean);if(U.length<2)return;
+ var F=[['Poder','pw',1],['Fuerza en combate','f',1],['Ataque','a',1],['Vida','l',1],['Alcance','r',1],['Velocidad','v',1],['Vel. ataque (menos = más rápido)','va',-1],['Población','p',-1]];
+ var h='<table><thead><tr><th></th>'+U.map(function(u){return '<th><img src="'+u.img+'" alt=""><b>'+u.n+'</b><div class="mut">'+u.tags+'</div></th>'}).join('')+'</tr></thead><tbody>';
+ F.forEach(function(f){var vals=U.map(function(u){return u[f[1]]}),best=f[2]>0?Math.max.apply(0,vals):Math.min.apply(0,vals.filter(function(v){return v>0}));var dif=vals.some(function(v){return v!==vals[0]});
+  h+='<tr><td>'+f[0]+'</td>'+U.map(function(u){return '<td class="'+(dif&&u[f[1]]===best?'best':'')+'">'+fmt(u[f[1]])+'</td>'}).join('')+'</tr>'});
+ h+='<tr><td>Habilidad</td>'+U.map(function(u){return '<td class="cmpab">'+u.ab+'</td>'}).join('')+'</tr></tbody></table>';$('cmpt').innerHTML=(U.length>2&&innerWidth<600?'<p class="mut" style="margin:0 0 6px">Desliza la tabla → para ver todas</p>':'')+h;
+ var o=U.slice().sort(function(x,y){return y.f-x.f}),w=o[0],s=o[1],pct=s.f?Math.round((w.f/s.f-1)*100):0,ef=U.slice().sort(function(x,y){return (y.f/(y.pw||1))-(x.f/(x.pw||1))})[0];
+ var t='<b>'+w.n+'</b> es la más fuerte en combate'+(pct>0?' (un '+pct+' % más que '+s.n+')':' (empatada con '+s.n+')')+'.';
+ if(ef.id!==w.id)t+=' Pero <b>'+ef.n+'</b> rinde más por cada punto de poder: conviene cuando la liga tiene límite de poder.';
+ var lj=U.filter(function(u){return u.r>=5});if(lj.length&&lj.length<U.length)t+=' '+lj.map(function(u){return u.n}).join(' y ')+' '+(lj.length>1?'atacan':'ataca')+' a distancia: pega antes y desde atrás.';
+ $('cmpv').innerHTML='🏆 '+t;$('cmpm').hidden=false}
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.card').forEach(function(c){var b=document.createElement('button');b.type='button';b.className='cmpb';b.textContent='⚖️ Comparar';c.appendChild(b)})});
+document.addEventListener('click',function(e){var b=e.target.closest('.cmpb');if(b){e.stopPropagation();var id=b.closest('.card').dataset.id,i=S.indexOf(id);if(i>=0)S.splice(i,1);else{if(S.length>=MAX){alert('Puedes comparar hasta '+MAX+' tropas a la vez.');return}S.push(id)}bar();return}
+ if(e.target.id==='cmpgo')abrir();if(e.target.id==='cmpclr'){S=[];bar()}if(e.target.id==='cmpx'||e.target.id==='cmpm')$('cmpm').hidden=true},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('cmpm').hidden=true})})();</script>
+</body></html>
