@@ -365,7 +365,9 @@ $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());
 const ESP=(S,mx)=>S*(0.85-0.26*(S-mx)/mx);
 function rng(x,y){const S=x+y,mx=Math.max(x,y),lo=Math.max(S*0.50,mx+1),hi=Math.max(S*0.81,mx*1.31);return {S,lo,hi,ex:Math.min(hi,Math.max(ESP(S,mx),lo))}}
 function gres(a,b){if(!a.id||!b.id||typeof GUILD==='undefined')return null; const k=[a.id,b.id].sort().join('+'), R=new Map();
- GUILD.filter(m=>m.pareja===k).forEach(m=>(m.resultados||[]).forEach(r=>{const u=r.id?U.get(String(r.id)):byName.get(String(r.n).trim().toLowerCase()); if(u)R.set(u.id,u)})); return R.size?[...R.values()]:null}
+ GUILD.filter(m=>m.pareja===k).forEach(m=>(m.resultados||[]).forEach(r=>{const u=r.id?U.get(String(r.id)):byName.get(String(r.n).trim().toLowerCase()); if(u&&!atipico(a,b,u))R.set(u.id,u)})); return R.size?[...R.values()]:null}
+// Resultado atípico (mal anotado): no supera a la más fuerte o se pasa del máximo posible. No se usa para predecir.
+function atipico(a,b,u){const r=rng(a.pw,b.pw);return u.pw<=Math.max(a.pw,b.pw)||u.pw>r.hi*1.05}
 function out1(a,b,mode){const g=gres(a,b); if(g){const ps=g.map(u=>u.pw), v=mode==='worst'?Math.min(...ps):mode==='best'?Math.max(...ps):ps.reduce((s,x)=>s+x,0)/ps.length; return {pw:v,lo:Math.min(...ps),hi:Math.max(...ps),known:g}}
  const r=rng(a.pw,b.pw); return {pw:mode==='worst'?r.lo:mode==='best'?r.hi:r.ex,lo:r.lo,hi:r.hi,known:null}}
 function finals(items,t,needL){const P=t.pw,R=[];
