@@ -10056,4 +10056,8 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 document.addEventListener('click',function(e){var b=e.target.closest('.cmpb');if(b){e.stopPropagation();var id=b.closest('.card').dataset.id,i=S.indexOf(id);if(i>=0)S.splice(i,1);else{if(S.length>=MAX){alert('Puedes comparar hasta '+MAX+' tropas a la vez.');return}S.push(id)}bar();return}
  if(e.target.id==='cmpgo')abrir();if(e.target.id==='cmpclr'){S=[];bar()}if(e.target.id==='cmpx'||e.target.id==='cmpm')$('cmpm').hidden=true},true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('cmpm').hidden=true})})();</script>
+<script id="ofjs">(function(){function poner(){[].forEach.call(document.querySelectorAll('.masm'),function(m){if(m.querySelector('a[href="oficiales.html"]'))return;var a=document.createElement('a');a.href='oficiales.html';a.textContent='🛡️ Oficiales';m.appendChild(a)})}
+function ver(){try{if(!(window.necrosSesion&&necrosSesion()))return;var u=necrosSesion().usuario||'',c=JSON.parse(sessionStorage.getItem('necros_of')||'null');if(c&&c.u===u){if(c.of)poner();return}var API=(window.API_URL||'').trim();if(!API||!window.necrosURL)return;
+ fetch(necrosURL(API,'yo=1')).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)return;try{sessionStorage.setItem('necros_of',JSON.stringify({u:u,of:!!d.oficial}))}catch(e){}if(d.oficial)poner()}).catch(function(){})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ver);else ver();document.addEventListener('necros-sesion',function(e){if(e.detail)setTimeout(ver,0)})})();</script>
 </body></html>

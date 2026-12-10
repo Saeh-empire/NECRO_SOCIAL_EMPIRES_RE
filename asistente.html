@@ -1055,4 +1055,8 @@ window.necrosPreguntar=preguntar;
 {const b=$('acses'); if(b&&!(window.necrosSesion&&necrosSesion()))b.hidden=false;}
 const qs=new URLSearchParams(location.search).get('q'); if(qs)setTimeout(()=>preguntar(qs),300);
 })();
-</script></body></html>
+</script><script id="ofjs">(function(){function poner(){[].forEach.call(document.querySelectorAll('.masm'),function(m){if(m.querySelector('a[href="oficiales.html"]'))return;var a=document.createElement('a');a.href='oficiales.html';a.textContent='🛡️ Oficiales';m.appendChild(a)})}
+function ver(){try{if(!(window.necrosSesion&&necrosSesion()))return;var u=necrosSesion().usuario||'',c=JSON.parse(sessionStorage.getItem('necros_of')||'null');if(c&&c.u===u){if(c.of)poner();return}var API=(window.API_URL||'').trim();if(!API||!window.necrosURL)return;
+ fetch(necrosURL(API,'yo=1')).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok)return;try{sessionStorage.setItem('necros_of',JSON.stringify({u:u,of:!!d.oficial}))}catch(e){}if(d.oficial)poner()}).catch(function(){})}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ver);else ver();document.addEventListener('necros-sesion',function(e){if(e.detail)setTimeout(ver,0)})})();</script>
+</body></html>
