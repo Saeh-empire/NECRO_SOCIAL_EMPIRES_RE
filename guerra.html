@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 .tg .res{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.tg .res .big{font:800 20px Cinzel,serif;color:#ffd56a}.tg .res .sep{color:#4a3f2a}
 .tg .bar{height:8px;background:#2a2620;border-radius:6px;overflow:hidden;margin-top:8px}.tg .bar i{display:block;height:100%;background:linear-gradient(90deg,#4bd57f,#e0c43a)}
 .tg .prox{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #3a3322}
-.tg .prox .c{flex:1;min-width:220px;background:#0f0d0b;border:1px solid #e0b43a;border-radius:10px;padding:10px 12px;cursor:pointer}
+.tg .prox .c{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:220px;background:#0f0d0b;border:1px solid #e0b43a;border-radius:10px;padding:10px 12px;cursor:pointer}
 .tg .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .tg select,.tg input[type=text],.tg textarea{background:#0f0d0b;color:#e6dfcf;border:1px solid #4a3f2a;border-radius:8px;padding:7px 9px;font:14px Inter,sans-serif}
 .tg .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tg .tabs button{background:#1d1813;color:#d8cfbd;border:1px solid #4a3f2a;border-radius:9px;padding:8px 12px;font:700 14px Inter,sans-serif;cursor:pointer}
@@ -330,7 +330,7 @@ function draw(){var A=D.aldeas,G=[];A.forEach(function(a){if(G.indexOf(a.g)<0)G.
  $('resbar').style.width=Math.min(100,Math.round(hechos/total*100))+'%';
  // la más fácil que te falta hoy (sin votos cuenta como 3 estrellas); si empatan, la menos atacada por el gremio
  var F=falt.slice().sort(function(x,y){return ((prom(x.id)||3)-(prom(y.id)||3))||(at(x.id).length-at(y.id).length)})[0];
- $('prox').innerHTML=F?'<span data-go="'+F.id+'"><b>'+esc(F.j)+'</b> · nv '+F.n+' · <span class="mut">'+esc(F.g)+'</span> · <span class="st">'+stars(prom(F.id))+'</span> <span class="mut">→ ver</span></span>':'<span class="mut">Nada pendiente. Mañana se renuevan los ataques.</span>';
+ $('prox').innerHTML=F?'<span data-go="'+F.id+'"><b>'+esc(F.j)+'</b> · nv '+F.n+' · <span class="mut">'+esc(F.g)+'</span> · <span class="st">'+stars(prom(F.id))+'</span> <span class="mut">→ ver</span></span> <button type="button" class="ok" data-sig="'+F.id+'" style="margin-left:auto">✔ Ya la ataqué → siguiente</button>':'<span class="mut">Nada pendiente. Mañana se renuevan los ataques.</span>';
  $('tabs').innerHTML=G.map(function(g){var f=A.filter(function(a){return a.g===g&&!mia(a.id)}).length;return '<button type="button" data-g="'+esc(g)+'" class="'+(g===P.g?'on':'')+'">'+esc(g)+' <small>· '+(f?'te faltan '+f:'✔')+'</small></button>'}).join('');
  var L=A.filter(function(a){return a.g===P.g&&(!$('falt').checked||!mia(a.id))}),o=$('ord').value;
  L.sort(function(x,y){return o==='f'?(prom(x.id)||9)-(prom(y.id)||9):o==='d'?prom(y.id)-prom(x.id):o==='a'?at(x.id).length-at(y.id).length:y.n-x.n});
@@ -350,6 +350,7 @@ document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.c
  var go=t.closest('[data-go]');if(go){var a=D.aldeas.find(function(x){return x.id===go.dataset.go});P.g=a.g;draw();var r=document.querySelector('tr[data-id="'+a.id+'"]');if(r){r.classList.add('sel');r.scrollIntoView({behavior:'smooth',block:'center'})}return}
  if(t.dataset.big){var lb=document.createElement('div');lb.id='tglb';lb.innerHTML='<img src="'+img(t.dataset.big,1600)+'" alt="">';lb.onclick=function(){lb.remove()};document.body.appendChild(lb);return}
  if(id&&t.dataset.v){var k=+t.dataset.v;enviar({accion:'voto',aldea_id:id,estrellas:D.mios[id]===k?0:k},null);return}
+ if(t.dataset.sig){enviar({accion:'ataque',aldea_id:t.dataset.sig,hecho:true},t,'¡Anotado! Ahí va la siguiente');return}
  if(id&&t.dataset.at){enviar({accion:'ataque',aldea_id:id,hecho:!mia(id)},t,mia(id)?'Desmarcada':'¡Ataque anotado!');return}
  if(t.dataset.nota){var a2=D.aldeas.find(function(x){return x.id===t.dataset.nota}),x=prompt('Nota corta para '+a2.j+' (qué defensa tiene, con qué entrar):');if(x&&x.trim())enviar({accion:'nota',aldea_id:a2.id,nota:x.trim()},null,'Nota guardada');return}
  if(t.dataset.notas){var N=D.notas[t.dataset.notas]||[];alert(N.map(function(n){return '• '+n.x+' — '+n.u+', '+hace(n.t)}).join('\n'));return}
