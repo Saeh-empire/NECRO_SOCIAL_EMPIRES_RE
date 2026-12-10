@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 @media(max-width:760px){.tg .tm thead{display:none}.tg .tm tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #2a2620;padding:6px 0}.tg .tm td{border:0;padding:3px 6px}.tg .tm td.ac{grid-column:1/-1}}
 </style>
 <div class="intro"><h2>🛡️ Panel de oficiales</h2><p>Solo para R5 y R4 · todo lo que hagas aquí queda anotado en el registro</p></div>
-<div id="ofload" class="bx mut">Cargando…</div>
+<div id="ofload" class="bx mut">Cargando el panel… (la primera vez tarda unos segundos)</div><div id="ofsync" class="mut" hidden style="text-align:center;margin:-6px 0 8px">⟳ Actualizando…</div>
 <div id="ofapp" hidden>
 <div class="tabs" id="tabs"></div>
 
@@ -324,10 +324,14 @@ var API=(window.API_URL||'').trim(),D=null,P={p:'miembros',d:'mezclas'},ocup=fal
 function tok(){return window.necrosToken?necrosToken():''}
 function aviso(t,err){var m=document.createElement('div');m.className='msg'+(err?' err':'');m.textContent=t;document.querySelector('.tg').appendChild(m);setTimeout(function(){m.remove()},2800)}
 function fh(t){if(!t)return '—';var d=new Date(t),m=Math.round((Date.now()-t)/6e4);if(m<60)return 'hace '+Math.max(1,m)+' min';if(m<1440)return 'hace '+Math.round(m/60)+' h';if(m<14400)return 'hace '+Math.round(m/1440)+' d';return d.toLocaleDateString('es-PE',{day:'numeric',month:'short'})}
+function guarda(d){try{sessionStorage.setItem('necros_admin',JSON.stringify(d))}catch(e){}}
 function cargar(){if(!API){$('ofload').textContent='Sin conexión a la base del gremio.';return}
- fetch(window.necrosURL?necrosURL(API,'admin=1'):API+'?admin=1').then(function(r){return r.json()}).then(function(d){if(window.necrosAuthFail&&necrosAuthFail(d))return;if(!d.ok){$('ofload').innerHTML='🛡️ '+esc(d.error||'No se pudo cargar.')+'<br><span class="mut">Si eres R5 o R4 y no entras, avísale a Saeh: tu nombre del portal debe coincidir con el de la lista del gremio.</span>';return}D=d;$('ofload').hidden=true;$('ofapp').hidden=false;draw()}).catch(function(){$('ofload').textContent='No se pudo conectar. Recarga la página.'})}
+ // muestra al instante lo último visto en esta pestaña y lo actualiza por detrás
+ if(!D){try{var c=JSON.parse(sessionStorage.getItem('necros_admin')||'null');if(c&&c.ok&&c.usuario===(necrosSesion()||{}).usuario){D=c;$('ofload').hidden=true;$('ofapp').hidden=false;draw()}}catch(e){}}
+ if(D)$('ofsync').hidden=false;
+ fetch(window.necrosURL?necrosURL(API,'admin=1'):API+'?admin=1').then(function(r){return r.json()}).then(function(d){$('ofsync').hidden=true;if(window.necrosAuthFail&&necrosAuthFail(d))return;if(d.ok)guarda(d);if(!d.ok){$('ofload').innerHTML='🛡️ '+esc(d.error||'No se pudo cargar.')+'<br><span class="mut">Si eres R5 o R4 y no entras, avísale a Saeh: tu nombre del portal debe coincidir con el de la lista del gremio.</span>';return}D=d;$('ofload').hidden=true;$('ofapp').hidden=false;draw()}).catch(function(){$('ofload').textContent='No se pudo conectar. Recarga la página.'})}
 function enviar(o,btn,ok){if(ocup)return;ocup=true;if(btn)btn.disabled=true;o.t=tok();o.tipo='admin';
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(d){ocup=false;if(btn)btn.disabled=false;if(window.necrosAuthFail&&necrosAuthFail(d))return;if(!d.ok){aviso(d.error||'No se pudo guardar.',true);return}D=d;draw();if(ok)aviso(ok)}).catch(function(){ocup=false;if(btn)btn.disabled=false;aviso('Sin conexión. Inténtalo de nuevo.',true)})}
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(d){ocup=false;if(btn)btn.disabled=false;if(window.necrosAuthFail&&necrosAuthFail(d))return;if(!d.ok){aviso(d.error||'No se pudo guardar.',true);return}D=d;guarda(d);draw();if(ok)aviso(ok)}).catch(function(){ocup=false;if(btn)btn.disabled=false;aviso('Sin conexión. Inténtalo de nuevo.',true)})}
 var TABS=[['miembros','👥 Miembros'],['gremio','🔑 Gremio'],['sug','💡 Sugerencias'],['act','📊 Actividad'],['datos','🧹 Datos'],['reg','📜 Registro']];
 function draw(){var pend=D.sugerencias.filter(function(s){return !s.rev}).length;
  $('tabs').innerHTML=TABS.map(function(t){return '<button type="button" data-tab="'+t[0]+'" class="'+(P.p===t[0]?'on':'')+'">'+t[1]+(t[0]==='sug'&&pend?' <small>· '+pend+'</small>':'')+'</button>'}).join('');
