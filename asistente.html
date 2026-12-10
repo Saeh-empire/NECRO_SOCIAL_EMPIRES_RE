@@ -305,8 +305,8 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
   <label style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13.5px"><input type="checkbox" id="cry" checked> Usaré cristales de almas (no pierdo las tropas que mezclo)</label>
   <details class="rules"><summary style="cursor:pointer;font-weight:700">📜 Reglas del Soul Mixer</summary><ol style="margin:6px 0 0 18px;padding:0">
 <li><b>Qué sale:</b> metes 2 tropas y sale <b>1 tropa nueva al azar</b>, siempre más fuerte que la mejor de las dos.</li>
-<li><b>Qué tan fuerte:</b> suma el poder de las dos; el resultado siempre supera a la más fuerte y suele quedar entre el <b>50 % y el 81 %</b> de esa suma: cerca del 60 % si las dos son parecidas y del 85 % si una es muy débil. <i>Ej.: King Kong (9.500) + Araña espinosa (6.600) = 16.100 → sale entre ~9.500 y ~13.040 (lo más probable, ~10.800).</i></li>
-<li><b>Tropa muy débil:</b> si una de las dos es muy débil, el resultado puede llegar hasta <b>1,31 veces la más fuerte</b>. <i>Ej.: Caballero arquero poderoso (180) + Valquiria (845) dio tropas de ~1.050.</i></li>
+<li><b>Qué tan fuerte:</b> suma el poder de las dos; el resultado siempre supera a la más fuerte y suele quedar entre el <b>50 % y el 81 %</b> de esa suma: cerca del 60 % si las dos son parecidas y del 85 % si una es muy débil. <i>Ej.: King Kong (9.500) + Araña espinosa (6.600) = 16.100 → sale entre ~9.500 y ~13.590 (lo más probable, ~10.800).</i></li>
+<li><b>Tropa muy débil:</b> si una de las dos es muy débil, el resultado puede llegar hasta <b>1,43 veces la más fuerte</b>. <i>Ej.: Caballero arquero poderoso (180) + Valquiria (845) dio tropas de ~1.050.</i></li>
 <li><b>Con quién se mezcla:</b> la tropa más débil necesita un poder mínimo, que depende de la más fuerte: hasta 345 → cualquiera · 346–1.999 → 100 · 2.000–2.599 → 700 · 2.600–3.999 → 1.000 · 4.000–5.999 → 1.700 · 6.000–12.399 → 2.500 · 12.400–12.599 → 4.000 · 12.600–16.499 → 5.900 · 16.500–24.999 → 7.000 · desde 25.000 → unos 4/5 de su poder. <i>Sale de las listas «Elegir» del juego y de las mezclas del gremio; por encima de 25.000 es una estimación. Algunas parejas el juego las rechaza aunque el poder encaje.</i></li>
 <li><b>Rareza:</b> dos Normales dan una Especial; dos Legendarias dan siempre una Legendaria.</li>
 <li><b>Pierdes las dos tropas</b>, salvo que uses <b>cristales de almas</b> (de 1 a 8, según la tropa). Sin cristal: 14 % de que te devuelva una y 6 % de que te devuelva las dos.</li>
@@ -368,14 +368,14 @@ const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String
 function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 $('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
-// Calibrado con 268 resultados de las mezclas de Saeh (10/12/2026): siempre supera a la más fuerte; entre el 50 % y el 81 % de la suma (o hasta 1,31× la más fuerte);
+// Calibrado con 492 resultados de las mezclas de Saeh (hoja completa, 10/12/2026): siempre supera a la más fuerte; entre el 50 % y el 81 % de la suma (o hasta 1,43× la más fuerte);
 // lo esperado depende de lo parejas que sean: ~85 % de la suma si la débil es muy débil, ~60 % si son casi iguales.
-const ESP=(S,mx)=>S*(0.85-0.26*(S-mx)/mx);
-function rng(x,y){const S=x+y,mx=Math.max(x,y),lo=Math.max(S*0.50,mx+1),hi=Math.max(S*0.81,mx*1.31);return {S,lo,hi,ex:Math.min(hi,Math.max(ESP(S,mx),lo))}}
+const ESP=(S,mx)=>S*(0.83-0.23*(S-mx)/mx);
+function rng(x,y){const S=x+y,mx=Math.max(x,y),lo=Math.max(S*0.50,mx+1),hi=Math.max(S*0.81,mx*1.43);return {S,lo,hi,ex:Math.min(hi,Math.max(ESP(S,mx),lo))}}
 function gres(a,b){if(!a.id||!b.id||typeof GUILD==='undefined')return null; const k=[a.id,b.id].sort().join('+'), R=new Map();
  GUILD.filter(m=>m.pareja===k).forEach(m=>(m.resultados||[]).forEach(r=>{const u=r.id?U.get(String(r.id)):byName.get(String(r.n).trim().toLowerCase()); if(u&&!atipico(a,b,u))R.set(u.id,u)})); return R.size?[...R.values()]:null}
 // Resultado atípico (mal anotado): no supera a la más fuerte o se pasa del máximo posible. No se usa para predecir.
-function atipico(a,b,u){const r=rng(a.pw,b.pw);return u.pw<=Math.max(a.pw,b.pw)||u.pw>r.hi*1.05}
+function atipico(a,b,u){const r=rng(a.pw,b.pw);const P=u.eq&&u.pc?u.pc:u.pw;return P<=Math.max(a.pw,b.pw)||P>r.hi*1.05} // las tropas montadas que salen del Soul Mixer cuentan su poder real
 function out1(a,b,mode){const g=gres(a,b); if(g){const ps=g.map(u=>u.pw), v=mode==='worst'?Math.min(...ps):mode==='best'?Math.max(...ps):ps.reduce((s,x)=>s+x,0)/ps.length; return {pw:v,lo:Math.min(...ps),hi:Math.max(...ps),known:g}}
  const r=rng(a.pw,b.pw); return {pw:mode==='worst'?r.lo:mode==='best'?r.hi:r.ex,lo:r.lo,hi:r.hi,known:null}}
 function finals(items,t,needL){const P=t.pw,R=[];
@@ -389,7 +389,7 @@ function hdist(items,P){let d=9;const L=P/0.81,H=P/0.50;
  return d}
 function alcanzable(start,P){ // cota optimista: mezclando siempre las 2 más fuertes y con el mejor resultado, ¿se llega en 9 mezclas?
  const s=start.map(x=>x.pw).sort((a,b)=>b-a); if(s.length<2)return false;
- for(let k=0;k<=9;k++){const S=s[0]+s[1]; if(Math.max(S*0.81,s[0]*1.31)>=P)return true; s.unshift(Math.max(S*0.81,s[0]*1.31)); s.sort((a,b)=>b-a)}
+ for(let k=0;k<=9;k++){const S=s[0]+s[1]; if(Math.max(S*0.81,s[0]*1.43)>=P)return true; s.unshift(Math.max(S*0.81,s[0]*1.43)); s.sort((a,b)=>b-a)}
  return false}
 function plan(start,t,mode,cry,needL){
  const P=t.pw; if(!alcanzable(start,P))return null;
@@ -425,7 +425,7 @@ function topPairs(t){
  (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b&&cuenta.has(a.id)&&cuenta.has(b.id)&&(a.id!==b.id||cuenta.get(a.id)>1))R.push({a,b,known:true,n:g.length,sc:-10+1/g.length})}});
  for(let i=0;i<A.length;i++){const a=A[i]; if(a.pw>=P)break;
   for(let j=i;j<A.length;j++){const b=A[j]; if(b.pw>=P)break; if(i===j&&cuenta.get(a.id)<2)continue; if(!mixable(a,b))continue;
-   const S=a.pw+b.pw, mx=b.pw, lo=Math.max(S*0.50,mx+1), hi=Math.max(S*0.81,mx*1.31); if(P<lo||P>hi)continue;
+   const S=a.pw+b.pw, mx=b.pw, lo=Math.max(S*0.50,mx+1), hi=Math.max(S*0.81,mx*1.43); if(P<lo||P>hi)continue;
    const k=[a.id,b.id].sort().join('+'); if(seen.has(k))continue;
    const c=Math.min(hi,Math.max(ESP(S,mx),lo)), n=cnt(lo,hi), Lok=!needL||(KR[a.id]==='L'&&KR[b.id]==='L');
    R.push({a,b,known:false,n,sc:(1/ n)*-1+Math.abs(P-c)/P*0.02+(Lok?0:1)+(own.has(a.id)?-0.6:0)+(own.has(b.id)?-0.6:0),Lok})}}
@@ -464,7 +464,7 @@ function mejores(){const el=$('mejores'); if(!el)return;
  const sobra=(u,k)=>(cuenta.get(u.id)||0)-(usa.get(u.id)||0)>=k; // «sobrante»: no está en ningún equipo de Arena (o es copia de más)
  const R=[];
  for(let i=0;i<A.length;i++)for(let j=i;j<A.length;j++){const a=A[i],b=A[j]; if(i===j&&cuenta.get(a.id)<2)continue; if(!mixable(a,b))continue;
-  const S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=Math.max(S*0.50,mx+1), hi=Math.max(S*0.81,mx*1.31), esp=Math.min(hi,Math.max(ESP(S,mx),lo));
+  const S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=Math.max(S*0.50,mx+1), hi=Math.max(S*0.81,mx*1.43), esp=Math.min(hi,Math.max(ESP(S,mx),lo));
   const g=gres(a,b), ok=g&&g.length; const espR=ok?g.reduce((s,u)=>s+u.pw,0)/g.length:esp;
   const sinRiesgo=i===j?sobra(a,2):(sobra(a,1)&&sobra(b,1));
   const DA=deltaArena(cuenta,a,b,espR), peor=DA.reduce((m,x)=>x.d<m.d?x:m), mejor=DA.reduce((m,x)=>x.d>m.d?x:m);
@@ -540,7 +540,7 @@ async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML
   if(par&&!padres)padres=par.map(b=>({b,v:mxVec(px,W,b,.1),foto:mxFoto(cv,b)}))}
  if(!padres&&!hijos){el.innerHTML='<p class="warn">No reconocí esas capturas. Usa la pantalla del <b>Mezclador de Almas</b> con las dos tropas puestas y la de <b>Posibles resultados</b>.</p>';return}
  const P=padres?padres.map(p=>({...p,R:mxRank(p.v,C,id=>U.has(id))})):[];
- let rango=null,conoc=null;if(P.length===2){const a=U.get(P[0].R[0].id),b=U.get(P[1].R[0].id);if(a&&b){try{const g=gres(a,b);if(g&&g.length)conoc=new Set(g.map(u=>String(u.id)))}catch(e){}const S=a.pw+b.pw,mx=Math.max(a.pw,b.pw);rango=[Math.max(S*.50,mx+1)*.9,Math.max(S*.81,mx*1.31)*1.1]}}
+ let rango=null,conoc=null;if(P.length===2){const a=U.get(P[0].R[0].id),b=U.get(P[1].R[0].id);if(a&&b){try{const g=gres(a,b);if(g&&g.length)conoc=new Set(g.map(u=>String(u.id)))}catch(e){}const S=a.pw+b.pw,mx=Math.max(a.pw,b.pw);rango=[Math.max(S*.50,mx+1)*.9,Math.max(S*.81,mx*1.43)*1.1]}}
  const Hh=hijos?hijos.map(h=>{let R=[];if(conoc){R=mxRank(h.v,C,id=>conoc.has(id));if(R.length&&R[0].sc>=.3){const rest=mxRank(h.v,C,id=>U.has(id)&&!conoc.has(id)).slice(0,2);R=R.slice(0,3).concat(rest);R[0].sc=Math.max(R[0].sc,.7);return{...h,R}}}R=rango?mxRank(h.v,C,id=>{const u=U.get(id);return u&&u.pw>=rango[0]&&u.pw<=rango[1]&&u.g!=='DragonRider'&&!u.nest}):[];if(!R.length||R[0].sc<.45)R=mxRank(h.v,C,id=>U.has(id));return{...h,R}}):[];
  if(conoc){const usados=new Set(Hh.filter(h=>h.R[0]&&h.R[0].sc>=.7).map(h=>h.R[0].id)),libres=[...conoc].filter(id=>!usados.has(id));
   Hh.forEach(h=>{if(h.R[0]&&h.R[0].sc>=.7)return;const ex=new Set(h.R.map(r=>r.id));h.R=libres.filter(id=>!ex.has(id)).map(id=>({id,sc:.5})).concat(h.R).slice(0,5)})}
@@ -626,7 +626,7 @@ function sim(){
  const a=byName.get($('s1').value.trim().toLowerCase()), b=byName.get($('s2').value.trim().toLowerCase());
  if(!a||!b){$('sres').textContent='Elige dos unidades.';return}
  const jin=[a,b].filter(u=>u.g==='DragonRider'); if(false){$('sres').innerHTML=`<div class="big">${a.n} + ${b.n}</div><p class="warn">Los jinetes de dragón no entran al Soul Mixer: ${jin.map(u=>u.n).join(' y ')} no se puede${jin.length>1?'n':''} mezclar.</p>`;return}
- const ra=KR[a.id], rb=KR[b.id], S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=Math.max(S*0.50,mx+1), hi=Math.max(S*0.81,mx*1.31), c=Math.min(hi,Math.max(ESP(S,mx),lo));
+ const ra=KR[a.id], rb=KR[b.id], S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=Math.max(S*0.50,mx+1), hi=Math.max(S*0.81,mx*1.43), c=Math.min(hi,Math.max(ESP(S,mx),lo));
  let h=`<div class="big">${a.n} + ${b.n}</div>`;
  [a,b].forEach(u=>{if(u.nest) h+=`<div class="leg">🥚 <b>${u.n}</b>: salió del Nido de ${u.nk}, así que el juego lo mezcla con <b>2.500</b> de poder, no con su poder real ${f(u.pc)}. El propio juego avisa que no conviene: saldrá una tropa mucho peor. Si el tuyo salió del Soul Mixer, elige la versión normal.</div>`});
  [a,b].forEach(u=>{if(u.eq) h+=`<div class="leg">🐴 <b>${u.n}</b>: si lo subiste al caballo desde un ${u.eq}, el juego lo mezcla con <b>${f(u.pw)}</b> de poder (el del ${u.eq}), no con su poder real ${f(u.pc)}. El juego mismo avisa que no conviene mezclarlo. Si salió del Soul Mixer, cuenta su poder real.</div>`});
