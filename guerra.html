@@ -300,6 +300,13 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 <div class="row" style="margin-bottom:8px"><label><input type="checkbox" id="falt"> Solo las que me faltan hoy</label><label>Ordenar <select id="ord"><option value="f">Más fácil primero</option><option value="d">Más difícil primero</option><option value="a">Menos atacadas hoy</option><option value="n">Por nivel</option></select></label></div>
 <table><thead><tr><th>Aldea</th><th>Dificultad</th><th>Tu voto</th><th>Hoy</th></tr></thead><tbody id="tb"></tbody></table></div>
 <details class="bx" id="ofp" hidden><summary>🛠️ Oficiales: cargar aldeas rivales</summary><p class="mut">Una línea por aldea: <b>Gremio; Jugador; Nivel</b>. Ejemplo: <i>Sarcófagos; Anuel; 45</i></p><textarea id="carga" rows="6" style="width:100%"></textarea><div class="row" style="margin-top:8px"><button type="button" class="ok" id="cargar">Agregar aldeas</button></div></details>
+<details class="bx" id="exp" hidden><summary>📸 Subir aldeas con foto <small class="mut">(oficiales y exploradores)</small></summary>
+<p class="mut">1) Escribe el gremio rival. 2) Elige todas las capturas de ese gremio. 3) Pon el nombre del jugador bajo cada foto (y el nivel si lo ves). Si la aldea ya estaba en el tablero, solo se le agrega la foto.</p>
+<div class="row"><label>Gremio rival <input id="exg" list="exgl" placeholder="Ej.: Sarcófagos" style="min-width:180px"></label><datalist id="exgl"></datalist>
+<button type="button" id="exsel">🖼️ Elegir fotos</button><input type="file" id="exf" accept="image/*" multiple hidden></div>
+<div id="exlist" class="exl"></div>
+<div class="row" style="margin-top:8px"><button type="button" class="ok" id="exup" hidden>Subir</button><span id="exst" class="mut"></span></div></details>
+<style>.exl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.exl .it{background:rgba(0,0,0,.25);border:1px solid #3a3122;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}.exl img{width:100%;height:90px;object-fit:cover;border-radius:5px;cursor:zoom-in}.exl input{width:100%;min-width:0;box-sizing:border-box}.exl .r2{display:flex;gap:4px;align-items:center}.exl .r2 input{width:60px}.exl .x{margin-left:auto}.exl .it.ok{opacity:.45}.exl .it.err{border-color:#a05a4a}.exl small{font-size:.75em}</style>
 <input type="file" id="capf" accept="image/*" hidden>
 </div>
 <script>(function(){
@@ -317,7 +324,7 @@ function stars(n){var r=Math.round(n);return '★★★★★'.slice(0,r)+'<span
 function hace(t){if(!t)return '';var m=Math.round((Date.now()-t)/6e4);return m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' d'}
 function img(id,w){return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(id)+'&sz=w'+w}
 function draw(){var A=D.aldeas,G=[];A.forEach(function(a){if(G.indexOf(a.g)<0)G.push(a.g)});if(!P.g||G.indexOf(P.g)<0)P.g=G[0];
- if(!A.length){$('res').innerHTML='<span class="mut">Todavía no hay aldeas cargadas. '+(D.oficial?'Cárgalas abajo, en el panel de oficiales.':'Los oficiales las cargan apenas salga el emparejamiento.')+'</span>';$('resbar').style.width='0';$('prox').innerHTML='<span class="mut">—</span>';$('tabs').innerHTML='';$('tb').innerHTML='';$('ofp').hidden=!D.oficial;if(D.oficial)$('ofp').open=true;return}
+ if(!A.length){exPanel();$('res').innerHTML='<span class="mut">Todavía no hay aldeas cargadas. '+(D.oficial?'Cárgalas abajo, en el panel de oficiales.':'Los oficiales las cargan apenas salga el emparejamiento.')+'</span>';$('resbar').style.width='0';$('prox').innerHTML='<span class="mut">—</span>';$('tabs').innerHTML='';$('tb').innerHTML='';$('ofp').hidden=!D.oficial;if(D.oficial)$('ofp').open=true;return}
  var falt=A.filter(function(a){return !mia(a.id)}),hechos=A.reduce(function(s,a){return s+at(a.id).length},0),total=A.length*Math.max(1,D.miembros||1),sin=A.filter(function(a){return !at(a.id).length}).length;
  $('res').innerHTML=(falt.length?'<span>Hoy te faltan <span class="big">'+falt.length+'</span> de '+A.length+' aldeas</span>':'<span class="big">¡Ya atacaste todas hoy! 💀</span>')+'<span class="sep">·</span><span>El gremio lleva <b>'+hechos+'</b> ataques</span><span class="sep">·</span><span><b>'+sin+'</b> aldeas sin tocar</span>';
  $('resbar').style.width=Math.min(100,Math.round(hechos/total*100))+'%';
@@ -331,11 +338,12 @@ function draw(){var A=D.aldeas,G=[];A.forEach(function(a){if(G.indexOf(a.g)<0)G.
   return '<tr data-id="'+a.id+'" class="'+(mia(a.id)?'done':'')+'"><td><b>'+esc(a.j)+'</b> <span class="mut">· nv '+a.n+'</span>'+
   (C.length?'<div class="cap">'+C.map(function(c){return '<img loading="lazy" src="'+img(c.id,400)+'" data-big="'+esc(c.id)+'" alt="Captura de '+esc(a.j)+'" title="'+esc(c.u)+', '+hace(c.t)+'">'}).join('')+'</div>':'')+
   (u?'<div class="nt">📝 '+esc(u.x)+' <small>— '+esc(u.u)+', '+hace(u.t)+(N.length>1?' · <a class="lk" data-notas="'+a.id+'">ver '+N.length+' notas</a>':'')+'</small>'+(D.oficial?' <button type="button" class="x" data-bn="'+u.fila+'" title="Borrar nota">✕</button>':'')+'</div>':'')+
-  '<div class="nt"><a class="lk" data-nota="'+a.id+'">+ nota</a>'+(D.oficial?'<a class="lk" data-cap="'+a.id+'">📷 subir captura</a><a class="lk" data-del="'+a.id+'" style="color:#a05a4a">borrar aldea</a>':'')+'</div></td>'+
+  '<div class="nt"><a class="lk" data-nota="'+a.id+'">+ nota</a>'+(D.explorador||D.oficial?'<a class="lk" data-cap="'+a.id+'">📷 subir captura</a>':'')+(D.oficial?'<a class="lk" data-del="'+a.id+'" style="color:#a05a4a">borrar aldea</a>':'')+'</div></td>'+
   '<td class="st">'+(nv?stars(p)+' <small>'+p.toFixed(1)+' ('+nv+')</small>':'<small>sin votos</small>')+'</td>'+
   '<td class="vt">'+[1,2,3,4,5].map(function(k){return '<button type="button" data-v="'+k+'" class="'+(k<=mi?'on':'')+'" title="'+k+': '+['muy fácil','fácil','normal','difícil','muy difícil'][k-1]+'">★</button>'}).join('')+'</td>'+
   '<td class="c4"><button type="button" class="ok '+(mia(a.id)?'no':'')+'" data-at="1">'+(mia(a.id)?'↩ Desmarcar':'✔ Ya la ataqué')+'</button><div class="who">'+(w.length?w.length+' hoy: '+w.map(esc).join(', '):'Nadie la atacó hoy')+'</div></td></tr>'}).join('')||'<tr><td colspan="4" class="mut">No te falta ninguna aldea de este gremio hoy. 💀</td></tr>';
- $('ofp').hidden=!D.oficial}
+ $('ofp').hidden=!D.oficial;exPanel()}
+function exPanel(){var ex=D.explorador===true;$('exp').hidden=!ex;if(!ex)return;var G=[];D.aldeas.forEach(function(a){if(G.indexOf(a.g)<0)G.push(a.g)});$('exgl').innerHTML=G.map(function(g){return '<option value="'+esc(g)+'">'}).join('');if(!D.aldeas.length&&!D.oficial)$('exp').open=true}
 var capId=null;
 document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.closest('tr[data-id]'),id=tr&&tr.dataset.id;
  if(t.dataset.g){P.g=t.dataset.g;draw();return}
@@ -350,6 +358,21 @@ document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.c
  if(t.dataset.cap){capId=t.dataset.cap;$('capf').value='';$('capf').click();return}});
 $('capf').onchange=function(){var f=this.files&&this.files[0];if(!f||!capId)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
  var data=c.toDataURL('image/webp',.82);if(data.indexOf('data:image/webp')!==0)data=c.toDataURL('image/jpeg',.85);aviso('Subiendo captura…');enviar({accion:'captura',aldea_id:capId,imagen:data},null,'Captura subida')};im.src=u};
+function achicar(f,cb){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);var data=c.toDataURL('image/webp',.82);if(data.indexOf('data:image/webp')!==0)data=c.toDataURL('image/jpeg',.85);cb(data)};im.onerror=function(){URL.revokeObjectURL(u);cb(null)};im.src=u}
+var EX=[],exN=0;
+function exDraw(){$('exlist').innerHTML=EX.map(function(x,i){return '<div class="it'+(x.ok?' ok':'')+(x.err?' err':'')+'" data-ex="'+i+'"><img src="'+x.url+'" alt="Captura '+(i+1)+'" data-exv="'+i+'"><input data-exj="'+i+'" placeholder="Jugador" value="'+esc(x.j)+'"'+(x.ok?' disabled':'')+'><div class="r2"><input data-exn="'+i+'" type="number" min="0" placeholder="Nivel" value="'+(x.n||'')+'"'+(x.ok?' disabled':'')+'>'+(x.ok?'<small>✔ subida</small>':'<button type="button" class="x" data-exx="'+i+'" title="Quitar">✕</button>')+'</div>'+(x.err?'<small style="color:#e0907a">'+esc(x.err)+'</small>':'')+'</div>'}).join('');var p=EX.filter(function(x){return !x.ok}).length;$('exup').hidden=!p;$('exup').textContent='Subir '+p+' aldea'+(p===1?'':'s')}
+$('exsel').onclick=function(){$('exf').value='';$('exf').click()};
+$('exf').onchange=function(){[].forEach.call(this.files||[],function(f){EX.push({f:f,url:URL.createObjectURL(f),j:'',n:0})});exDraw();var q=document.querySelector('[data-exj]:not([disabled])');if(q)q.focus()};
+$('exlist').addEventListener('input',function(e){var t=e.target;if(t.dataset.exj)EX[+t.dataset.exj].j=t.value;if(t.dataset.exn)EX[+t.dataset.exn].n=+t.value||0});
+$('exlist').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset.exj){e.preventDefault();var L=[].slice.call(document.querySelectorAll('[data-exj]:not([disabled])')),k=L.indexOf(e.target);if(L[k+1])L[k+1].focus()}});
+$('exlist').addEventListener('click',function(e){var t=e.target;if(t.dataset.exx){var i=+t.dataset.exx;URL.revokeObjectURL(EX[i].url);EX.splice(i,1);exDraw()}else if(t.dataset.exv){var lb=document.createElement('div');lb.id='tglb';lb.innerHTML='<img src="'+EX[+t.dataset.exv].url+'" alt="">';lb.onclick=function(){lb.remove()};document.body.appendChild(lb)}});
+$('exup').onclick=function(){var g=$('exg').value.trim();if(!g){aviso('Escribe primero el gremio rival.',true);$('exg').focus();return}
+ var P2=EX.filter(function(x){return !x.ok});if(P2.some(function(x){return !x.j.trim()})){aviso('Falta el nombre del jugador en alguna foto.',true);var q=[].slice.call(document.querySelectorAll('[data-exj]:not([disabled])')).find(function(i){return !i.value.trim()});if(q)q.focus();return}
+ if(ocup)return;ocup=true;var btn=this;btn.disabled=true;exN=0;var tot=P2.length;
+ (function sig(){var x=EX.find(function(y){return !y.ok&&!y.hecho});if(!x){ocup=false;btn.disabled=false;EX.forEach(function(y){delete y.hecho});$('exst').textContent='';var e=EX.filter(function(y){return !y.ok}).length;aviso(exN+' aldea(s) subidas'+(e?' · '+e+' con error, revísalas':''),!!e);draw();exDraw();return}
+  x.hecho=true;$('exst').textContent='Subiendo '+(exN+1)+' de '+tot+'…';
+  achicar(x.f,function(data){if(!data){x.err='No se pudo leer la imagen';exDraw();sig();return}
+   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'guerra',accion:'aldea_foto',g:g,j:x.j.trim(),n:x.n||0,imagen:data,t:tok()})}).then(function(r){return r.json()}).then(function(d){if(window.necrosAuthFail&&necrosAuthFail(d)){ocup=false;btn.disabled=false;return}if(d.ok){x.ok=true;x.err='';exN++;D=d}else x.err=d.error||'No se pudo subir';exDraw();sig()}).catch(function(){x.err='Sin conexión';exDraw();sig()})})})()};
 $('falt').onchange=function(){draw()};$('ord').onchange=function(){draw()};
 $('cargar').onclick=function(){var L=[];$('carga').value.split('\n').forEach(function(l){var p=l.split(/[;\t]/).map(function(s){return s.trim()});if(p.length>=2&&p[0]&&p[1])L.push({g:p[0],j:p[1],n:+p[2]||0})});if(!L.length){aviso('Escribe al menos una línea: Gremio; Jugador; Nivel',true);return}
  enviar({accion:'cargar',lineas:L},this,function(d){$('carga').value='';return (d.agregadas||0)+' aldea(s) agregadas'})};
