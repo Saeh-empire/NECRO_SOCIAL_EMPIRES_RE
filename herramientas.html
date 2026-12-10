@@ -314,10 +314,10 @@ let W=pesos();
 // ⭐ = fuerza en combate (daño por segundo × vida: ataque × vida ÷ velocidad de ataque, con tu Academia)
 //     × extra por alcance × extra por velocidad de movimiento × extra por habilidades. La población no cuenta.
 const fuerza=u=>(u.a>0&&u.l>0)?u.a*u.l/(u.va||35)*(typeof acMult==='function'?acMult(u):1):u.pw*10/35;
-const HAB_F={809:{inv:.4}}; // habilidad más débil que la media: Necroarquero (30 % al matar, 15 s) → invoca al 40 %
+const HAB_F={809:{inv:.4},557:{inv:4},712:{inv:0}}; // Alto elfo: 2 copias de sí mismo 20 s → +100 %; Mago negro: esqueletos sin efecto real (feedback Jhan) // habilidad más débil que la media: Necroarquero (30 % al matar, 15 s) → invoca al 40 %
 const score=u=>fuerza(u)*Math.max(.1,1+u.tg.reduce((s,t)=>s+(+W[t]||0)*(((HAB_F[u.id]||{})[t])??1),0)/100)*alcMult(u)*velMult(u);
 // Extra por alcance: las que atacan de lejos pegan antes y desde atrás. % por cada casilla de alcance sobre 1 (se puede cambiar en la Arena).
-const ALC_DEF=3, alcPc=()=>{const v=P.alc; return (v===undefined||v==='')?ALC_DEF:Math.max(0,Math.min(20,+v||0))}, alcMult=u=>1+alcPc()/100*Math.max(0,Math.min(acAlc(u),12)-1);
+const ALC_DEF=5, alcPc=()=>{const v=P.alc; return (v===undefined||v==='')?ALC_DEF:Math.max(0,Math.min(20,+v||0))}, alcMult=u=>1+alcPc()/100*Math.max(0,Math.min(acAlc(u),12)-1);
 // Extra por velocidad de movimiento: % por cada punto sobre 5 (o menos si es más lenta). Paso ligero suma 1 a los arqueros.
 const VEL_DEF=4, velPc=()=>{const v=P.velm; return (v===undefined||v==='')?VEL_DEF:Math.max(0,Math.min(15,+v||0))},
  acVel=u=>(+u.vm||5)+((typeof AC_CLASE==='function'&&AC_CLASE(u.id)==='Archery'&&P.ac_arq_pl)?1:0),
