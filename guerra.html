@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 .tg .cap{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.tg .cap img{width:96px;height:60px;object-fit:cover;border:1px solid #4a3f2a;border-radius:6px;cursor:zoom-in}
 .tg .mut{color:#a99f8c;font-size:13px}.tg details summary{cursor:pointer;color:#e0b43a;font-weight:700}
 .tg .msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e7a3c;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:70;box-shadow:0 6px 24px rgba(0,0,0,.5)}.tg .msg.err{background:#8b1e1e}
-#tglb{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:80;display:flex;align-items:center;justify-content:center;cursor:zoom-out}#tglb img{max-width:96vw;max-height:92vh;border-radius:8px}
+#tglb{position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:80;overflow:auto;touch-action:auto;-webkit-overflow-scrolling:touch}#tglb .lbin{min-width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:56px 8px 16px}#tglb .lbbar{position:fixed;top:8px;right:8px;left:8px;display:flex;gap:6px;justify-content:flex-end;z-index:81;flex-wrap:wrap}#tglb .lbbar button,#tglb .lbbar a{background:#1d1813;color:#f0e6cf;border:1px solid #e0b43a;border-radius:8px;padding:7px 11px;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}#tglb .lbbar span{color:#bdb3a0;font:13px Inter,sans-serif;align-self:center;margin-right:auto}#tglb img{max-width:96vw;max-height:calc(100vh - 80px);border-radius:8px;cursor:zoom-in;user-select:none;-webkit-user-drag:none}#tglb.zm{background:#000}#tglb.zm img{max-width:none;max-height:none;flex:none;height:auto;cursor:zoom-out}#tglb.zm .lbin{justify-content:flex-start;align-items:flex-start;width:max-content}
 @media(max-width:800px){.tg thead{display:none}.tg tr{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid #2a2620;padding:6px 0}.tg td{border:0;padding:4px 6px}.tg td.c4{grid-column:1/-1}}
 </style>
 <div class="intro"><h2>⚔️ Tablero de guerra</h2><p>Guerra de aldeas · sábado 12 → lunes 14 (hora de Perú)</p></div>
@@ -356,11 +356,23 @@ function draw(){var A=D.aldeas,G=[];A.forEach(function(a){if(G.indexOf(a.g)<0)G.
  $('ofp').hidden=!D.oficial;exPanel()}
 function exPanel(){var ex=D.explorador===true;$('exp').hidden=!ex;if(!ex)return;var G=[];D.aldeas.forEach(function(a){if(G.indexOf(a.g)<0)G.push(a.g)});$('exgl').innerHTML=G.map(function(g){return '<option value="'+esc(g)+'">'}).join('');if(!D.aldeas.length&&!D.oficial)$('exp').open=true}
 function marcar(id,h,ok){rapido({accion:'ataque',aldea_id:id,hecho:h},function(){var w=(D.ataques[id]||[]).slice(),y=String(yo()).toLowerCase();w=w.filter(function(n){return String(n).toLowerCase()!==y});if(h)w.push(yo());D.ataques[id]=w},ok)}
+// Visor de capturas con zoom: ➕/➖, doble toque o doble clic para acercar, rueda del ratón, y en el celular también pellizcar.
+function verFoto(src,orig){var old=document.getElementById('tglb');if(old)old.remove();var lb=document.createElement('div');lb.id='tglb';
+ lb.innerHTML='<div class="lbbar"><span>Doble toque o ➕ para acercar</span><button type="button" data-z="-">➖</button><button type="button" data-z="+">➕</button>'+(orig?'<a href="'+orig+'" target="_blank" rel="noopener" title="Abrir la foto original en Drive">Original ↗</a>':'')+'<button type="button" data-z="x" title="Cerrar">✕</button></div><div class="lbin"><img alt="Captura"></div>';
+ var im=lb.querySelector('img'),z=1,w0=0;im.src=src;
+ function zoom(nz,cx,cy){nz=Math.max(1,Math.min(5,nz));if(!w0)w0=im.getBoundingClientRect().width;var r=im.getBoundingClientRect(),fx=cx==null?.5:(cx-r.left)/r.width,fy=cy==null?.5:(cy-r.top)/r.height;z=nz;lb.classList.toggle('zm',z>1);im.style.width=z>1?Math.round(w0*z)+'px':'';
+  if(z>1){var r2=im.getBoundingClientRect();lb.scrollLeft+=r2.left+r2.width*fx-(cx==null?innerWidth/2:cx);lb.scrollTop+=r2.top+r2.height*fy-(cy==null?innerHeight/2:cy)}}
+ lb.addEventListener('click',function(e){var b=e.target.closest('[data-z]');if(b){if(b.dataset.z==='x')lb.remove();else zoom(z*(b.dataset.z==='+'?1.6:1/1.6));return}if(e.target===lb||e.target.classList.contains('lbin')){if(z===1)lb.remove()}});
+ im.addEventListener('dblclick',function(e){e.preventDefault();zoom(z>1?1:2.5,e.clientX,e.clientY)});
+ var ult=0;im.addEventListener('touchend',function(e){var n=Date.now();if(n-ult<300&&e.changedTouches.length===1){e.preventDefault();var t=e.changedTouches[0];zoom(z>1?1:2.5,t.clientX,t.clientY)}ult=n});
+ lb.addEventListener('wheel',function(e){if(!e.ctrlKey&&z===1&&e.deltaY>0)return;e.preventDefault();zoom(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){lb.remove();document.removeEventListener('keydown',k)}});
+ document.body.appendChild(lb)}
 var capId=null;
 document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.closest('tr[data-id]'),id=tr&&tr.dataset.id;
  if(t.dataset.g){P.g=t.dataset.g;draw();return}
  var go=t.closest('[data-go]');if(go){var a=D.aldeas.find(function(x){return x.id===go.dataset.go});P.g=a.g;draw();var r=document.querySelector('tr[data-id="'+a.id+'"]');if(r){r.classList.add('sel');r.scrollIntoView({behavior:'smooth',block:'center'})}return}
- if(t.dataset.big){var lb=document.createElement('div');lb.id='tglb';lb.innerHTML='<img src="'+img(t.dataset.big,1600)+'" alt="">';lb.onclick=function(){lb.remove()};document.body.appendChild(lb);return}
+ if(t.dataset.big){verFoto(img(t.dataset.big,2000),'https://drive.google.com/file/d/'+encodeURIComponent(t.dataset.big)+'/view');return}
  if(id&&t.dataset.v){var k=+t.dataset.v,old=D.mios[id]||0,nv=old===k?0:k;rapido({accion:'voto',aldea_id:id,estrellas:nv},function(){var v=(D.votos[id]=(D.votos[id]||[]).slice());if(old){var i=v.indexOf(old);if(i>=0)v.splice(i,1)}if(nv){v.push(nv);D.mios[id]=nv}else delete D.mios[id]});return}
  if(t.dataset.sig){marcar(t.dataset.sig,true,'¡Anotado! Ahí va la siguiente');return}
  if(id&&t.dataset.at){var h=!mia(id);marcar(id,h,h?'¡Ataque anotado!':'Desmarcada');return}
@@ -382,7 +394,7 @@ $('expaste').addEventListener('input',function(){this.value=''});
 $('exf').onchange=function(){[].forEach.call(this.files||[],function(f){EX.push({f:f,url:URL.createObjectURL(f),j:'',n:0})});exDraw();var q=document.querySelector('[data-exj]:not([disabled])');if(q)q.focus()};
 $('exlist').addEventListener('input',function(e){var t=e.target;if(t.dataset.exj)EX[+t.dataset.exj].j=t.value;if(t.dataset.exn)EX[+t.dataset.exn].n=+t.value||0;if(t.dataset.exo)EX[+t.dataset.exo].o=t.value});
 $('exlist').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset.exj){e.preventDefault();var L=[].slice.call(document.querySelectorAll('[data-exj]:not([disabled])')),k=L.indexOf(e.target);if(L[k+1])L[k+1].focus()}});
-$('exlist').addEventListener('click',function(e){var t=e.target;if(t.dataset.exx){var i=+t.dataset.exx;URL.revokeObjectURL(EX[i].url);EX.splice(i,1);exDraw()}else if(t.dataset.exv){var lb=document.createElement('div');lb.id='tglb';lb.innerHTML='<img src="'+EX[+t.dataset.exv].url+'" alt="">';lb.onclick=function(){lb.remove()};document.body.appendChild(lb)}});
+$('exlist').addEventListener('click',function(e){var t=e.target;if(t.dataset.exx){var i=+t.dataset.exx;URL.revokeObjectURL(EX[i].url);EX.splice(i,1);exDraw()}else if(t.dataset.exv){verFoto(EX[+t.dataset.exv].url)}});
 $('exup').onclick=function(){var g=$('exg').value.trim();if(!g){aviso('Escribe primero el gremio rival.',true);$('exg').focus();return}
  var P2=EX.filter(function(x){return !x.ok});if(P2.some(function(x){return !x.j.trim()})){aviso('Falta el nombre del jugador en alguna foto.',true);var q=[].slice.call(document.querySelectorAll('[data-exj]:not([disabled])')).find(function(i){return !i.value.trim()});if(q)q.focus();return}
  if(ocup)return;ocup=true;var btn=this;btn.disabled=true;exN=0;var tot=P2.length;
