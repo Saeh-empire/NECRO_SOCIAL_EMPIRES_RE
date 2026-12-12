@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 <div class="bx"><div class="res" id="res"></div><div class="bar"><i id="resbar"></i></div>
 <div class="prox"><b>🎯 Tu próxima aldea</b><div class="c" id="prox"></div></div></div>
 <div class="bx"><div class="tabs" id="tabs"></div>
-<div class="row" style="margin-bottom:8px"><label><input type="checkbox" id="falt"> Solo las que me faltan hoy</label><label>Ordenar <select id="ord"><option value="f">Más fácil primero</option><option value="d">Más difícil primero</option><option value="a">Menos atacadas hoy</option><option value="n">Por nivel</option></select></label></div>
+<div class="row" style="margin-bottom:8px"><input type="search" id="bq" placeholder="🔎 Buscar aldea o jugador…" autocomplete="off" style="min-width:200px;flex:1;max-width:320px;background:#0f0d0b;color:#e6dfcf;border:1px solid #6b5318;border-radius:8px;padding:7px 10px;font:14px Inter,sans-serif"><label><input type="checkbox" id="falt"> Solo las que me faltan hoy</label><label>Ordenar <select id="ord"><option value="f">Más fácil primero</option><option value="d">Más difícil primero</option><option value="a">Menos atacadas hoy</option><option value="n">Por nivel</option></select></label></div>
 <table><thead><tr><th>Aldea</th><th>Dificultad</th><th>Tu voto</th><th>Hoy</th></tr></thead><tbody id="tb"></tbody></table></div>
 <details class="bx" id="ofp" hidden><summary>🛠️ Oficiales: cargar aldeas rivales</summary><p class="mut">Una línea por aldea: <b>Gremio; Jugador; Nivel</b>. Ejemplo: <i>Sarcófagos; Anuel; 45</i></p><textarea id="carga" rows="6" style="width:100%"></textarea><div class="row" style="margin-top:8px"><button type="button" class="ok" id="cargar">Agregar aldeas</button></div></details>
 <details class="bx" id="exp" hidden><summary>📸 Subir aldeas con foto <small class="mut">(oficiales y exploradores)</small></summary>
@@ -342,11 +342,12 @@ function draw(){var A=D.aldeas,G=[];A.forEach(function(a){if(G.indexOf(a.g)<0)G.
  // la más fácil que te falta hoy (sin votos cuenta como 3 estrellas); si empatan, la menos atacada por el gremio
  var F=falt.slice().sort(function(x,y){return ((prom(x.id)||3)-(prom(y.id)||3))||(at(x.id).length-at(y.id).length)})[0];
  $('prox').innerHTML=F?'<span data-go="'+F.id+'"><b>'+esc(F.j)+'</b> · nv '+F.n+' · <span class="mut">'+esc(F.g)+'</span> · <span class="st">'+stars(prom(F.id))+'</span> <span class="mut">→ ver</span></span> <button type="button" class="ok" data-sig="'+F.id+'" style="margin-left:auto">✔ Ya la ataqué → siguiente</button>':'<span class="mut">Nada pendiente. Mañana se renuevan los ataques.</span>';
- $('tabs').innerHTML=G.map(function(g){var f=A.filter(function(a){return a.g===g&&!mia(a.id)}).length;return '<button type="button" data-g="'+esc(g)+'" class="'+(g===P.g?'on':'')+'">'+esc(g)+' <small>· '+(f?'te faltan '+f:'✔')+'</small></button>'}).join('');
- var L=A.filter(function(a){return a.g===P.g&&(!$('falt').checked||!mia(a.id))}),o=$('ord').value;
+ $('tabs').innerHTML=G.map(function(g){var f=A.filter(function(a){return a.g===g&&!mia(a.id)}).length;return '<button type="button" data-g="'+esc(g)+'" class="'+(g===P.g&&!$('bq').value.trim()?'on':'')+'">'+esc(g)+' <small>· '+(f?'te faltan '+f:'✔')+'</small></button>'}).join('');
+ var bq=nrm($('bq').value.trim()),L=A.filter(function(a){return (bq?nrm(a.j+' '+a.g).indexOf(bq)>=0:a.g===P.g)&&(!$('falt').checked||!mia(a.id))}),o=$('ord').value;
+ if(bq&&!L.length){$('tb').innerHTML='<tr><td colspan="4" class="mut">Ninguna aldea se llama así'+($('falt').checked?' (o ya la atacaste hoy)':'')+'.</td></tr>';return}
  L.sort(function(x,y){return o==='f'?(prom(x.id)||9)-(prom(y.id)||9):o==='d'?prom(y.id)-prom(x.id):o==='a'?at(x.id).length-at(y.id).length:y.n-x.n});
  $('tb').innerHTML=L.map(function(a){var p=prom(a.id),nv=(D.votos[a.id]||[]).length,mi=D.mios[a.id]||0,w=at(a.id),N=D.notas[a.id]||[],C=(D.capturas[a.id]||[]).slice(-3).reverse(),u=N[N.length-1];
-  return '<tr data-id="'+a.id+'" class="'+(mia(a.id)?'done':'')+'"><td><b>'+esc(a.j)+'</b> <span class="mut">· nv '+a.n+'</span>'+
+  return '<tr data-id="'+a.id+'" class="'+(mia(a.id)?'done':'')+'"><td><b>'+esc(a.j)+'</b> <span class="mut">· nv '+a.n+(bq?' · '+esc(a.g):'')+'</span>'+
   (C.length?'<div class="cap">'+C.map(function(c){return '<img loading="lazy" src="'+img(c.id,400)+'" data-big="'+esc(c.id)+'" alt="Captura de '+esc(a.j)+'" title="'+esc(c.u)+', '+hace(c.t)+'">'}).join('')+'</div>':'')+
   (u?'<div class="nt">📝 '+esc(u.x)+' <small>— '+esc(u.u)+', '+hace(u.t)+(N.length>1?' · <a class="lk" data-notas="'+a.id+'">ver '+N.length+' notas</a>':'')+'</small>'+(D.oficial&&u.fila?' <button type="button" class="x" data-bn="'+u.fila+'" title="Borrar nota">✕</button>':'')+'</div>':'')+
   '<div class="nt"><a class="lk" data-nota="'+a.id+'">+ nota</a>'+(D.explorador||D.oficial?'<a class="lk" data-cap="'+a.id+'">📷 subir captura</a>':'')+(D.oficial?'<a class="lk" data-del="'+a.id+'" style="color:#a05a4a">borrar aldea</a>':'')+'</div></td>'+
@@ -370,8 +371,8 @@ function verFoto(src,orig){var old=document.getElementById('tglb');if(old)old.re
  document.body.appendChild(lb)}
 var capId=null;
 document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.closest('tr[data-id]'),id=tr&&tr.dataset.id;
- if(t.dataset.g){P.g=t.dataset.g;draw();return}
- var go=t.closest('[data-go]');if(go){var a=D.aldeas.find(function(x){return x.id===go.dataset.go});P.g=a.g;draw();var r=document.querySelector('tr[data-id="'+a.id+'"]');if(r){r.classList.add('sel');r.scrollIntoView({behavior:'smooth',block:'center'})}return}
+ if(t.dataset.g){P.g=t.dataset.g;$('bq').value='';draw();return}
+ var go=t.closest('[data-go]');if(go){var a=D.aldeas.find(function(x){return x.id===go.dataset.go});P.g=a.g;$('bq').value='';draw();var r=document.querySelector('tr[data-id="'+a.id+'"]');if(r){r.classList.add('sel');r.scrollIntoView({behavior:'smooth',block:'center'})}return}
  if(t.dataset.big){verFoto(img(t.dataset.big,2000),'https://drive.google.com/file/d/'+encodeURIComponent(t.dataset.big)+'/view');return}
  if(id&&t.dataset.v){var k=+t.dataset.v,old=D.mios[id]||0,nv=old===k?0:k;rapido({accion:'voto',aldea_id:id,estrellas:nv},function(){var v=(D.votos[id]=(D.votos[id]||[]).slice());if(old){var i=v.indexOf(old);if(i>=0)v.splice(i,1)}if(nv){v.push(nv);D.mios[id]=nv}else delete D.mios[id]});return}
  if(t.dataset.sig){marcar(t.dataset.sig,true,'¡Anotado! Ahí va la siguiente');return}
@@ -402,7 +403,9 @@ $('exup').onclick=function(){var g=$('exg').value.trim();if(!g){aviso('Escribe p
   x.hecho=true;$('exst').textContent='Subiendo '+(exN+1)+' de '+tot+'…';
   achicar(x.f,function(data){if(!data){x.err='No se pudo leer la imagen';exDraw();sig();return}
    fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'guerra',accion:'aldea_foto',g:g,j:x.j.trim(),n:x.n||0,imagen:data,t:tok(),ligero:EX.some(function(y){return !y.ok&&!y.hecho})?1:0})}).then(function(r){return r.json()}).then(function(d){if(window.necrosAuthFail&&necrosAuthFail(d)){ocup=false;btn.disabled=false;return}if(d.ok){x.ok=true;x.err='';exN++;if(d.aldeas)D=d;var nt=(x.o||'').trim();if(nt&&d.aldea){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({tipo:'guerra',accion:'nota',aldea_id:d.aldea,nota:nt.slice(0,200),t:tok(),ligero:1})}).then(function(r){return r.json()}).catch(function(){return {}}).then(function(d2){if(!d2||!d2.ok)x.err='Foto subida, pero la nota no se guardó';exDraw();sig()})}}else x.err=d.error||'No se pudo subir';exDraw();sig()}).catch(function(){x.err='Sin conexión';exDraw();sig()})})})()};
-$('falt').onchange=function(){draw()};$('ord').onchange=function(){draw()};
+$('falt').onchange=function(){draw()};
+function nrm(t){return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+$('bq').addEventListener('input',function(){draw()});$('ord').onchange=function(){draw()};
 $('cargar').onclick=function(){var L=[];$('carga').value.split('\n').forEach(function(l){var p=l.split(/[;\t]/).map(function(s){return s.trim()});if(p.length>=2&&p[0]&&p[1])L.push({g:p[0],j:p[1],n:+p[2]||0})});if(!L.length){aviso('Escribe al menos una línea: Gremio; Jugador; Nivel',true);return}
  enviar({accion:'cargar',lineas:L},this,function(d){$('carga').value='';return (d.agregadas||0)+' aldea(s) agregadas'})};
 function ini(){if(window.necrosSesion&&necrosSesion())cargar()}
