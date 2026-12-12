@@ -369,6 +369,8 @@ function verFoto(src,orig){var old=document.getElementById('tglb');if(old)old.re
  lb.addEventListener('wheel',function(e){if(!e.ctrlKey&&z===1&&e.deltaY>0)return;e.preventDefault();zoom(z*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){lb.remove();document.removeEventListener('keydown',k)}});
  document.body.appendChild(lb)}
+// Confirmación sin ventanas del navegador (a veces el navegador las bloquea): primer toque avisa, el segundo confirma.
+function seguro(el,txt){if(el.dataset.ok==='1'){el.dataset.ok='';return true}var o=el.textContent;el.dataset.ok='1';el.textContent=txt;el.style.fontWeight='700';setTimeout(function(){if(el.dataset.ok==='1'){el.dataset.ok='';el.textContent=o;el.style.fontWeight=''}},4000);return false}
 var capId=null;
 document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.closest('tr[data-id]'),id=tr&&tr.dataset.id;
  if(t.dataset.g){P.g=t.dataset.g;$('bq').value='';draw();return}
@@ -379,8 +381,8 @@ document.addEventListener('click',function(e){if(!D)return;var t=e.target,tr=t.c
  if(id&&t.dataset.at){var h=!mia(id);marcar(id,h,h?'¡Ataque anotado!':'Desmarcada');return}
  if(t.dataset.nota){var a2=D.aldeas.find(function(x){return x.id===t.dataset.nota}),x=prompt('Nota corta para '+a2.j+' (qué defensa tiene, con qué entrar):');if(x&&x.trim()){x=x.trim().slice(0,200);rapido({accion:'nota',aldea_id:a2.id,nota:x},function(){(D.notas[a2.id]=D.notas[a2.id]||[]).push({fila:0,u:D.usuario,t:Date.now(),x:x})},'Nota guardada')}return}
  if(t.dataset.notas){var N=D.notas[t.dataset.notas]||[];alert(N.map(function(n){return '• '+n.x+' — '+n.u+', '+hace(n.t)}).join('\n'));return}
- if(id&&t.dataset.bn){if(confirm('¿Borrar esta nota?'))enviar({accion:'borrar_nota',aldea_id:id,fila:+t.dataset.bn},null,'Nota borrada');return}
- if(t.dataset.del){var a3=D.aldeas.find(function(x){return x.id===t.dataset.del});if(confirm('¿Borrar la aldea de '+a3.j+' del tablero?'))enviar({accion:'borrar',aldea_id:a3.id},null,'Aldea borrada');return}
+ if(id&&t.dataset.bn){if(seguro(t,'¿Seguro?'))enviar({accion:'borrar_nota',aldea_id:id,fila:+t.dataset.bn},null,'Nota borrada');return}
+ if(t.dataset.del){var a3=D.aldeas.find(function(x){return x.id===t.dataset.del});if(seguro(t,'¿Borrar '+a3.j+'? Toca otra vez'))enviar({accion:'borrar',aldea_id:a3.id},null,'Aldea borrada');return}
  if(t.dataset.cap){capId=t.dataset.cap;$('capf').value='';$('capf').click();return}});
 $('capf').onchange=function(){var f=this.files&&this.files[0];if(!f||!capId)return;var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
  var data=c.toDataURL('image/webp',.82);if(data.indexOf('data:image/webp')!==0)data=c.toDataURL('image/jpeg',.85);aviso('Subiendo captura…');enviar({accion:'captura',aldea_id:capId,imagen:data},null,'Captura subida')};im.src=u};
