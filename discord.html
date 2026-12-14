@@ -48,7 +48,7 @@ var CID='',TICKET='';
 function ir(){
   var st=Math.random().toString(36).slice(2)+Date.now().toString(36);
   try{sessionStorage.setItem('necros_dstate',st)}catch(e){}
-  location.href='https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(CID)+'&response_type=code&redirect_uri='+encodeURIComponent(REDIRECT)+'&scope='+encodeURIComponent('identify guilds.members.read')+'&state='+encodeURIComponent(st);
+  location.href='https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(CID)+'&response_type=code&redirect_uri='+encodeURIComponent(REDIRECT)+'&scope='+encodeURIComponent('identify guilds.members.read')+'&state='+encodeURIComponent(st)+'&prompt=none';
 }
 function post(o){o.disp=devId();o.equipo=equipo;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
 function dentro(d){
