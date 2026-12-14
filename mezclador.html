@@ -330,13 +330,13 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 .silsum{cursor:pointer;font:700 17px Inter,sans-serif;color:#f0c75a}.silsum small{font-weight:400;color:#bdb3a0;font-size:13px;margin-left:6px}
 .silin{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.silbtn{display:inline-block;padding:9px 14px;border:1px dashed #b8902c;border-radius:8px;color:#f0e6cf;cursor:pointer;font-size:14px;background:#1a1610;outline:none}
 .silpaste:focus{border-style:solid;background:#2a2316}
-.silq .note{text-align:left}.silq{display:flex;gap:14px;align-items:flex-start;margin:8px 0}.silq>div{text-align:center;flex:0 0 auto}.silq img{width:90px;height:auto;background:#fff;border-radius:6px;filter:invert(1);display:block}.silq small{color:#bdb3a0;font-size:12px}
+.silq .note{text-align:left}.silq{display:flex;gap:14px;align-items:flex-start;margin:8px 0}.silq>div{text-align:center;flex:0 0 auto}.silfr{display:flex;flex-wrap:wrap;gap:6px;max-width:220px;justify-content:center}.silfr span{position:relative}.silfr small{flex-basis:100%;text-align:center}.silx{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;border:0;background:#8a1c1c;color:#fff;font-size:11px;cursor:pointer;line-height:20px;padding:0}.silf{margin:8px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:#e6dfcf;font-size:14px}.silf select{padding:6px;background:#121214;color:#e6dfcf;border:1px solid #6b5318;border-radius:6px}.silq img{width:90px;height:auto;background:#fff;border-radius:6px;filter:invert(1);display:block}.silq small{color:#bdb3a0;font-size:12px}
 .silg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:6px}
 .silc{border:1px solid #4a3c1a;border-radius:8px;padding:8px;text-align:center;background:#121214}.silc.top{border-color:#e0b43a;box-shadow:0 0 0 1px #e0b43a}
 .silc b{display:block;font-size:13px;color:#f0e6cf;margin-top:4px}.silc small{color:#bdb3a0;font-size:12px}
 .silim{display:flex;gap:4px;justify-content:center}.silim img{width:50%;max-width:70px;height:auto}.silim .shw{width:50%;max-width:70px;background:#d9cfb8;border-radius:4px;display:flex;align-items:center}.silim .shw img{width:100%;filter:brightness(0)}</style>
 <details id="silz"><summary class="silsum">🔍 Adivinar por silueta <small>¿ya mezclaste? descubre qué te sale</small></summary>
-<p class="note">Mientras se mezclan las almas, el juego muestra la <b>sombra</b> de la tropa que te va a salir. Saca una captura de esa ventana y pégala aquí: la cripta compara la sombra con todas las tropas del Códice. <b>Elige arriba las dos tropas que mezclaste</b> para que solo compare con lo que puede salir.</p>
+<p class="note">Mientras se mezclan las almas, el juego muestra la <b>sombra</b> de la tropa que te va a salir. Saca una captura de esa ventana y pégala aquí: la cripta compara la sombra con todas las tropas del Códice. No hace falta nada más.</p>
 <div class="silin"><label class="silbtn">📷 Subir captura<input type="file" id="silf" accept="image/*" hidden></label><div id="silp" class="silbtn silpaste" contenteditable="true" spellcheck="false" aria-label="Pega aquí la captura">📋 pega aquí (Ctrl+V)</div></div>
 <div id="silr"></div>
 </details>
@@ -758,7 +758,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('.hsim'); if(!b)r
 // ---- Adivinar por silueta (todo en tu navegador; la captura no se sube a ningún lado) ----
 (function(){
 let SIL=null,SN=40;
-const cargar=()=>SIL?Promise.resolve(SIL):fetch('sil.json?v=1').then(r=>r.json()).then(d=>{SN=d.n;SIL={};for(const k in d.s){const b=atob(d.s[k]),m=new Uint8Array(SN*SN);for(let i=0;i<SN*SN;i++)m[i]=(b.charCodeAt(i>>3)>>(7-(i&7)))&1;SIL[k]=m}return SIL});
+// sil.json: por tropa, varias sombras de 40×40 sacadas de sus animaciones (andar y atacar) y de su imagen del Códice
+const cargar=()=>SIL?Promise.resolve(SIL):fetch('sil.json?v=2').then(r=>r.json()).then(d=>{SN=d.n;SIL={};const B=SN*SN/8;for(const k in d.s){const b=atob(d.s[k]),F=[];for(let o=0;o<b.length;o+=B){const m=new Uint8Array(SN*SN);for(let i=0;i<SN*SN;i++)m[i]=(b.charCodeAt(o+(i>>3))>>(7-(i&7)))&1;F.push(m)}SIL[k]=F}return SIL});
 function detectar(img){
   const sc=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),W=Math.round(img.naturalWidth*sc),H=Math.round(img.naturalHeight*sc);
   const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
@@ -772,8 +773,11 @@ function detectar(img){
     let s=0,k=0;const m=6;for(let yy=Math.max(0,y0-m);yy<=Math.min(H-1,y1+m);yy++)for(let xx=Math.max(0,x0-m);xx<=Math.min(W-1,x1+m);xx++){const i=yy*W+xx;if(lab[i]===n)continue;
       let cerca=false;for(let dy=-5;dy<=5&&!cerca;dy+=5)for(let dx=-5;dx<=5;dx+=5){const j=(yy+dy)*W+xx+dx;if(yy+dy>=0&&yy+dy<H&&xx+dx>=0&&xx+dx<W&&lab[j]===n){cerca=true;break}}
       if(cerca){s+=L[i];k++}}
-    const rb=k?s/k:0;if(rb<70)continue;const sc2=a*rb;if(!best||sc2>best.s)best={s:sc2,n,x0,x1,y0,y1}}
+    const rb=k?s/k:0;if(rb<70)continue;const sc2=a*rb;if(!best||sc2>best.s)best={s:sc2,n,x0,x1,y0,y1,rb}}
   if(!best)return null;
+  // crecer hacia las partes borrosas (alas o colas en movimiento): píxeles oscuros pegados a la sombra
+  {const th=Math.min(best.rb*0.55,110),st2=[];for(let i=0;i<W*H;i++)if(lab[i]===best.n)st2.push(i);
+   while(st2.length){const q=st2.pop(),qx=q%W;for(const r of [q-1,q+1,q-W,q+W]){if(r<0||r>=W*H||Math.abs(r%W-qx)>1||lab[r]===best.n)continue;if(L[r]<th){lab[r]=best.n;st2.push(r);const rx=r%W,ry=(r/W)|0;if(rx<best.x0)best.x0=rx;if(rx>best.x1)best.x1=rx;if(ry<best.y0)best.y0=ry;if(ry>best.y1)best.y1=ry}}}}
   const w=best.x1-best.x0+1,h=best.y1-best.y0+1,M=new Uint8Array(w*h);
   for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)M[yy*w+xx]=lab[(yy+best.y0)*W+xx+best.x0]===best.n?1:0;
   // rellenar huecos: lo que no se alcanza desde el borde es parte de la sombra
@@ -789,27 +793,50 @@ function normal(cm,w,h){const s=SN/Math.max(w,h),nw=Math.max(1,Math.round(w*s)),
   let src=cm,cw=w,ch=h;while(cw/2>nw&&ch/2>nh){const t=document.createElement('canvas');t.width=Math.round(cw/2);t.height=Math.round(ch/2);const tx=t.getContext('2d');tx.imageSmoothingEnabled=true;tx.drawImage(src,0,0,t.width,t.height);src=t;cw=t.width;ch=t.height}
   const c=document.createElement('canvas');c.width=SN;c.height=SN;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,SN,SN);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,Math.floor((SN-nw)/2),Math.floor((SN-nh)/2),nw,nh);
   const d=x.getImageData(0,0,SN,SN).data,m=new Uint8Array(SN*SN);for(let i=0;i<SN*SN;i++)m[i]=d[i*4]>127?1:0;return m}
-const borde=m=>{const p=[];for(let y=0;y<SN;y++)for(let x=0;x<SN;x++){const i=y*SN+x;if(!m[i])continue;if(x===0||y===0||x===SN-1||y===SN-1||!m[i-1]||!m[i+1]||!m[i-SN]||!m[i+SN])p.push([x,y])}return p};
-const dmed=(A,B)=>{if(!A.length||!B.length)return 99;let s=0;for(const [ax,ay] of A){let b=1e9;for(const [bx,by] of B){const d=(ax-bx)*(ax-bx)+(ay-by)*(ay-by);if(d<b)b=d}s+=Math.sqrt(b)}return s/A.length};
-function puntaje(Q,eQ,M){let i=0,u=0;for(let k=0;k<SN*SN;k++){if(Q[k]&&M[k])i++;if(Q[k]||M[k])u++}const eM=borde(M);return {s:(dmed(eQ,eM)+dmed(eM,eQ))/2-4*i/u,iou:i/u}}
-const espejo=M=>{const r=new Uint8Array(SN*SN);for(let y=0;y<SN;y++)for(let x=0;x<SN;x++)r[y*SN+x]=M[y*SN+SN-1-x];return r};
+const esBorde=(m,i)=>{const x=i%SN,y=(i/SN)|0;return m[i]&&(x===0||y===0||x===SN-1||y===SN-1||!m[i-1]||!m[i+1]||!m[i-SN]||!m[i+SN])};
+const borde=m=>{const p=[];for(let i=0;i<SN*SN;i++)if(esBorde(m,i))p.push(i);return p};
+function dist(P){// distancia aproximada (chaflán 1–√2) de cada casilla al borde más cercano
+  const d=new Float32Array(SN*SN).fill(1e4),r2=Math.SQRT2;for(const i of P)d[i]=0;
+  for(let y=0;y<SN;y++)for(let x=0;x<SN;x++){const i=y*SN+x;let v=d[i];if(x>0)v=Math.min(v,d[i-1]+1);if(y>0){v=Math.min(v,d[i-SN]+1);if(x>0)v=Math.min(v,d[i-SN-1]+r2);if(x<SN-1)v=Math.min(v,d[i-SN+1]+r2)}d[i]=v}
+  for(let y=SN-1;y>=0;y--)for(let x=SN-1;x>=0;x--){const i=y*SN+x;let v=d[i];if(x<SN-1)v=Math.min(v,d[i+1]+1);if(y<SN-1){v=Math.min(v,d[i+SN]+1);if(x<SN-1)v=Math.min(v,d[i+SN+1]+r2);if(x>0)v=Math.min(v,d[i+SN-1]+r2)}d[i]=v}
+  return d}
+const ESPJ=new Uint8Array(40*40);
+function puntaje(f,M,esp){let m=M;if(esp){for(let y=0;y<SN;y++)for(let x=0;x<SN;x++)ESPJ[y*SN+x]=M[y*SN+SN-1-x];m=ESPJ}
+  let i=0,u=0;for(let k=0;k<SN*SN;k++){const q=f.Q[k],w=m[k];if(q&&w)i++;if(q||w)u++}
+  const eM=borde(m);if(!eM.length||!u)return 99;const dM=dist(eM);let a=0,b=0;for(const p of f.eQ)a+=dM[p];for(const p of eM)b+=f.dQ[p];
+  return (a/f.eQ.length+b/eM.length)/2-4*i/u}
+function notaU(k){// la mejor (menor) entre todas las capturas, todos los cuadros de animación y su espejo
+  if(CACHE.has(k))return CACHE.get(k);let best=99;for(const f of FR)for(const M of SIL[k])for(const e of [0,1]){const p=puntaje(f,M,e);if(p<best)best=p}CACHE.set(k,best);return best}
+const CACHE=new Map();
+const FR=[];let TODO=false;
+const GRP={Dragon:'Dragones',Draggy:'Draggies',Infantry:'Infantería',Cavalry:'Caballería',Archery:'Arqueros',Siege:'Asedio',Specials:'Especiales'};
 function analizar(img){
   const R=$('silr');R.innerHTML='<p class="note">Buscando la sombra…</p>';
   cargar().then(()=>{
     const det=detectar(img);
-    if(!det){R.innerHTML='<p class="warn">No encontré la sombra negra en la captura. Usa una captura de la ventana «Mezclador de Almas» mientras se mezcla, sin recortar la sombra.</p>';return}
-    const Q=normal(det.cm,det.w,det.h),eQ=borde(Q);
-    const a=byName.get($('s1').value.trim().toLowerCase()),b=byName.get($('s2').value.trim().toLowerCase());
-    let lo=0,hi=Infinity,nota='';
-    if(a&&b){const r=rng(a.pw,b.pw);lo=r.lo;hi=r.hi;nota=`Solo tropas que pueden salir de <b>${esc(a.n)} + ${esc(b.n)}</b> (de ${Math.round(lo).toLocaleString('es')} a ${Math.round(hi).toLocaleString('es')} de poder).`}
-    else nota='⚠️ No elegiste las dos tropas arriba: comparo con <b>todas</b> las tropas, así que es mucho menos preciso.';
-    const L=[];for(const k in SIL){const u=U.get(k);if(!u||u.pw<lo||u.pw>hi||(a&&u.id===a.id)||(b&&u.id===b.id))continue;const M=SIL[k],p1=puntaje(Q,eQ,M),p2=puntaje(Q,eQ,espejo(M));L.push({u,...(p1.s<=p2.s?p1:p2)})}
-    L.sort((x,y)=>x.s-y.s);const T=L.slice(0,8);
-    const qs=det.cm.toDataURL();
-    R.innerHTML=`<div class="silq"><div><img src="${qs}" alt="Sombra detectada"><small>Sombra detectada</small></div><p class="note">${nota}<br>Ordenadas de más a menos parecida. La pose del juego puede ser distinta a la imagen del Códice: <b>compara a ojo</b> las sombras y elige. Se confirma cuando termine la mezcla.</p></div>`+
-      (T.length?`<div class="silg">${T.map((t,i)=>`<div class="silc${i===0?' top':''}"><div class="silim"><span class="shw"><img src="mini/${t.u.id}.webp" alt=""></span><img src="mini/${t.u.id}.webp" alt=""></div><b>${esc(t.u.n)}</b><small>${t.u.pw.toLocaleString('es')} de poder</small></div>`).join('')}</div>`:'<p class="warn">Ninguna tropa del Códice cae en ese rango de poder.</p>');
+    if(!det){if(FR.length)pintar('<p class="warn">En esa captura no encontré la sombra negra. Uso solo las anteriores.</p>');else R.innerHTML='<p class="warn">No encontré la sombra negra en la captura. Usa una captura de la ventana «Mezclador de Almas» mientras se mezcla, sin recortar la sombra.</p>';return}
+    const Q=normal(det.cm,det.w,det.h),eQ=borde(Q);FR.push({Q,eQ,dQ:dist(eQ),url:det.cm.toDataURL()});CACHE.clear();R.innerHTML='<p class="note">Comparando con las animaciones de cada tropa…</p>';setTimeout(()=>pintar(''),30);
   }).catch(()=>{R.innerHTML='<p class="warn">No se pudo cargar la base de sombras. Revisa tu conexión y vuelve a intentar.</p>'});
 }
+function pintar(aviso){
+  const R=$('silr');if(!FR.length){R.innerHTML='';return}
+  const a=byName.get($('s1').value.trim().toLowerCase()),b=byName.get($('s2').value.trim().toLowerCase());
+  let lo=0,hi=Infinity,nota='';
+  if(a&&b){const r=rng(a.pw,b.pw);lo=r.lo;hi=r.hi;nota=`Solo tropas que pueden salir de <b>${esc(a.n)} + ${esc(b.n)}</b> (de ${Math.round(lo).toLocaleString('es')} a ${Math.round(hi).toLocaleString('es')} de poder).`}
+  else nota='Comparo con todas las tropas. Si dudas entre varias, elige arriba las dos que mezclaste (opcional) y solo quedan las que pueden salir.';
+  const gs=($('silg')||{}).value||'';
+  const L=[],cnt={};for(const k in SIL){const u=U.get(k);if(!u||u.pw<lo||u.pw>hi||(a&&u.id===a.id)||(b&&u.id===b.id))continue;cnt[u.g]=(cnt[u.g]||0)+1;if(gs&&u.g!==gs)continue;
+    L.push({u,s:notaU(k)})}
+  L.sort((x,y)=>x.s-y.s);const T=TODO?L:L.slice(0,12);
+  const ops=Object.keys(GRP).filter(g=>cnt[g]).map(g=>`<option value="${g}"${g===gs?' selected':''}>${GRP[g]} (${cnt[g]})</option>`).join('');
+  R.innerHTML=(aviso||'')+`<div class="silq"><div class="silfr">${FR.map((f,i)=>`<span><img src="${f.url}" alt="Sombra ${i+1}"><button type="button" class="silx" data-i="${i}" title="Quitar">✕</button></span>`).join('')}<small>Sombra${FR.length>1?'s':''} detectada${FR.length>1?'s':''}</small></div><p class="note">${nota}<br>Ordenadas de más a menos parecida. Compara tu sombra con <b>cada cuadro de las animaciones</b> de cada tropa (andar y atacar), así que la pose no importa tanto. Si dudas, pega otra captura en otro momento. <b>Compara a ojo</b> y confirma cuando termine la mezcla.</p></div>`+
+    `<div class="silf"><label>Tipo de tropa: <select id="silg"><option value="">Todas (${Object.values(cnt).reduce((x,y)=>x+y,0)})</option>${ops}</select></label> <button type="button" class="silbtn" id="silclr">Empezar de nuevo</button></div>`+
+    (T.length?`<div class="silg">${T.map((t,i)=>`<div class="silc${i===0?' top':''}"><div class="silim"><span class="shw"><img src="mini/${t.u.id}.webp" alt="" loading="lazy"></span><img src="mini/${t.u.id}.webp" alt="" loading="lazy"></div><b>${esc(t.u.n)}</b><small>${t.u.pw.toLocaleString('es')} de poder</small></div>`).join('')}</div>`+(L.length>T.length?`<p style="text-align:center"><button type="button" class="silbtn" id="silmas">Ver las ${L.length} tropas posibles</button></p>`:''):'<p class="warn">Ninguna tropa del Códice cae en ese rango de poder.</p>');
+}
+$('silr').addEventListener('change',e=>{if(e.target.id==='silg'){TODO=false;pintar('')}});
+$('silr').addEventListener('click',e=>{const x=e.target.closest('.silx');if(x){FR.splice(+x.dataset.i,1);CACHE.clear();pintar('');return}
+  if(e.target.id==='silmas'){TODO=true;pintar('')}if(e.target.id==='silclr'){FR.length=0;CACHE.clear();TODO=false;pintar('')}});
+['s1','s2'].forEach(i=>$(i).addEventListener('change',()=>{if(FR.length)pintar('')}));
 function desdeArchivo(f){if(!f||!/^image\//.test(f.type))return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{analizar(im);URL.revokeObjectURL(u)};im.src=u}
 $('silf').addEventListener('change',e=>desdeArchivo(e.target.files[0]));
 const pz=$('silp');pz.addEventListener('paste',e=>{e.preventDefault();const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)desdeArchivo(it.getAsFile());pz.blur()});
