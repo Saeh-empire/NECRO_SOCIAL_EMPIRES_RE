@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Entrar con Discord · Necros</title>
+<link rel="icon" href="favicon.png">
+<style>
+body{margin:0;background:#0f0f11;color:#ece4d0;font:16px/1.6 Inter,system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+main{max-width:460px;width:100%;margin:24px 16px;padding:26px 24px;border:1px solid #6b5318;border-radius:14px;background:linear-gradient(rgba(26,22,14,.95),rgba(15,15,17,.97));text-align:center}
+h1{font-family:Cinzel,Georgia,serif;color:#e0b43a;font-size:24px;margin:0 0 4px}
+.sub{color:#bdb3a0;font-size:14px;margin:0 0 18px}
+.pr{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:#1a1610;background:#e0b43a;border-radius:20px;padding:2px 10px;margin-bottom:10px}
+button,.bt{display:block;width:100%;box-sizing:border-box;padding:13px 16px;border-radius:10px;border:0;font:700 16px Inter,system-ui,sans-serif;cursor:pointer;margin:10px 0;text-decoration:none}
+.dc{background:#5865f2;color:#fff}.dc:hover{filter:brightness(1.1)}
+.sec{background:transparent;color:#e6dfcf;border:1px solid #6b5318}
+.msg{margin:14px 0 4px;font-size:15px}.ok{color:#7fd49b}.er{color:#ff8f7a}
+.nota{font-size:13px;color:#9c9282;margin-top:16px;text-align:left}
+a{color:#e0b43a}
+input{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #6b5318;background:#121214;color:#ece4d0;font:16px Inter,system-ui,sans-serif;margin:8px 0}
+[hidden]{display:none!important}
+</style>
+<script src="config.js"></script>
+</head><body><main>
+<span class="pr">EN PRUEBA</span>
+<h1>Entrar con Discord</h1>
+<p class="sub">Entra a la cripta con tu cuenta de Discord del servidor Necros. Sin PIN y sin clave semanal.</p>
+<div id="est" class="msg">Cargando…</div>
+<button type="button" class="dc" id="bEntrar" hidden>Entrar con Discord</button>
+<form id="fn" hidden autocomplete="off">
+  <p class="msg">Hola <b id="dnom"></b>. Es tu primera vez: ¿cuál es tu <b>nombre en el juego</b>?</p>
+  <input id="nj" maxlength="40" placeholder="Tal cual aparece en el juego">
+  <div id="zp" hidden><input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="Tu PIN de la cripta (solo esta vez)"></div>
+  <button type="submit" class="dc" id="bNom">Continuar</button>
+</form>
+<a class="bt sec" href="./" id="bVolver">Volver a la cripta</a>
+<div class="nota">
+Solo entra quien está en el <b>servidor de Discord del gremio</b>. Si sales del servidor, pierdes el acceso a la cripta.<br><br>
+La primera vez te preguntamos tu nombre del juego. Si ya tenías cuenta con PIN, lo pedimos <b>una sola vez</b> para unirla a tu Discord; después ya no hace falta.<br><br>
+Discord solo nos dice tu nombre y si estás en el servidor. No vemos tus mensajes ni tu correo.
+</div>
+</main>
+<script>
+(function(){
+var REDIRECT='https://saeh-empire.github.io/NECRO_SOCIAL_EMPIRES_RE/discord.html';
+var API=(window.API_URL||'').trim();
+function $(i){return document.getElementById(i)}
+function msg(t,c){var e=$('est');e.textContent=t;e.className='msg'+(c?' '+c:'')}
+function ses(){try{var s=JSON.parse(localStorage.getItem('necros_sesion')||'null');return s&&s.token?s:null}catch(e){return null}}
+function devId(){var k='necros_dev',v=null;try{v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v)}}catch(e){v='sin-id'}return v}
+var equipo=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'Celular':'PC';
+var CID='',TICKET='';
+function ir(){
+  var st=Math.random().toString(36).slice(2)+Date.now().toString(36);
+  try{sessionStorage.setItem('necros_dstate',st)}catch(e){}
+  location.href='https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(CID)+'&response_type=code&redirect_uri='+encodeURIComponent(REDIRECT)+'&scope='+encodeURIComponent('identify guilds.members.read')+'&state='+encodeURIComponent(st);
+}
+function post(o){o.disp=devId();o.equipo=equipo;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+function dentro(d){
+  try{localStorage.setItem('necros_sesion',JSON.stringify({gremio:'NECROS',usuario:d.usuario,token:d.token}))}catch(e){}
+  $('fn').hidden=true;$('bEntrar').hidden=true;
+  msg('¡Bienvenido, '+d.usuario+'! Entrando a la cripta…','ok');setTimeout(function(){location.href='./'},1200);
+}
+function respuesta(d){
+  if(d&&d.ok)return dentro(d);
+  if(d&&d.nombre_juego){TICKET=d.ticket;$('dnom').textContent=d.discord||'';$('nj').value=d.discord||'';$('fn').hidden=false;$('bEntrar').hidden=true;msg('');setTimeout(function(){$('nj').focus();$('nj').select()},30);return}
+  if(d&&d.pide_pin){$('zp').hidden=false;$('pin').value='';msg(d.error,'er');setTimeout(function(){$('pin').focus()},30);return}
+  if(d&&d.caducado){$('fn').hidden=true;$('bEntrar').hidden=false}
+  msg((d&&d.error)||'No se pudo entrar. Inténtalo de nuevo.','er');
+}
+function volver(){
+  var p=new URLSearchParams(location.search),code=p.get('code'),state=p.get('state'),err=p.get('error');
+  if(!code&&!err)return false;
+  history.replaceState(null,'',location.pathname);
+  var g=null;try{g=sessionStorage.getItem('necros_dstate');sessionStorage.removeItem('necros_dstate')}catch(e){}
+  cargar(true);
+  if(err){msg('Cancelaste el ingreso en Discord.','er');return true}
+  if(!g||g!==state){msg('El ingreso no coincide (puede haber caducado). Vuelve a intentarlo.','er');return true}
+  msg('Revisando tu Discord…');$('bEntrar').hidden=true;
+  post({tipo:'discord',modo:'entrar',code:code}).then(respuesta).catch(function(){msg('Sin conexión. Inténtalo de nuevo.','er');$('bEntrar').hidden=false});
+  return true;
+}
+function cargar(callado){
+  if(!API){msg('No hay conexión con la base del gremio.','er');return}
+  var s=ses();
+  fetch(API+'?discord=1'+(s?'&t='+encodeURIComponent(s.token):'')).then(function(r){return r.json()}).then(function(d){
+    CID=d.client_id||'';
+    if(callado)return;
+    if(!d.listo){msg('El ingreso con Discord todavía se está configurando. Vuelve pronto.');return}
+    $('bEntrar').hidden=false;
+    msg(d.usuario?('Ya tienes sesión como '+d.usuario+(d.vinculado?' (unida a Discord: '+d.vinculado+')':'')+'.'):'');
+  }).catch(function(){if(!callado)msg('Sin conexión. Inténtalo de nuevo.','er')});
+}
+$('bEntrar').onclick=ir;
+$('fn').onsubmit=function(e){e.preventDefault();var u=$('nj').value.trim();if(u.length<2){msg('Escribe tu nombre del juego.','er');return}
+  var o={tipo:'discord',modo:'nombre',ticket:TICKET,usuario:u};if(!$('zp').hidden){o.pin=$('pin').value.trim();if(!/^\d{4,6}$/.test(o.pin)){msg('El PIN tiene de 4 a 6 números.','er');return}}
+  msg('Un momento…');post(o).then(respuesta).catch(function(){msg('Sin conexión. Inténtalo de nuevo.','er')})};
+$('pin').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6)});
+if(!volver())cargar();
+})();
+</script>
+</body></html>
