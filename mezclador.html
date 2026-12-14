@@ -326,6 +326,20 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
  </div>
  <div><h5>Lo que te puede salir</h5><div class="out" id="sres">Escribe las dos tropas a la izquierda.</div></div>
 </div>
+<style>#silz{margin:18px 0 6px;border:1px solid #6b5318;border-radius:10px;background:rgba(18,18,20,.75);padding:10px 14px}
+.silsum{cursor:pointer;font:700 17px Inter,sans-serif;color:#f0c75a}.silsum small{font-weight:400;color:#bdb3a0;font-size:13px;margin-left:6px}
+.silin{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.silbtn{display:inline-block;padding:9px 14px;border:1px dashed #b8902c;border-radius:8px;color:#f0e6cf;cursor:pointer;font-size:14px;background:#1a1610;outline:none}
+.silpaste:focus{border-style:solid;background:#2a2316}
+.silq .note{text-align:left}.silq{display:flex;gap:14px;align-items:flex-start;margin:8px 0}.silq>div{text-align:center;flex:0 0 auto}.silq img{width:90px;height:auto;background:#fff;border-radius:6px;filter:invert(1);display:block}.silq small{color:#bdb3a0;font-size:12px}
+.silg{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:6px}
+.silc{border:1px solid #4a3c1a;border-radius:8px;padding:8px;text-align:center;background:#121214}.silc.top{border-color:#e0b43a;box-shadow:0 0 0 1px #e0b43a}
+.silc b{display:block;font-size:13px;color:#f0e6cf;margin-top:4px}.silc small{color:#bdb3a0;font-size:12px}
+.silim{display:flex;gap:4px;justify-content:center}.silim img{width:50%;max-width:70px;height:auto}.silim .shw{width:50%;max-width:70px;background:#d9cfb8;border-radius:4px;display:flex;align-items:center}.silim .shw img{width:100%;filter:brightness(0)}</style>
+<details id="silz"><summary class="silsum">🔍 Adivinar por silueta <small>¿ya mezclaste? descubre qué te sale</small></summary>
+<p class="note">Mientras se mezclan las almas, el juego muestra la <b>sombra</b> de la tropa que te va a salir. Saca una captura de esa ventana y pégala aquí: la cripta compara la sombra con todas las tropas del Códice. <b>Elige arriba las dos tropas que mezclaste</b> para que solo compare con lo que puede salir.</p>
+<div class="silin"><label class="silbtn">📷 Subir captura<input type="file" id="silf" accept="image/*" hidden></label><div id="silp" class="silbtn silpaste" contenteditable="true" spellcheck="false" aria-label="Pega aquí la captura">📋 pega aquí (Ctrl+V)</div></div>
+<div id="silr"></div>
+</details>
 <div id="reg"><h5>📷 Registra tu mezcla en el gremio</h5>
  <p class="note" id="gst" style="text-align:left;margin:0 0 8px"></p>
  <div class="regf" id="rses"></div>
@@ -741,6 +755,67 @@ $('hq').addEventListener('input',hist);
 {if(document.documentElement.classList.contains('vb')){$('histd').open=true;setTimeout(()=>$('hq').focus(),300)}}
 {const hs=location.hash.match(/sim=(\w+),(\w+)/); if(hs&&U.get(hs[1])&&U.get(hs[2]))setTimeout(()=>{$('s1').value=U.get(hs[1]).n;$('s2').value=U.get(hs[2]).n;sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
 document.addEventListener('click',e=>{const b=e.target.closest('.hsim'); if(!b)return; if(document.documentElement.classList.contains('vb')){location.href='mezclador.html#simn='+encodeURIComponent(b.dataset.a)+'|'+encodeURIComponent(b.dataset.b);return} $('s1').value=b.dataset.a; $('s2').value=b.dataset.b; sim(); $('sim').scrollIntoView({behavior:'smooth'})});
+// ---- Adivinar por silueta (todo en tu navegador; la captura no se sube a ningún lado) ----
+(function(){
+let SIL=null,SN=40;
+const cargar=()=>SIL?Promise.resolve(SIL):fetch('sil.json?v=1').then(r=>r.json()).then(d=>{SN=d.n;SIL={};for(const k in d.s){const b=atob(d.s[k]),m=new Uint8Array(SN*SN);for(let i=0;i<SN*SN;i++)m[i]=(b.charCodeAt(i>>3)>>(7-(i&7)))&1;SIL[k]=m}return SIL});
+function detectar(img){
+  const sc=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)),W=Math.round(img.naturalWidth*sc),H=Math.round(img.naturalHeight*sc);
+  const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(img,0,0,W,H);
+  const d=x.getImageData(0,0,W,H).data,L=new Uint8Array(W*H),neg=new Uint8Array(W*H);
+  for(let i=0;i<W*H;i++){L[i]=Math.max(d[i*4],d[i*4+1],d[i*4+2]);neg[i]=L[i]<20}
+  const lab=new Int32Array(W*H);let n=0,best=null;const st=[];
+  for(let p=0;p<W*H;p++){if(!neg[p]||lab[p])continue;n++;lab[p]=n;st.push(p);let a=0,x0=W,x1=0,y0=H,y1=0;
+    while(st.length){const q=st.pop(),qx=q%W,qy=(q/W)|0;a++;if(qx<x0)x0=qx;if(qx>x1)x1=qx;if(qy<y0)y0=qy;if(qy>y1)y1=qy;
+      for(const r of [q-1,q+1,q-W,q+W]){if(r<0||r>=W*H)continue;const rx=r%W;if(Math.abs(rx-qx)>1)continue;if(neg[r]&&!lab[r]){lab[r]=n;st.push(r)}}}
+    if(a<W*H*0.002||x0===0||y0===0||x1===W-1||y1===H-1)continue;
+    let s=0,k=0;const m=6;for(let yy=Math.max(0,y0-m);yy<=Math.min(H-1,y1+m);yy++)for(let xx=Math.max(0,x0-m);xx<=Math.min(W-1,x1+m);xx++){const i=yy*W+xx;if(lab[i]===n)continue;
+      let cerca=false;for(let dy=-5;dy<=5&&!cerca;dy+=5)for(let dx=-5;dx<=5;dx+=5){const j=(yy+dy)*W+xx+dx;if(yy+dy>=0&&yy+dy<H&&xx+dx>=0&&xx+dx<W&&lab[j]===n){cerca=true;break}}
+      if(cerca){s+=L[i];k++}}
+    const rb=k?s/k:0;if(rb<70)continue;const sc2=a*rb;if(!best||sc2>best.s)best={s:sc2,n,x0,x1,y0,y1}}
+  if(!best)return null;
+  const w=best.x1-best.x0+1,h=best.y1-best.y0+1,M=new Uint8Array(w*h);
+  for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)M[yy*w+xx]=lab[(yy+best.y0)*W+xx+best.x0]===best.n?1:0;
+  // rellenar huecos: lo que no se alcanza desde el borde es parte de la sombra
+  const out=new Uint8Array(w*h),q=[];for(let i=0;i<w*h;i++){const xx=i%w,yy=(i/w)|0;if((xx===0||yy===0||xx===w-1||yy===h-1)&&!M[i]){out[i]=1;q.push(i)}}
+  while(q.length){const i=q.pop(),xx=i%w;for(const r of [i-1,i+1,i-w,i+w]){if(r<0||r>=w*h||Math.abs(r%w-xx)>1)continue;if(!M[r]&&!out[r]){out[r]=1;q.push(r)}}}
+  for(let i=0;i<w*h;i++)M[i]=out[i]?0:1;
+  const cm=document.createElement('canvas');cm.width=w;cm.height=h;const cx=cm.getContext('2d'),id=cx.createImageData(w,h);
+  for(let i=0;i<w*h;i++){const v=M[i]?255:0;id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}cx.putImageData(id,0,0);
+  return {cm,w,h};
+}
+function normal(cm,w,h){const s=SN/Math.max(w,h),nw=Math.max(1,Math.round(w*s)),nh=Math.max(1,Math.round(h*s));
+  // reducir por pasos para suavizar como en la preparación de las sombras
+  let src=cm,cw=w,ch=h;while(cw/2>nw&&ch/2>nh){const t=document.createElement('canvas');t.width=Math.round(cw/2);t.height=Math.round(ch/2);const tx=t.getContext('2d');tx.imageSmoothingEnabled=true;tx.drawImage(src,0,0,t.width,t.height);src=t;cw=t.width;ch=t.height}
+  const c=document.createElement('canvas');c.width=SN;c.height=SN;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,SN,SN);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(src,Math.floor((SN-nw)/2),Math.floor((SN-nh)/2),nw,nh);
+  const d=x.getImageData(0,0,SN,SN).data,m=new Uint8Array(SN*SN);for(let i=0;i<SN*SN;i++)m[i]=d[i*4]>127?1:0;return m}
+const borde=m=>{const p=[];for(let y=0;y<SN;y++)for(let x=0;x<SN;x++){const i=y*SN+x;if(!m[i])continue;if(x===0||y===0||x===SN-1||y===SN-1||!m[i-1]||!m[i+1]||!m[i-SN]||!m[i+SN])p.push([x,y])}return p};
+const dmed=(A,B)=>{if(!A.length||!B.length)return 99;let s=0;for(const [ax,ay] of A){let b=1e9;for(const [bx,by] of B){const d=(ax-bx)*(ax-bx)+(ay-by)*(ay-by);if(d<b)b=d}s+=Math.sqrt(b)}return s/A.length};
+function puntaje(Q,eQ,M){let i=0,u=0;for(let k=0;k<SN*SN;k++){if(Q[k]&&M[k])i++;if(Q[k]||M[k])u++}const eM=borde(M);return {s:(dmed(eQ,eM)+dmed(eM,eQ))/2-4*i/u,iou:i/u}}
+const espejo=M=>{const r=new Uint8Array(SN*SN);for(let y=0;y<SN;y++)for(let x=0;x<SN;x++)r[y*SN+x]=M[y*SN+SN-1-x];return r};
+function analizar(img){
+  const R=$('silr');R.innerHTML='<p class="note">Buscando la sombra…</p>';
+  cargar().then(()=>{
+    const det=detectar(img);
+    if(!det){R.innerHTML='<p class="warn">No encontré la sombra negra en la captura. Usa una captura de la ventana «Mezclador de Almas» mientras se mezcla, sin recortar la sombra.</p>';return}
+    const Q=normal(det.cm,det.w,det.h),eQ=borde(Q);
+    const a=byName.get($('s1').value.trim().toLowerCase()),b=byName.get($('s2').value.trim().toLowerCase());
+    let lo=0,hi=Infinity,nota='';
+    if(a&&b){const r=rng(a.pw,b.pw);lo=r.lo;hi=r.hi;nota=`Solo tropas que pueden salir de <b>${esc(a.n)} + ${esc(b.n)}</b> (de ${Math.round(lo).toLocaleString('es')} a ${Math.round(hi).toLocaleString('es')} de poder).`}
+    else nota='⚠️ No elegiste las dos tropas arriba: comparo con <b>todas</b> las tropas, así que es mucho menos preciso.';
+    const L=[];for(const k in SIL){const u=U.get(k);if(!u||u.pw<lo||u.pw>hi||(a&&u.id===a.id)||(b&&u.id===b.id))continue;const M=SIL[k],p1=puntaje(Q,eQ,M),p2=puntaje(Q,eQ,espejo(M));L.push({u,...(p1.s<=p2.s?p1:p2)})}
+    L.sort((x,y)=>x.s-y.s);const T=L.slice(0,8);
+    const qs=det.cm.toDataURL();
+    R.innerHTML=`<div class="silq"><div><img src="${qs}" alt="Sombra detectada"><small>Sombra detectada</small></div><p class="note">${nota}<br>Ordenadas de más a menos parecida. La pose del juego puede ser distinta a la imagen del Códice: <b>compara a ojo</b> las sombras y elige. Se confirma cuando termine la mezcla.</p></div>`+
+      (T.length?`<div class="silg">${T.map((t,i)=>`<div class="silc${i===0?' top':''}"><div class="silim"><span class="shw"><img src="mini/${t.u.id}.webp" alt=""></span><img src="mini/${t.u.id}.webp" alt=""></div><b>${esc(t.u.n)}</b><small>${t.u.pw.toLocaleString('es')} de poder</small></div>`).join('')}</div>`:'<p class="warn">Ninguna tropa del Códice cae en ese rango de poder.</p>');
+  }).catch(()=>{R.innerHTML='<p class="warn">No se pudo cargar la base de sombras. Revisa tu conexión y vuelve a intentar.</p>'});
+}
+function desdeArchivo(f){if(!f||!/^image\//.test(f.type))return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{analizar(im);URL.revokeObjectURL(u)};im.src=u}
+$('silf').addEventListener('change',e=>desdeArchivo(e.target.files[0]));
+const pz=$('silp');pz.addEventListener('paste',e=>{e.preventDefault();const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it)desdeArchivo(it.getAsFile());pz.blur()});
+pz.addEventListener('input',()=>{pz.textContent='📋 pega aquí (Ctrl+V)'});
+document.addEventListener('paste',e=>{if(!$('silz').open||e.target===pz)return;const it=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();desdeArchivo(it.getAsFile())}});
+})();
 </script>
 <footer class="ft"><div class="cloth">Forjado por <b>Saeh</b> para el gremio Necros<span class="navo"> · ¡Felices fiestas, Necros! 🎄</span></div><p>Datos de unidades del Códice · Las mezclas registradas se guardan en la base del gremio · <a href="galeria.html">🖼️ Galería</a></p><p class="mcred"><span class="nonav">Música: «Cripta de Necros», remix hecho con Suno</span><span class="navo">Música: «Noche de Necros», himno navideño del gremio hecho con Suno</span></p></footer><script>
 (function(){
