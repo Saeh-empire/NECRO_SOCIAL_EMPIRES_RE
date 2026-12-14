@@ -2,10 +2,23 @@
 // Páginas: primero internet (siempre lo último); la copia guardada solo si no hay conexión.
 // Imágenes: se muestran desde la copia guardada y se actualizan en segundo plano.
 // Nunca se guarda: config.js, la base del gremio (Google), la música ni nada de otros sitios.
-const V = 'necros-v2';
-const PAGINAS = 'necros-paginas-' + V, IMAGENES = 'necros-imagenes-' + V;
-const BASE = ['./', './index.html', './manual.html', './codice.html', './mezclador.html', './tiers.html',
-  './herramientas.html', './galeria.html', './juego.html', './404.html', './emblema.png', './icon-192.png'];
+// Al instalar solo se guarda lo mínimo para abrir sin conexión; el resto de páginas se guarda al visitarlas.
+// Las imágenes tienen tope: al pasarlo se borran las más antiguas (las animaciones van aparte, con tope más bajo).
+const V = 'necros-v3';
+const PAGINAS = 'necros-paginas-' + V, IMAGENES = 'necros-imagenes-' + V, ANIMS = 'necros-anim-' + V;
+const BASE = ['./', './index.html', './404.html', './emblema.png', './icon-192.png'];
+const TOPE = { [IMAGENES]: 700, [ANIMS]: 40 };   // nº de archivos guardados como máximo
+const recortando = {};
+function recortar(nombre) {                          // borra los más antiguos si se pasó del tope
+  if (recortando[nombre]) return;
+  recortando[nombre] = setTimeout(() => {
+    recortando[nombre] = 0;
+    caches.open(nombre).then(c => c.keys().then(ks => {
+      const sobra = ks.length - TOPE[nombre];
+      return sobra > 0 ? Promise.all(ks.slice(0, sobra).map(k => c.delete(k))) : null;
+    })).catch(() => {});
+  }, 3000);
+}
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(PAGINAS).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting()));
@@ -32,8 +45,9 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (/\.(webp|png|jpg|jpeg|svg|webmanifest)$/i.test(u.pathname)) {
-    e.respondWith(caches.open(IMAGENES).then(c => c.match(r).then(m => {
-      const red = fetch(r).then(res => { if (res.ok) c.put(r, res.clone()); return res; }).catch(() => m);
+    const nombre = u.pathname.includes('/anim/') ? ANIMS : IMAGENES;
+    e.respondWith(caches.open(nombre).then(c => c.match(r).then(m => {
+      const red = fetch(r).then(res => { if (res.ok) { c.put(r, res.clone()).then(() => recortar(nombre)).catch(() => {}); } return res; }).catch(() => m);
       return m || red;
     })));
   }
