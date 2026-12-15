@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 <div class="htabs" id="htabs"><button data-t="tropas">🎒 Mis tropas</button><button data-t="acad">🏛️ Academia</button><button data-t="reco">🏟️ Arena</button><button data-t="torneo">🏆 Torneo</button><!-- 🎯 Por función: oculta (10/12/2026) hasta revisar los criterios --></div>
 <div class="pane" id="tropas"></div><div class="pane" id="rutina" hidden></div><div class="pane" id="misiones" hidden></div><div class="pane" id="plan" hidden></div><div class="pane" id="tienda" hidden></div><div class="pane" id="func" hidden></div>
 <div class="pane" id="arena" hidden></div><div class="pane" id="torneo" hidden></div><div class="pane" id="acadp" hidden><div class="box" id="acad"></div></div>
-<datalist id="ulist"></datalist></div><style>.treg{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.5}.treg li{margin:4px 0}.trg{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-right:4px;border:1px solid #3a3322;background:#1d1d20;color:#e6dfcf}.trg-ok{border-color:#2f7a45;color:#8fe0a8}.trg-prov{border-color:#b8902c;color:#f0c75a}.trg-pend{border-color:#a8452f;color:#f08a7a}.trg-est{border-color:#4a6a8a;color:#9cc4ea}.texp{margin:8px 0 10px;padding-left:18px;font-size:13.5px;line-height:1.5}.uc .tq{color:#e0b43a}.uc .thab{margin-top:4px;font-size:11px;color:#a99f88;line-height:1.3}.tdos{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}.tdos div{flex:1;min-width:220px;border:1px solid #3a3322;background:rgba(0,0,0,.25);padding:8px 10px;font-size:13px;line-height:1.45}.tdos b{display:block;color:#e0b43a;font:700 14px Cinzel,serif;margin-bottom:2px}.tdos span b{display:inline;font:inherit;font-weight:700}</style>
+<datalist id="ulist"></datalist></div><style>.treg{margin:6px 0;padding-left:18px;font-size:13.5px;line-height:1.5}.treg li{margin:4px 0}.trg{display:inline-block;font-size:11px;font-weight:700;border-radius:10px;padding:1px 8px;margin-right:4px;border:1px solid #3a3322;background:#1d1d20;color:#e6dfcf}.trg-ok{border-color:#2f7a45;color:#8fe0a8}.trg-prov{border-color:#b8902c;color:#f0c75a}.trg-pend{border-color:#a8452f;color:#f08a7a}.trg-est{border-color:#4a6a8a;color:#9cc4ea}.texp{margin:8px 0 10px;padding-left:18px;font-size:13.5px;line-height:1.5}.uc .tq{color:#e0b43a}.uc .thab{margin-top:4px;font-size:11px;color:#a99f88;line-height:1.3}.tdos{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}.tdos div{flex:1;min-width:220px;border:1px solid #3a3322;background:rgba(0,0,0,.25);padding:8px 10px;font-size:13px;line-height:1.45}.tdos b{display:block;color:#e0b43a;font:700 14px Cinzel,serif;margin-bottom:2px}.tdos span b{display:inline;font:inherit;font-weight:700}.tsem{margin:10px 0 0}.tsem .row label{margin-right:12px}.tgr{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}.tgr>div{flex:1;min-width:220px;border:1px solid #3a3322;background:rgba(0,0,0,.25);padding:8px 10px}.tgr b{display:block;color:#e0b43a;margin-bottom:4px}.tgr label{display:block;font-size:13.5px;margin:3px 0}.tch{display:inline-block;border:1px solid #6b5318;border-radius:12px;padding:2px 8px;margin:2px;font-size:12.5px;background:#1d1d20}.tch button{background:none;border:0;color:#f08a7a;cursor:pointer;padding:0 2px}.tbt{background:#1d1d20;border:1px solid #6b5318;color:#e6dfcf;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:12.5px}.tsl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tsl>span{border:1px solid #3a3322;padding:3px 7px;font-size:12.5px;background:rgba(0,0,0,.25)}.tsl i{font-style:normal}.tsl .tno{opacity:.55}.tsl .tmia{border-color:#b8902c}.tdet{margin:6px 0}.tdet summary{cursor:pointer;font-size:13.5px}.tav{margin:6px 0}.tof{border:1px dashed #b8902c;padding:8px 10px;margin-top:10px}</style>
 <script id="torneo-core">
 // ===== 🏆 Optimizador de Torneos NECROS v1.0 — núcleo (sin DOM: lo usan la página, el Worker y las pruebas) =====
 // Todas las reglas de Torneo viven aquí y son independientes de Arena.
@@ -523,6 +523,81 @@ function TorneoMotor() {
   }
   return { resolver, optimizar, validar, clave, maxCantidad };
 }
+
+// ===== Restricciones semanales (v1.1) — catálogo y reglas, sin DOM =====
+// Estados: 'confirmada' (comprobada en el juego o dato del Códice), 'probable' (muy posible; se excluye si está activa la
+// exclusión preventiva), 'sin_verificar' (solo se muestra; nunca excluye sola). Las etiquetas ⭐ de Arena NO se usan aquí.
+TORNEO.catalogo = {
+  categorias: [   // salen de datos del Códice: pertenecer es un hecho, por eso son 'confirmada'
+    { id: 'asedio', nombre: 'Máquinas de asedio', campo: 'sg', valores: ['Siege'] },
+    { id: 'infanteria', nombre: 'Infantería', campo: 'sg', valores: ['Infantry'] },
+    { id: 'arqueros', nombre: 'Arqueros', campo: 'sg', valores: ['Archery'] },
+    { id: 'caballeria', nombre: 'Caballería', campo: 'sg', valores: ['Cavalry'] },
+    { id: 'especiales', nombre: 'Especiales', campo: 'sg', valores: ['Specials'] },
+    { id: 'dragones', nombre: 'Dragones', campo: 'g', valores: ['Drag'] },
+    { id: 'draggies', nombre: 'Draggies', campo: 'g', valores: ['Dgy'] },
+    { id: 'jinetes', nombre: 'Jinetes de dragón', campo: 'g', valores: ['Jin'] },
+    { id: 'voladoras', nombre: 'Voladoras', campo: 'fl', valores: [1] },
+    { id: 'cuerpo', nombre: 'Cuerpo a cuerpo', campo: 'g', valores: ['CC'] },
+    { id: 'distancia', nombre: 'A distancia', campo: 'g', valores: ['Dist'] }
+  ],
+  habilidades: [  // salen del texto de la habilidad: se clasifican por grado de confirmación
+    { id: 'rayo', nombre: 'Hechizos de rayo',
+      confirmadas: [2013],   // Dragón dinastía (comprobado en el juego, 15/12/2026)
+      probable: { texto: '(electr|relámpag|trueno|\\brayos?\\b)', motivo: 'rayos o electricidad en su habilidad', limite: true, motivoLimite: 'rayos solo en su ataque límite' },
+      // se evalúa primero y se quita del texto, para que «rayo láser» o «rayos curativos» no cuenten como rayo
+      sin_verificar: { texto: '((rayos? )?láser|rayos? (de|del) (fuego|lava|hielo|agua|vapor|plantas|luz|rubí)|rayos? (infernal|congelante|cristalizador|verde|curativ\\w*|cura|necro))', motivo: 'láser o rayo de otro elemento (sin verificar)' } }
+  ]
+};
+TORNEO.semanaInicial = { v: 1, cats: ['asedio'], habs: ['rayo'], preventiva: true, excluir: [], permitir: [], desde: '', hasta: '', version: 0, por: 'configuración inicial', actualizado: '' };
+TORNEO.reglas.push(['ok', 'Las restricciones semanales se suman a las prohibiciones permanentes; las permanentes no se pueden quitar.']);
+TORNEO.reglas.push(['prov', 'Las restricciones semanales no cambian el cálculo de tu liga (no hay evidencia de que lo hagan).']);
+/** Limpia una configuración semanal (de la hoja o del jugador). Nunca lanza error: devuelve {cfg, errores}. */
+function normalizarSemana(x, cat) {
+  cat = cat || TORNEO.catalogo; const errores = [];
+  if (typeof x === 'string') { try { x = JSON.parse(x); } catch (e) { errores.push('configuración ilegible'); x = null; } }
+  if (!x || typeof x !== 'object' || Array.isArray(x) || x.invalida) { if (x && x.invalida) errores.push('configuración ilegible'); return { cfg: null, errores: errores.length ? errores : ['sin configuración'] }; }
+  const conocidas = (lista, validos, que) => { const out = []; (Array.isArray(lista) ? lista : []).forEach(id => { id = String(id); if (validos.indexOf(id) < 0) errores.push(que + ' desconocida: ' + id); else if (out.indexOf(id) < 0) out.push(id); }); return out; };
+  const nums = (lista, que) => { const out = []; (Array.isArray(lista) ? lista : []).forEach(n => { const k = Number(n); if (!(Number.isInteger(k) && k > 0)) errores.push(que + ' con ID inválido: ' + n); else if (out.indexOf(k) < 0) out.push(k); }); return out; };
+  const fecha = f => { f = String(f || ''); if (f && !/^\d{4}-\d{2}-\d{2}$/.test(f)) { errores.push('fecha inválida: ' + f); return ''; } return f; };
+  const cfg = { v: 1, cats: conocidas(x.cats, cat.categorias.map(c => c.id), 'categoría'), habs: conocidas(x.habs, cat.habilidades.map(h => h.id), 'habilidad'),
+    preventiva: x.preventiva !== false, excluir: nums(x.excluir, 'exclusión'), permitir: nums(x.permitir, 'excepción'),
+    desde: fecha(x.desde), hasta: fecha(x.hasta), version: Number(x.version) || 0, por: String(x.por || '').slice(0, 40), actualizado: String(x.actualizado || '').slice(0, 30) };
+  const choque = cfg.permitir.filter(n => cfg.excluir.indexOf(n) >= 0);
+  if (choque.length) { errores.push('IDs a la vez excluidos y permitidos (se excluyen): ' + choque.join(', ')); cfg.permitir = cfg.permitir.filter(n => choque.indexOf(n) < 0); }
+  if (cfg.desde && cfg.hasta && cfg.hasta < cfg.desde) errores.push('la fecha de fin es anterior a la de inicio');
+  return { cfg, errores };
+}
+/** 'vigente' | 'vencida' | 'futura' | 'sin_fechas' (hoy = 'AAAA-MM-DD' de Lima). */
+function vigenciaSemana(cfg, hoy) { if (!cfg || (!cfg.desde && !cfg.hasta)) return 'sin_fechas'; if (cfg.hasta && hoy > cfg.hasta) return 'vencida'; if (cfg.desde && hoy < cfg.desde) return 'futura'; return 'vigente'; }
+const textoPrincipal = t => { t = String(t || ''); const i = t.search(/ataque límite/i); return i < 0 ? t : t.slice(0, i); };
+const textoLimite = t => { t = String(t || ''); const i = t.search(/ataque límite/i); return i < 0 ? '' : t.slice(i); };
+/** Estado de una tropa ante una habilidad del catálogo: {estado, motivo} o null si no la tiene. */
+function estadoHabilidad(h, u, texto) {
+  if ((h.confirmadas || []).indexOf(+u.id) >= 0) return { estado: 'confirmada', motivo: 'comprobado en el juego' };
+  const p = h.probable, sv = h.sin_verificar, quita = t => sv ? t.replace(new RegExp(sv.texto, 'gi'), ' ') : t;
+  const tp = quita(textoPrincipal(texto)), tl = quita(textoLimite(texto));
+  if (p && new RegExp(p.texto, 'i').test(tp)) return { estado: 'probable', motivo: p.motivo };
+  if (p && p.limite && new RegExp(p.texto, 'i').test(tl)) return { estado: 'probable', motivo: p.motivoLimite };
+  if (sv && new RegExp(sv.texto, 'i').test(texto || '')) return { estado: 'sin_verificar', motivo: sv.motivo };
+  return null;
+}
+/** Todos los motivos por los que una tropa estaría fuera del Torneo esta semana. aplica = la deja fuera.
+ *  Una tropa puede tener varios motivos; el motor la quita una sola vez. */
+function motivosTropa(u, texto, cfg, cat) {
+  cat = cat || TORNEO.catalogo; const M = [];
+  if (torneoProhibida(u)) M.push({ tipo: 'perm', id: 'perm', nombre: 'Prohibida siempre en Torneo', estado: 'confirmada', motivo: 'prohibición permanente', aplica: true });
+  if (cfg) {
+    cat.categorias.forEach(c => { if (cfg.cats.indexOf(c.id) < 0) return; const val = c.campo === 'fl' ? (u.fl ? 1 : 0) : u[c.campo]; if (c.valores.indexOf(val) >= 0) M.push({ tipo: 'cat', id: c.id, nombre: c.nombre, estado: 'confirmada', motivo: 'categoría del Códice', aplica: true }); });
+    cat.habilidades.forEach(h => { if (cfg.habs.indexOf(h.id) < 0) return; const e = estadoHabilidad(h, u, texto); if (e) M.push({ tipo: 'hab', id: h.id, nombre: h.nombre, estado: e.estado, motivo: e.motivo, aplica: e.estado === 'confirmada' || (e.estado === 'probable' && cfg.preventiva) }); });
+    if (cfg.excluir.indexOf(+u.id) >= 0) M.push({ tipo: 'man', id: 'excluir', nombre: 'Exclusión manual', estado: 'confirmada', motivo: 'la agregaste a mano', aplica: true });
+    if (cfg.permitir.indexOf(+u.id) >= 0) M.forEach(m => { if (m.tipo !== 'perm' && m.tipo !== 'man') { m.aplica = false; m.permitida = true; } });
+  }
+  return M;
+}
+const fueraDelTorneo = M => M.some(m => m.aplica);
+/** Revisión independiente: ningún equipo puede llevar una tropa que esté fuera. */
+function validarRestricciones(team, fuera) { return team.filter(x => fuera.has(x.id)).map(x => 'lleva una tropa que no participa: ' + x.id); }
 </script><script>
 // Velocidad de ataque (espera entre golpes) de cada tropa, del Códice. Sirve para el poder que muestra la Arena.
 // Velocidad de movimiento de cada tropa, del Códice.
@@ -946,29 +1021,120 @@ function statsTorneo(u) {
   const x = acStats(u, k); return { a: x.a, l: x.l, mej: x.a !== u.a || x.l !== u.l };
 }
 function torneoDatos() {
-  const items = [], prohib = [], sinDatos = [], poderes = [];
+  const items = [], prohib = [], sinDatos = [], poderes = [], A = tsemActiva(), fuera = new Set();
   INV.forEach((n, id) => {
     const u = UB.get(id); if (!u) { sinDatos.push({ id, n, nom: 'Tropa ' + id }); return; }
     const ef = statsTorneo(u), w = poderTorneo(u, ef);
     if (!Number.isFinite(w)) { sinDatos.push({ id, n, nom: u.n }); return; }
     for (let i = 0; i < n; i++) poderes.push(w);   // la liga se calcula con todo el inventario, prohibidas incluidas
-    if (torneoProhibida(u)) { prohib.push({ u, n }); return; }
+    const M = tsemMotivos(u, A.cfg);
+    if (fueraDelTorneo(M)) { prohib.push({ u, n, M: M.filter(m => m.aplica) }); fuera.add(id); return; }
     const v = score(u);
     if (!(v >= 0) || !Number.isFinite(v)) { sinDatos.push({ id, n, nom: u.n }); return; }
     items.push({ id, n: TORNEO.maxCopias ? Math.min(n, TORNEO.maxCopias) : n, w, v, b: poderTorneo(u) });
   });
   const p20 = poderTop20(poderes), liga = ligaTorneo(p20);
-  return { items, prohib, sinDatos, p20, liga, copias: poderes.length };
+  return { items, prohib, sinDatos, p20, liga, copias: poderes.length, fuera, sem: A };
 }
 function torneoListo(id, r) {
   if (id !== TRUN) return;                         // resultado de una búsqueda vieja: se ignora
+  // revisión independiente: ningún equipo puede llevar una tropa que no participa (permanente o de esta semana)
+  if (r && r.sols && TRES.info && TRES.info.fuera) r.sols.forEach(s => { s.err = (s.err || []).concat(validarRestricciones(s.team, TRES.info.fuera)); });
   TRES.r = r; const el = $('torres'); if (el && !$('torneo').hidden) el.innerHTML = torneoHTML();
 }
+// ---------- Restricciones semanales (v1.1) ----------
+// Gremio: la publican R5/R4 (Ajustes → torneo_semana); llega con el aviso del gremio y se guarda aquí como «última conocida».
+// Propia: copia editable de cada jugador (P.tsem_propia). Por defecto se usa la del gremio.
+const TSEM_K = 'necros_torneo_semana';
+function tsemGremio() {   // {raw, recibido, cfg, errores, inicial}
+  let c = null; try { c = JSON.parse(localStorage.getItem(TSEM_K) || 'null'); } catch (e) { c = null; }
+  const raw = c ? c.cfg : null;
+  if (raw === null || raw === undefined) { const n = normalizarSemana(TORNEO.semanaInicial); return { raw: null, recibido: c ? c.recibido : 0, cfg: n.cfg, errores: [], inicial: true }; }
+  const n = normalizarSemana(raw);
+  if (!n.cfg) { const i = normalizarSemana(TORNEO.semanaInicial); return { raw, recibido: c.recibido, cfg: i.cfg, errores: n.errores.concat(['se usa la configuración inicial']), inicial: true, rota: true }; }
+  return { raw, recibido: c.recibido, cfg: n.cfg, errores: n.errores, inicial: false };
+}
+function tsemGuardarGremio(raw) { try { localStorage.setItem(TSEM_K, JSON.stringify({ cfg: raw === undefined ? null : raw, recibido: Date.now() })); } catch (e) {} }
+function tsemActiva() {   // configuración que usa el optimizador ahora
+  const G = tsemGremio();
+  if (P.tsem_modo === 'propia') { const n = normalizarSemana(P.tsem_propia || G.cfg); return { modo: 'propia', cfg: n.cfg || G.cfg, errores: n.errores, G }; }
+  return { modo: 'gremio', cfg: G.cfg, errores: G.errores, G };
+}
+const esOficialLocal = () => { try { const o = JSON.parse(sessionStorage.getItem('necros_of') || 'null'), s = window.necrosSesion && necrosSesion(); return !!(o && o.of && s && o.u === s.usuario); } catch (e) { return false; } };
+const TEST = { confirmada: ['trg-ok', '✅ Confirmada'], probable: ['trg-prov', '⏳ Probable'], sin_verificar: ['trg-pend', '❓ Sin verificar'] };
+function tsemMotivos(u, cfg) { return motivosTropa(u, (typeof AB !== 'undefined' && AB[u.id]) || '', cfg); }
+function tsemEditar(fn) {   // cambia la configuración propia (si estaba en «gremio», primero la copia)
+  const A = tsemActiva(); const c = JSON.parse(JSON.stringify(A.cfg)); fn(c);
+  P.tsem_modo = 'propia'; P.tsem_propia = c; saveP(); drawTorneo();
+}
+function tsemHTML() {
+  const A = tsemActiva(), c = A.cfg, G = A.G, hoy = limaHoy(), vig = vigenciaSemana(c, hoy), cat = TORNEO.catalogo, ed = A.modo === 'propia';
+  const nom = id => { const u = UB.get(+id); return u ? esc(u.n) : 'Tropa ' + id; };
+  // tropas del Códice afectadas por cada restricción (todas, no solo las tuyas)
+  const afect = (tipo, id) => U.map(u => ({ u, m: tsemMotivos(u, c).find(m => m.tipo === tipo && m.id === id) })).filter(x => x.m);
+  const lista = (L) => L.length ? `<div class="tsl">${L.map(x => `<span class="${x.m.aplica ? '' : 'tno'}${INV.get(x.u.id) ? ' tmia' : ''}" title="${esc(x.m.motivo)}${x.m.permitida ? ' · excepción manual' : ''}">${esc(x.u.n)} <i class="trg ${TEST[x.m.estado][0]}">${TEST[x.m.estado][1]}</i>${x.m.aplica ? '' : x.m.permitida ? ' (permitida)' : ' (no se excluye)'}</span>`).join('')}</div>` : '<p class="mut">Ninguna tropa.</p>';
+  const chip = (k, txt, quitar) => `<span class="tch">${txt}${quitar && ed ? ` <button type="button" data-tsx="${k}" title="Quitar">✕</button>` : ''}</span>`;
+  const activas = c.cats.map(id => chip('cat:' + id, '📦 ' + esc((cat.categorias.find(x => x.id === id) || {}).nombre || id), 1))
+    .concat(c.habs.map(id => chip('hab:' + id, '✨ ' + esc((cat.habilidades.find(x => x.id === id) || {}).nombre || id), 1)))
+    .concat(c.excluir.map(id => chip('exc:' + id, '🚫 ' + nom(id), 1))).concat(c.permitir.map(id => chip('per:' + id, '✅ ' + nom(id) + ' (excepción)', 1)));
+  const avisos = [];
+  if (vig === 'vencida') avisos.push(`⚠️ <b>Esta configuración venció el ${esc(c.hasta)}.</b> Se sigue aplicando hasta que ${ed ? 'la cambies' : 'un oficial publique la nueva'}.`);
+  if (vig === 'futura') avisos.push(`ℹ️ Esta configuración empieza el ${esc(c.desde)}.`);
+  if (A.errores.length) avisos.push('⚠️ Configuración con problemas: ' + A.errores.map(esc).join('; ') + '.');
+  if (!ed) { if (G.inicial && !G.rota) avisos.push('ℹ️ El gremio todavía no publicó restricciones: se usa la configuración inicial (asedio y hechizos de rayo, con exclusión preventiva).'); if (!navigator.onLine && G.recibido) avisos.push(`📴 Sin conexión: se usa la última configuración conocida (recibida el ${new Date(G.recibido).toLocaleString('es-PE')}).`); }
+  const of = esOficialLocal();
+  return `<details class="plg tsem" data-k="tsem"${PLG.tsem !== false ? ' open' : ''}><summary><b>🚫 Restricciones semanales</b> <span class="mut">· ${ed ? 'personalizadas' : 'del gremio'}${c.version ? ' · v' + c.version : ''}</span> <span class="plgf">▾</span></summary>
+  <div class="row"><label><input type="radio" name="tsm" data-tsm="gremio"${ed ? '' : ' checked'}> Usar las del gremio</label><label><input type="radio" name="tsm" data-tsm="propia"${ed ? ' checked' : ''}> Personalizar</label></div>
+  <p class="mut">${ed ? 'Estás usando tu propia configuración. ' : ''}Del gremio: ${G.inicial ? 'configuración inicial' : `v${G.cfg.version} · ${esc(G.cfg.por || '¿?')} · ${G.cfg.actualizado ? new Date(G.cfg.actualizado).toLocaleString('es-PE') : '¿?'}`} · vigencia: ${c.desde || '¿?'} → ${c.hasta || '¿?'}.</p>
+  ${avisos.map(a => `<div class="warn tav">${a}</div>`).join('')}
+  <p><b>Activas:</b> ${activas.length ? activas.join(' ') : '<span class="mut">ninguna</span>'} ${ed && activas.length ? '<button type="button" class="tbt" data-tsclear="1">Limpiar todas</button>' : ''}</p>
+  <p class="mut">🔒 Siempre fuera (permanentes, no se pueden quitar): ${TORNEO.prohibidosId.map(nom).join(', ')}, Rey Navidad.</p>
+  <div class="tgr"><div><b>📦 Categorías</b>${cat.categorias.map(x => `<label><input type="checkbox" data-tsc="${x.id}"${c.cats.indexOf(x.id) >= 0 ? ' checked' : ''}${ed ? '' : ' disabled'}> ${esc(x.nombre)}</label>`).join('')}</div>
+  <div><b>✨ Hechizos y habilidades</b>${cat.habilidades.map(x => `<label><input type="checkbox" data-tsh="${x.id}"${c.habs.indexOf(x.id) >= 0 ? ' checked' : ''}${ed ? '' : ' disabled'}> ${esc(x.nombre)}</label>`).join('')}
+  <label title="Deja fuera también las tropas que «probablemente» tienen la habilidad prohibida"><input type="checkbox" data-tsp="1"${c.preventiva ? ' checked' : ''}${ed ? '' : ' disabled'}> Exclusión preventiva de las «probables»</label></div></div>
+  ${ed ? `<div class="row"><input id="tsq" placeholder="Buscar una tropa del Códice para excluirla o permitirla…" style="flex:1;min-width:220px" autocomplete="off"></div><div id="tsqr"></div>` : '<p class="mut">Para cambiar algo, elige «Personalizar» (copia las del gremio).</p>'}
+  ${c.cats.map(id => `<details class="tdet"><summary>Tropas en «${esc((cat.categorias.find(x => x.id === id) || {}).nombre)}»</summary>${lista(afect('cat', id))}</details>`).join('')}
+  ${c.habs.map(id => `<details class="tdet"><summary>Tropas con «${esc((cat.habilidades.find(x => x.id === id) || {}).nombre)}»</summary>${lista(afect('hab', id))}<p class="mut">⏳ Probable: se excluye solo con la exclusión preventiva. ❓ Sin verificar: se muestra, pero no se excluye. Corrige casos sueltos con la búsqueda (excluir o permitir).</p></details>`).join('')}
+  ${of ? `<div class="tof"><b>🛡️ Oficiales: publicar para todo el gremio</b><div class="row"><label>Desde <input type="date" id="tsd" value="${esc(c.desde)}"></label><label>Hasta <input type="date" id="tsh2" value="${esc(c.hasta)}"></label><button type="button" class="tbt" data-tspub="1">Publicar esta configuración</button></div><p class="mut">Se publica lo que ves arriba${ed ? ' (tu configuración personalizada)' : ''}. El servidor comprueba que seas R5 o R4 y lo anota en el registro.</p><div id="tspubr"></div></div>` : ''}
+  </details>`;
+}
+function tsemBuscar() {
+  const q = nrm(($('tsq') || {}).value || '').trim(), el = $('tsqr'); if (!el) return;
+  if (q.length < 2) { el.innerHTML = ''; return; }
+  const c = tsemActiva().cfg, L = U.filter(u => nrm(u.n).indexOf(q) >= 0).slice(0, 8);
+  el.innerHTML = `<div class="tsl">${L.map(u => { const M = tsemMotivos(u, c), perm = M.some(m => m.tipo === 'perm'), f = fueraDelTorneo(M);
+    return `<span>${esc(u.n)} <small class="mut">#${u.id}</small>${perm ? ' <i class="trg trg-ok">🔒 permanente</i>' : `${f ? ' <i class="trg trg-pend">fuera</i>' : ''} ${c.excluir.indexOf(u.id) >= 0 ? '' : `<button type="button" class="tbt" data-tsadd="exc:${u.id}">Excluir</button>`}${f && c.permitir.indexOf(u.id) < 0 && c.excluir.indexOf(u.id) < 0 ? ` <button type="button" class="tbt" data-tsadd="per:${u.id}">Permitir</button>` : ''}`}</span>`; }).join('') || '<span class="mut">No hay tropas con ese nombre.</span>'}</div>`;
+}
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.closest || !t.closest('#torneo')) return;
+  if (t.dataset.tsm) { if (t.dataset.tsm === 'propia' && P.tsem_modo !== 'propia') { P.tsem_propia = JSON.parse(JSON.stringify(tsemActiva().cfg)); } P.tsem_modo = t.dataset.tsm; saveP(); drawTorneo(); return; }
+  if (t.dataset.tsc) tsemEditar(c => { c.cats = c.cats.filter(x => x !== t.dataset.tsc); if (t.checked) c.cats.push(t.dataset.tsc); });
+  else if (t.dataset.tsh) tsemEditar(c => { c.habs = c.habs.filter(x => x !== t.dataset.tsh); if (t.checked) c.habs.push(t.dataset.tsh); });
+  else if (t.dataset.tsp) tsemEditar(c => { c.preventiva = t.checked; });
+});
+document.addEventListener('input', e => { if (e.target.id === 'tsq') tsemBuscar(); });
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('#torneo [data-tsx],#torneo [data-tsadd],#torneo [data-tsclear],#torneo [data-tspub]'); if (!b) return;
+  if (b.dataset.tsx) { const [k, v] = b.dataset.tsx.split(':'); tsemEditar(c => { if (k === 'cat') c.cats = c.cats.filter(x => x !== v); if (k === 'hab') c.habs = c.habs.filter(x => x !== v); if (k === 'exc') c.excluir = c.excluir.filter(x => x !== +v); if (k === 'per') c.permitir = c.permitir.filter(x => x !== +v); }); }
+  else if (b.dataset.tsadd) { const [k, v] = b.dataset.tsadd.split(':'), id = +v; tsemEditar(c => { c.excluir = c.excluir.filter(x => x !== id); c.permitir = c.permitir.filter(x => x !== id); (k === 'exc' ? c.excluir : c.permitir).push(id); }); }
+  else if (b.dataset.tsclear) tsemEditar(c => { c.cats = []; c.habs = []; c.excluir = []; c.permitir = []; });
+  else if (b.dataset.tspub) {
+    const s = window.necrosSesion && necrosSesion(), api = (window.API_URL || '').trim(), out = $('tspubr'); if (!s || !api) return;
+    const c = JSON.parse(JSON.stringify(tsemActiva().cfg)); c.desde = ($('tsd') || {}).value || ''; c.hasta = ($('tsh2') || {}).value || '';
+    if (c.desde && c.hasta && c.hasta < c.desde) { out.innerHTML = '<div class="warn">La fecha de fin es anterior a la de inicio.</div>'; return; }
+    b.disabled = true; out.textContent = 'Publicando…';
+    fetch(api, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ tipo: 'admin', accion: 'torneo_semana', t: s.token, cfg: c }) })
+      .then(r => r.json()).then(d => { b.disabled = false; if (!d || !d.ok) { out.innerHTML = `<div class="warn">${esc((d && d.error) || 'No se pudo publicar.')}</div>`; return; }
+        tsemGuardarGremio(d.torneo); P.tsem_modo = 'gremio'; saveP(); drawTorneo(); })
+      .catch(() => { b.disabled = false; out.innerHTML = '<div class="warn">Sin conexión: no se publicó.</div>'; });
+  }
+});
+document.addEventListener('necros-torneo', () => { if ($('torneo') && !$('torneo').hidden) drawTorneo(); });
 function drawTorneo() {
   const D = torneoDatos(), L = D.liga, op = (P.tliga === 'anterior' && L > 1) ? 'anterior' : 'actual';
   const jugar = op === 'anterior' ? L - 1 : L, tope = op === 'anterior' ? topeLiga(L - 1) : null;
   const mn = Math.max(0, Math.min(TORNEO.maxTropas, parseInt(P.tmin, 10) || 0));
-  const sig = JSON.stringify([D.items, tope, mn]);
+  const sig = JSON.stringify([D.items, tope, mn, D.sem.cfg]);
   const cnt = k => TORNEO.reglas.filter(r => r[0] === k).length;
   $('torneo').innerHTML = `<div class="box"><h3>🏆 Optimizador de Torneos</h3>
   <p>Arma los mejores equipos de <b>hasta ${TORNEO.maxTropas} tropas</b> para el Torneo con tus tropas de <b>🎒 Mis tropas</b>, buscando la mayor ⭐ (la misma de Arena, con tus ajustes). Tu <b>🏛️ Academia</b> cuenta en el poder, la ⭐ y tu liga. Las reglas del Torneo son propias: no se mezclan con las de Arena.</p>
@@ -976,7 +1142,8 @@ function drawTorneo() {
   ${D.copias ? '' : '<div class="warn">Todavía no marcaste tropas: agrégalas en la pestaña 🎒 Mis tropas.</div>'}
   <div class="row"><label>Jugar en <select data-p="tliga"><option value="actual"${op === 'actual' ? ' selected' : ''}>Liga ${L} (tu liga, sin límite de poder)</option>${L > 1 ? `<option value="anterior"${op === 'anterior' ? ' selected' : ''}>Liga ${L - 1} (menos de ${fmt(topeLiga(L - 1))} de poder)</option>` : ''}</select></label>
   <label title="Opcional: obliga a que el equipo tenga al menos estas tropas">Mínimo de tropas <select data-p="tmin"><option value=""${mn ? '' : ' selected'}>Sin mínimo</option>${Array.from({ length: TORNEO.maxTropas }, (_, i) => i + 1).map(n => `<option value="${n}"${n === mn ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
-  ${D.prohib.length ? `<p class="mut">🚫 No se usan (prohibidas en Torneo): ${D.prohib.map(x => esc(x.u.n) + (x.n > 1 ? ' ×' + x.n : '')).join(', ')}.</p>` : ''}
+  ${tsemHTML()}
+  ${D.prohib.length ? `<details class="tdet"><summary>🚫 <b>${D.prohib.length}</b> de tus tropas no participan esta semana</summary><div class="tsl">${D.prohib.map(x => `<span>${esc(x.u.n)}${x.n > 1 ? ' ×' + x.n : ''} — ${x.M.map(m => `${esc(m.nombre)} <i class="trg ${TEST[m.estado][0]}">${TEST[m.estado][1]}</i>`).join(' · ')}</span>`).join('')}</div></details>` : ''}
   ${D.sinDatos.length ? `<p class="mut">⚠️ Sin estadísticas suficientes (no se pueden usar): ${D.sinDatos.map(x => esc(x.nom)).join(', ')}.</p>` : ''}
   <div class="tdos"><div><b>🧮 Búsqueda matemática</b><span>Exacta: revisa todas las combinaciones posibles con las reglas cargadas (salvo que un equipo diga «aproximada»).</span></div>
   <div><b>📜 Reglas del juego</b><span>${cnt('ok')} confirmadas · <b class="trg-prov">${cnt('prov')} provisionales</b> · <b class="trg-pend">${cnt('pend')} sin confirmar</b>. Si alguna cambia en el juego, el resultado puede cambiar.</span></div></div>
@@ -984,7 +1151,7 @@ function drawTorneo() {
   <details class="plg" data-k="treg"${PLG.treg ? ' open' : ''}><summary><b>📋 Reglas que usa el optimizador</b> <span class="mut">· confirmadas y provisionales</span> <span class="plgf">▾</span></summary><div class="box">
   <ul class="treg">${TORNEO.reglas.map(r => `<li><span class="trg trg-${r[0]}">${{ ok: '✅ Confirmada', prov: '⏳ Provisional', pend: '❓ Sin confirmar', est: '📐 Estimación' }[r[0]]}</span> ${esc(r[1])}</li>`).join('')}</ul>
   <p class="mut">«Exacta» se refiere a la búsqueda: con estas reglas no existe un equipo con más ⭐. Que las reglas sean las del juego es otra cosa: las provisionales y sin confirmar todavía hay que comprobarlas.</p></div></details>`;
-  TRES.info = { tope, jugar, L, mn, items: D.items };
+  TRES.info = { tope, jugar, L, mn, items: D.items, fuera: D.fuera };
   if (TRES.sig === sig && TRES.r) { $('torres').innerHTML = torneoHTML(); return; }
   TRES.sig = sig; TRES.r = null; const id = ++TRUN;
   if (!D.items.length) { TRES.r = { sols: [] }; $('torres').innerHTML = torneoHTML(); return; }
@@ -1005,7 +1172,7 @@ function torneoHTML() {
   const r = TRES.r, I = TRES.info; if (!r) return '';
   if (r.error) return `<div class="box"><div class="warn">No se pudo calcular: ${esc(r.error)}</div></div>`;
   if (r.infactible) return `<div class="box"><div class="warn">No hay ningún equipo de <b>al menos ${I.mn} tropas</b>${I.tope ? ` por debajo de ${fmt(I.tope)} de poder` : ''} con tus tropas permitidas: como mucho ${r.maxPosible === 1 ? 'cabe 1 tropa' : `caben ${r.maxPosible} tropas`}. Baja el mínimo o agrega tropas.</div></div>`;
-  if (!r.sols || !r.sols.length) return `<div class="box"><div class="warn">No hay ningún equipo posible${I.tope ? ` por debajo de ${fmt(I.tope)} de poder` : ''} con tus tropas permitidas.</div></div>`;
+  if (!r.sols || !r.sols.length) return `<div class="box"><div class="warn">No hay ningún equipo posible${I.tope ? ` por debajo de ${fmt(I.tope)} de poder` : ''} con tus tropas permitidas${I.fuera && I.fuera.size ? ' (revisa las restricciones semanales: dejan fuera ' + I.fuera.size + ' de tus tropas)' : ''}.</div></div>`;
   const porId = new Map(I.items.map(x => [x.id, x])), best = r.sols[0];
   const titulo = { mejor: '🥇 Máxima ⭐', cantidad: '👥 Más tropas posibles', distinta: '🔀 Alternativa diferente' };
   return (r.cantidadIgual && best.n < TORNEO.maxTropas ? `<p class="mut" style="text-align:center">👥 El equipo de máxima ⭐ ya usa el máximo de tropas que caben (${best.n}).</p>` : '') + r.sols.map((s, i) => {
@@ -1305,7 +1472,7 @@ function pinta(t){var o=document.getElementById('aviso');if(o)o.remove();if(!t)r
  b.onclick=function(){try{localStorage.setItem('necros_aviso_cerrado',t)}catch(e){}d.remove()};d.appendChild(b);var h=document.querySelector('header.hd');h?h.after(d):document.body.insertBefore(d,document.body.firstChild)}
 function carga(){if(!necrosSesion()){pinta('');return}var k='necros_aviso',c=null;try{c=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}
  if(c&&Date.now()-c.t<300000){pinta(c.v);return}
- fetch(necrosURL(API,'aviso=1')).then(function(r){return r.json()}).then(function(d){var v=(d&&d.ok&&d.aviso)?String(d.aviso).trim():'';try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v}))}catch(e){}pinta(v)}).catch(function(){})}
+ fetch(necrosURL(API,'aviso=1')).then(function(r){return r.json()}).then(function(d){var v=(d&&d.ok&&d.aviso)?String(d.aviso).trim():'';try{if(d&&d.ok&&('torneo' in d)){localStorage.setItem('necros_torneo_semana',JSON.stringify({cfg:d.torneo,recibido:Date.now()}));document.dispatchEvent(new Event('necros-torneo'))}}catch(e){}try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),v:v}))}catch(e){}pinta(v)}).catch(function(){})}
 document.addEventListener('necros-sesion',carga);carga()})();</script><script>(function(){if(window.NECROS_TEMA)return;var T=[["navidad", 12, 1, 12, 31], ["halloween", 10, 1, 10, 31], ["anionuevo", 1, 1, 1, 7]];var ahora=Date.now(),L=new Date(ahora-18e6),y=L.getUTCFullYear(),fin=null,tema='';T.forEach(function(x){var t=Date.UTC(y,x[1]-1,x[2])+18e6;if(t<ahora)t=Date.UTC(y+1,x[1]-1,x[2])+18e6;if(t-ahora<3*864e5&&(!fin||t<fin)){fin=t;tema=x[0]}});if(!fin)return;
 var N={navidad:'🎄 La Navidad llega a la cripta en',halloween:'🎃 Halloween llega a la cripta en',anionuevo:'🎉 El Año Nuevo llega a la cripta en'},d=document.createElement('div');d.id='cuenta';
 var h=document.querySelector('header.hd');h?h.after(d):document.body.insertBefore(d,document.body.firstChild);
