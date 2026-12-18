@@ -51,10 +51,13 @@ function ir(){
   location.href='https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(CID)+'&response_type=code&redirect_uri='+encodeURIComponent(REDIRECT)+'&scope='+encodeURIComponent('identify guilds.members.read')+'&state='+encodeURIComponent(st)+'&prompt=none';
 }
 function post(o){o.disp=devId();o.equipo=equipo;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+// ?volver=pagina.html : después de entrar, regresa a esa página de la cripta (solo páginas propias)
+function destino(){var v='';try{v=sessionStorage.getItem('necros_volver')||''}catch(e){}return /^[a-z0-9_-]+\.html(\?[a-z0-9_=&%.-]*)?$/i.test(v)?v:'./'}
+(function(){var v=new URLSearchParams(location.search).get('volver');if(v&&/^[a-z0-9_-]+\.html(\?[a-z0-9_=&%.-]*)?$/i.test(v)){try{sessionStorage.setItem('necros_volver',v)}catch(e){}}})();
 function dentro(d){
   try{localStorage.setItem('necros_sesion',JSON.stringify({gremio:'NECROS',usuario:d.usuario,token:d.token}))}catch(e){}
   $('fn').hidden=true;$('bEntrar').hidden=true;
-  msg('¡Bienvenido, '+d.usuario+'! Entrando a la cripta…','ok');setTimeout(function(){location.href='./'},1200);
+  msg('¡Bienvenido, '+d.usuario+'! Entrando a la cripta…','ok');setTimeout(function(){var to=destino();try{sessionStorage.removeItem('necros_volver')}catch(e){}location.href=to},1200);
 }
 function respuesta(d){
   if(d&&d.ok)return dentro(d);
@@ -82,6 +85,7 @@ function cargar(callado){
     CID=d.client_id||'';
     if(callado)return;
     if(!d.listo){msg('El ingreso con Discord todavía se está configurando. Vuelve pronto.');return}
+    if(d.usuario&&d.vinculado&&destino()!=='./'){var to=destino();try{sessionStorage.removeItem('necros_volver')}catch(e){}location.replace(to);return}
     $('bEntrar').hidden=false;
     msg(d.usuario?('Ya tienes sesión como '+d.usuario+(d.vinculado?' (unida a Discord: '+d.vinculado+')':'')+'.'):'');
   }).catch(function(){if(!callado)msg('Sin conexión. Inténtalo de nuevo.','er')});
