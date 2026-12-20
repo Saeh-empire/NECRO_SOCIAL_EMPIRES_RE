@@ -371,8 +371,8 @@ const save=()=>{try{localStorage.setItem('codice_leg',JSON.stringify(inv))}catch
 document.addEventListener('necros-perfil',()=>{try{const v=JSON.parse(localStorage.getItem('codice_leg')||'[]');inv=Array.isArray(v)?v.map(String):[]}catch(e){inv=[]} drawInv(); route()});
 const f=n=>Math.round(n).toLocaleString('es');
 // Con quién se mezcla una tropa: la más débil de la pareja necesita un poder mínimo que depende de la más fuerte.
-// Tabla sacada de las listas «Elegir» del juego (Saeh, 04/12/2026) y de todas las mezclas del gremio. Por encima de 25.000 la débil necesita 21.000 fijo, sin porcentaje: el juego aceptó Jinete de dragón extremo del viento 94.080 + Jinete de dragón Bahamut celeste 51.840 (55 %), Dragón épico neón 95.480 + Jinete extremo verde 66.240 y viento + verde (Saeh, 18–19/12/2026). El 79 % de antes salía de una sola mezcla aceptada, nunca de un rechazo. Falta un rechazo para saber si hay otro escalón más arriba.
-const MINP=[[0,0],[346,100],[2000,700],[2600,1000],[4000,1700],[6000,2500],[12400,4000],[12600,5900],[16500,7000],[25000,21000]];
+// Tabla sacada de las listas «Elegir» del juego (Saeh, 04/12/2026) y de todas las mezclas del gremio. Desde 16.500 la débil necesita 7.000, también por encima de 25.000: el juego aceptó Coloso elemental de la luz 32.775 + Dragón Bahamut faraón 16.750 (51 %), Jinete extremo del viento 94.080 + Jinete Bahamut celeste 51.840 (55 %) y otras (Saeh, 18–19/12/2026). El escalón de 21.000 desde 25.000 y el 79 % no se sostuvieron. Falta un rechazo para saber si hay un escalón más arriba.
+const MINP=[[0,0],[346,100],[2000,700],[2600,1000],[4000,1700],[6000,2500],[12400,4000],[12600,5900],[16500,7000]];
 const minPareja=x=>{ let m=0; for(const [t,v] of MINP) if(x>=t) m=v; return m};
 const comp=(a,b)=>Math.min(a,b)>=minPareja(Math.max(a,b));
 // Parejas que el juego rechaza aunque el poder encaje (Dragón dinastía + Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
