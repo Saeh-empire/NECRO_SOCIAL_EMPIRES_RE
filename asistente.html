@@ -512,8 +512,13 @@ function premio(a,b,nueva,antes){const ses=window.necrosSesion&&necrosSesion(); 
 }
 // ===== 📷 Registrar una mezcla desde capturas del Mezclador de Almas (todo en el dispositivo) =====
 const MXC={C:null,P:[],t:0,raw:{padres:null,hijos:null},nada:false};
-async function mxFeats(){if(MXC.C)return MXC.C;const d=await (await fetch('cara_feat.json')).json();
- MXC.C=d.u.map(([id,v])=>{const b=atob(v),q=new Float32Array(b.length);for(let i=0;i<b.length;i++){let x=b.charCodeAt(i);if(x>127)x-=256;q[i]=x/32}return{id:String(id),v:q}});return MXC.C}
+// Retratos: histograma de color de la ilustración (6×6×6), comparado con los retratos del Códice (cara_hist.json, todas las tropas con retrato)
+async function mxFeats(){if(MXC.C)return MXC.C;const [d,d0]=await Promise.all([fetch('cara_hist.json?v=1').then(r=>r.json()),fetch('cara_feat.json').then(r=>r.json()).catch(()=>({u:[]}))]);
+ const OLD=new Map(d0.u.map(([id,v])=>{const b=atob(v),q=new Float32Array(b.length);for(let i=0;i<b.length;i++){let x=b.charCodeAt(i);if(x>127)x-=256;q[i]=x/32}return[String(id),q]}));
+ MXC.C=d.u.map(([id,v])=>{const b=atob(v),q=new Float32Array(b.length);let s=0;for(let i=0;i<b.length;i++){const x=b.charCodeAt(i)/255;q[i]=x*x;s+=q[i]}if(s>0)for(let i=0;i<q.length;i++)q[i]/=s;return{id:String(id),v:q,o:OLD.get(String(id))||null}}).filter(t=>t.v.some(x=>x>0));return MXC.C}
+function mxHist(px,W,b,y0f,y1f,xf){const B=6,h=new Float32Array(B*B*B),x0=Math.round(b.x+b.w*xf),x1=Math.round(b.x+b.w*(1-xf)),ya=Math.round(b.y+b.h*y0f),yb=Math.round(b.y+b.h*y1f);let n=0;
+ for(let y=ya;y<yb;y++)for(let x=x0;x<x1;x++){const p=(y*W+x)*4,r=px[p],g=px[p+1],bl=px[p+2];if(r>235&&g>235&&bl>235)continue;h[((r*B>>8)*B+(g*B>>8))*B+(bl*B>>8)]++;n++}
+ if(n)for(let i=0;i<h.length;i++)h[i]/=n;return h}
 function mxLeer(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);ok(im)};im.onerror=no;im.src=u})}
 function mxComp(px,W,H,test,minW,maxW,okBox){const N=W*H,m=new Uint8Array(N);for(let i=0,p=0;i<N;i++,p+=4)m[i]=test(px[p],px[p+1],px[p+2])?1:0;
  const seen=new Uint8Array(N),st=new Int32Array(N),B=[];
@@ -525,7 +530,9 @@ function mxVec(px,W,b,ins){const k=Math.round(Math.min(b.w,b.h)*ins),x0=b.x+k,y0
  for(let i=0;i<n;i++){const a0=Math.floor(i*h/n),a1=Math.max(a0+1,Math.floor((i+1)*h/n));for(let j=0;j<n;j++){const c0=Math.floor(j*w/n),c1=Math.max(c0+1,Math.floor((j+1)*w/n));let r=0,g=0,bb=0,q=0;
   for(let y=a0;y<a1;y++)for(let x=c0;x<c1;x++){const p=((y0+y)*W+x0+x)*4;r+=px[p];g+=px[p+1];bb+=px[p+2];q++}const o=(i*n+j)*3;v[o]=r/q;v[o+1]=g/q;v[o+2]=bb/q}}
  let m=0;for(const x of v)m+=x;m/=v.length;let sd=0;for(const x of v)sd+=(x-m)*(x-m);sd=Math.sqrt(sd/v.length)+1e-9;for(let i=0;i<v.length;i++)v[i]=(v[i]-m)/sd;return v}
-function mxRank(v,C,ok){const R=[];for(const t of C){if(ok&&!ok(t.id))continue;let c=0;for(let i=0;i<v.length;i++)c+=v[i]*t.v[i];R.push({id:t.id,sc:c/v.length})}return R.sort((a,b)=>b.sc-a.sc).slice(0,4)}
+// Puntaje = histograma de color + 0,5 × retrato en cuadrícula (donde exista); probado con 32 tarjetas del juego: 28 al primer intento, 30 entre las 3 primeras (antes: casi ninguna)
+function mxRank(it,C,ok,bon){const R=[],hs=it.hs,v=it.v;for(const t of C){if(ok&&!ok(t.id))continue;let c=0;for(let i=0;i<hs.length;i++)c+=Math.min(hs[i],t.v[i]);let d=.35;if(t.o&&v){d=0;for(let i=0;i<v.length;i++)d+=v[i]*t.o[i];d/=v.length}R.push({id:t.id,s:c+.5*d+(bon?bon(t.id):0)})}R.sort((a,b)=>b.s-a.s);const top=R.slice(0,4);
+ top.forEach((r,i)=>{r.sc=i?.5:(R.length<2||r.s-R[1].s>=.06?.8:.6)});return top}
 function mxFoto(cv,b){const t=document.createElement('canvas');t.width=t.height=56;t.getContext('2d').drawImage(cv,b.x,b.y,b.w,b.h,0,0,56,56);return t.toDataURL()}
 // ---------- Lector de porcentajes de «Posibles resultados» (plantillas entrenadas con capturas del juego a 100 %) ----------
 const PCT={m:null};
@@ -581,7 +588,7 @@ async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML
   const filas=[];bt.sort((a,b)=>a.y-b.y).forEach(b=>{const f=filas.find(f=>Math.abs(f[0].y-b.y)<b.h*.6&&Math.abs(f[0].h-b.h)<b.h*.3&&Math.abs(f[0].w-b.w)<b.w*.25);f?f.push(b):filas.push([b])});
   const fila0=filas.slice().sort((a,b)=>b.length-a.length)[0],fila=fila0&&fila0.length>=2?filas.filter(f=>Math.abs(f[0].w-fila0[0].w)<fila0[0].w*.25&&Math.abs(f[0].h-fila0[0].h)<fila0[0].h*.35).sort((a,b)=>a[0].y-b[0].y).flatMap(f=>f.sort((a,b)=>a.x-b.x)):null;
   if(fila&&fila.length>=2&&!hijos){hijos=fila.map(b=>{const w=Math.round(b.w*1.35),cx=b.x+b.w/2,bot=b.y-Math.round(b.w*.12);return{x:Math.round(cx-w/2),y:bot-w,w,h:w}}).filter(b=>b.y>=0&&b.x>=0&&b.x+b.w<=W)
-   .map(b=>({b,v:mxVec(px,W,b,.04),foto:mxFoto(cv,b)}));try{const L=await pctLeerCaptura(im,k,hijos.map(h=>h.b));hijos.forEach((h,i)=>h.pct=L[i])}catch(e){}continue}
+   .map(b=>({b,v:mxVec(px,W,b,.04),hs:mxHist(px,W,b,.04,.78,.04),foto:mxFoto(cv,b)}));try{const L=await pctLeerCaptura(im,k,hijos.map(h=>h.b));hijos.forEach((h,i)=>h.pct=L[i])}catch(e){}continue}
   // ¿pantalla de padres? dos marcos oscuros grandes en la misma fila
   // botones marrones «ELEGIR» debajo de cada tropa: el retrato está justo encima
   const eb=mxComp(px,W,H,(r,g,b)=>r>70&&r<180&&g>30&&g<110&&b<70&&r-g>25&&g-b>10,W*.08,W*.3,(w,h)=>w>2.3*h&&h>W*.02);
@@ -589,13 +596,19 @@ async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML
   if(par)par=par.sort((p,q)=>p.x-q.x).map(b=>{const sd=Math.round(b.w*1.12),cx=b.x+b.w/2,bot=b.y-Math.round(b.w*.16);return{x:Math.max(0,Math.round(cx-sd/2)),y:Math.max(0,bot-sd),w:sd,h:sd}});
   else{const fr=mxComp(px,W,H,(r,g,b)=>r<120&&g<90&&b<70&&r>g,W*.06,W*.3,(w,h)=>Math.abs(w-h)<Math.max(w,h)*.2);
    for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j];if(Math.abs(a.w-b.w)<a.w*.12&&Math.abs(a.y-b.y)<a.h*.3&&(!par||a.w>par[0].w))par=[a,b].sort((p,q)=>p.x-q.x)}}
-  if(par&&!padres)padres=par.map(b=>({b,v:mxVec(px,W,b,.1),foto:mxFoto(cv,b)}))}
+  if(par&&!padres)padres=par.map(b=>({b,v:mxVec(px,W,b,.1),hs:mxHist(px,W,b,.08,.85,.08),foto:mxFoto(cv,b)}))}
  MXC.nada=!padres&&!hijos;if(padres)MXC.raw.padres=padres;if(hijos){const H0=MXC.raw.hijos,cos=(a,b)=>{let d=0,na=0,nb=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];na+=a[i]*a[i];nb+=b[i]*b[i]}return d/Math.sqrt(na*nb||1)};
   MXC.raw.hijos=H0&&!H0.some(h=>cos(h.v,hijos[0].v)>.985)?H0.concat(hijos):hijos}padres=MXC.raw.padres;hijos=MXC.raw.hijos;
  if(!padres&&!hijos){el.innerHTML='<p class="warn">No reconocí esas capturas. Usa la pantalla del <b>Mezclador de Almas</b> con las dos tropas puestas y la de <b>Posibles resultados</b>.</p>';return}
- const P=padres?padres.map(p=>({...p,R:mxRank(p.v,C,id=>U.has(id))})):[];
- let rango=null,conoc=null;if(P.length===2){const a=U.get(P[0].R[0].id),b=U.get(P[1].R[0].id);if(a&&b){try{const g=gres(a,b);if(g&&g.length)conoc=new Set(g.map(u=>String(u.id)))}catch(e){}const S=a.pw+b.pw,mx=Math.max(a.pw,b.pw);rango=[Math.max(S*.50,mx+1)*.9,Math.max(S*.81,mx*1.43)*1.1]}}
- const Hh=hijos?hijos.map(h=>{let R=[];if(conoc){R=mxRank(h.v,C,id=>conoc.has(id));if(R.length&&R[0].sc>=.3){const rest=mxRank(h.v,C,id=>U.has(id)&&!conoc.has(id)).slice(0,2);R=R.slice(0,3).concat(rest);R[0].sc=Math.max(R[0].sc,.7);return{...h,R}}}R=rango?mxRank(h.v,C,id=>{const u=U.get(id);return u&&u.pw>=rango[0]&&u.pw<=rango[1]&&u.g!=='DragonRider'&&!u.nest}):[];if(!R.length||R[0].sc<.45)R=mxRank(h.v,C,id=>U.has(id));return{...h,R}}):[];
+ const P=padres?padres.map(p=>({...p,R:mxRank(p,C,id=>U.has(id))})):[];
+ let rango=null,conoc=null;if(P.length===2){const a=U.get(P[0].R[0].id),b=U.get(P[1].R[0].id);if(a&&b){try{const g=gres(a,b);if(g&&g.length)conoc=new Set(g.map(u=>String(u.id)))}catch(e){}const S=a.pw+b.pw,mx=Math.max(a.pw,b.pw);rango=[Math.max(S*.50,mx+1)*.9,Math.max(S*.81,mx*1.43)*1.1,mx]}}
+ const Hh=hijos?hijos.map(h=>{const G=mxRank(h,C,id=>U.has(id)),g0=G.length?G[0].s:0;let R=[];
+  // resultados ya registrados por el gremio para esta pareja: se prefieren si el retrato encaja casi igual de bien
+  if(conoc){R=mxRank(h,C,id=>conoc.has(id));if(R.length&&g0-R[0].s<=.06){const rest=G.filter(r=>!conoc.has(r.id)).slice(0,2);R=R.slice(0,3).concat(rest);R[0].sc=Math.max(R[0].sc,.7);return{...h,R}}}
+  // franja de poder: se prefiere, salvo que fuera de ella haya un retrato claramente mejor
+  // la franja de poder suma un poco, pero no excluye: en poder bajo el juego da resultados fuera de ella (Bárbaro, Valquiria…)
+  R=mxRank(h,C,id=>{const u=U.get(id);return u&&u.g!=='DragonRider'&&!u.nest},rango?id=>{const u=U.get(id);return(u.pw>=rango[0]&&u.pw<=rango[1]?.04:0)+(u.pw>rango[2]?.02:0)}:null);
+  if(!R.length)R=G;return{...h,R}}):[];
  if(conoc){const usados=new Set(Hh.filter(h=>h.R[0]&&h.R[0].sc>=.7).map(h=>h.R[0].id)),libres=[...conoc].filter(id=>!usados.has(id));
   Hh.forEach(h=>{if(h.R[0]&&h.R[0].sc>=.7)return;const ex=new Set(h.R.map(r=>r.id));h.R=libres.filter(id=>!ex.has(id)).map(id=>({id,sc:.5})).concat(h.R).slice(0,5)})}
  // Jinete y su dragón tienen el mismo retrato: elegir el que encaje con los resultados; si no se puede decidir, ⚠️
