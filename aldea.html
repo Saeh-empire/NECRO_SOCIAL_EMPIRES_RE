@@ -415,7 +415,7 @@ function aviso(t){const e=$('alsel');e.innerHTML='<b>'+esc(t)+'</b>';setTimeout(
 $('alleg').innerHTML='Cobertura: <i style="background:rgba(255,40,40,.55)"></i> sin torres <i style="background:rgba(255,200,0,.45)"></i> 1 torre <i style="background:rgba(60,200,90,.45)"></i> 2–3 <i style="background:rgba(40,160,255,.5)"></i> 4 o más';
 fetch('aldea_cat.json?v=1').then(r=>r.json()).then(d=>{CAT=d.cat;CAT.forEach(c=>BY.set(String(c.id),c));PL=d.plantillas||[];
  let mia=null;try{mia=localStorage.getItem('necros_aldea')}catch(x){}
- $('alpl').innerHTML=(mia?'<option value="mia">💾 Mi aldea guardada</option>':'')+'<optgroup label="Diseños recomendados">'+PL.map((p,i)=>p.rec?`<option value="${i}">${esc(p.n)}</option>`:'').join('')+'</optgroup><optgroup label="Otras">'+PL.map((p,i)=>p.rec?'':`<option value="${i}">📐 ${esc(p.n)}</option>`).join('')+'</optgroup>';
+ $('alpl').innerHTML=(mia?'<option value="mia">💾 Mi aldea guardada</option>':'')+PL.map((p,i)=>`<option value="${i}">📐 ${esc(p.n)}</option>`).join('');
  T=innerWidth<860?Math.max(6,Math.floor((innerWidth-40)/N)):13;tam();pintaTabs();pintaLista();
  const ini=PL.findIndex(p=>!p.rec);if(mia){try{carga(JSON.parse(atob(mia)))}catch(x){carga(PL[ini])}}else{carga(PL[ini]||{par:[13],it:[]});$('alpl').value=String(ini)}});
 })();
