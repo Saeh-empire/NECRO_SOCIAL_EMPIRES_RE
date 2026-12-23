@@ -597,7 +597,7 @@ async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML
   // ¿pantalla de resultados? botones ELEGIR (azules) / ELEGIDA (lima) en una fila
   const bt=mxComp(px,W,H,(r,g,b)=>(b>150&&r<110&&b-r>70)||(g>170&&r>130&&b<90&&g>r),W*.03,W*.12,(w,h)=>w>2.2*h);
   const filas=[];bt.sort((a,b)=>a.y-b.y).forEach(b=>{const f=filas.find(f=>Math.abs(f[0].y-b.y)<b.h*.6&&Math.abs(f[0].h-b.h)<b.h*.3&&Math.abs(f[0].w-b.w)<b.w*.25);f?f.push(b):filas.push([b])});
-  const fila0=filas.slice().sort((a,b)=>b.length-a.length)[0],fila=fila0&&fila0.length>=2?filas.filter(f=>Math.abs(f[0].w-fila0[0].w)<fila0[0].w*.25&&Math.abs(f[0].h-fila0[0].h)<fila0[0].h*.35).sort((a,b)=>a[0].y-b[0].y).flatMap(f=>f.sort((a,b)=>a.x-b.x)):null;
+  const fila0=filas.slice().sort((a,b)=>b.length-a.length||b[0].w-a[0].w)[0],fila=fila0&&fila0.length>=2?filas.filter(f=>Math.abs(f[0].w-fila0[0].w)<fila0[0].w*.25&&Math.abs(f[0].h-fila0[0].h)<fila0[0].h*.35).sort((a,b)=>a[0].y-b[0].y).flatMap(f=>f.sort((a,b)=>a.x-b.x)):null;
   if(fila&&fila.length>=2&&!hijos){hijos=fila.map(b=>{const w=Math.round(b.w*1.35),cx=b.x+b.w/2,bot=b.y-Math.round(b.w*.12);return{x:Math.round(cx-w/2),y:bot-w,w,h:w}}).filter(b=>b.y>=0&&b.x>=0&&b.x+b.w<=W)
    .map(b=>({b,v:mxVec(px,W,b,.04),hs:mxHist(px,W,b,.04,.78,.04),foto:mxFoto(cv,b)}));try{const L=await pctLeerCaptura(im,k,hijos.map(h=>h.b));hijos.forEach((h,i)=>h.pct=L[i])}catch(e){}continue}
   // ¿pantalla de padres? dos marcos oscuros grandes en la misma fila
