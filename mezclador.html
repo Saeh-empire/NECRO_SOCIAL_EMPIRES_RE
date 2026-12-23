@@ -547,7 +547,7 @@ function mxRank(it,C,ok,bon){const R=[],hs=it.hs,v=it.v;for(const t of C){if(ok&
 function mxFoto(cv,b){const t=document.createElement('canvas');t.width=t.height=56;t.getContext('2d').drawImage(cv,b.x,b.y,b.w,b.h,0,0,56,56);return t.toDataURL()}
 // ---------- Lector de porcentajes de «Posibles resultados» (plantillas entrenadas con capturas del juego a 100 %) ----------
 const PCT={m:null};
-async function pctModelo(){if(PCT.m!==null)return PCT.m;try{const M=await (await fetch('pct_model.json?v=1')).json(),sc=a=>a.map(r=>r.map(v=>v/99));M.T2={};for(const c in M.T)M.T2[c]=sc(M.T[c]);M.P2=M.P.map(([l,p])=>[l,sc(p)]);PCT.m=M}catch(e){PCT.m=false}return PCT.m}
+async function pctModelo(){if(PCT.m!==null)return PCT.m;try{const M=await (await fetch('pct_model.json?v=2')).json(),sc=a=>a.map(r=>r.map(v=>v/99));M.T2={};for(const c in M.T)M.T2[c]=sc(M.T[c]);M.P2=M.P.map(([l,p])=>[l,sc(p)]);PCT.m=M}catch(e){PCT.m=false}return PCT.m}
 function pctCut(t,x,w){const H=t.length,W=t[0].length,o=[],s=Math.max(0,x),e=Math.min(W,x+w);for(let r=0;r<H;r++){const row=new Array(w).fill(0);for(let i=s,j=0;i<e&&j<w;i++,j++)row[j]=t[r][i];o.push(row)}return o}
 function pctSsd(a,b,off=0){let d=0;for(let r=0;r<a.length;r++)for(let i=0;i<a[r].length;i++){const v=b[r][i+off]-a[r][i];d+=v*v}return d}
 function pctInk(t,x0,x1){let s=0;for(const r of t)for(let i=Math.max(0,x0);i<Math.min(r.length,x1);i++)s+=r[i];return s}
@@ -570,12 +570,12 @@ function pctLee(t,M){const [s]=pctDecode(t,M);if(!s)return null;const pos=pctAli
  return {s:out,conf}}
 function pctBadge(px,W,H,c){const y0=Math.max(0,c.y-Math.floor(c.w*.15)),y1=Math.min(H,c.y+Math.floor(c.w*.35)),x0=Math.max(0,c.x+Math.floor(c.w*.2)),x1=Math.min(W,c.x+c.w+Math.floor(c.w*.15)),RW=x1-x0,RH=y1-y0;
  if(RW<5||RH<5)return null;const P=(xx,yy)=>{const i=((y0+yy)*W+x0+xx)*4;return[px[i],px[i+1],px[i+2]]};const sx=[],sy=[];
- for(let yy=0;yy<RH;yy++)for(let xx=0;xx<RW;xx++){const [r,g,b]=P(xx,yy),mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn>110&&b<90&&mx>110){sx.push(xx);sy.push(yy)}}
+ for(let yy=0;yy<RH;yy++)for(let xx=0;xx<RW;xx++){const [r,g,b]=P(xx,yy),mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx-mn>80&&b<90&&mx>110){sx.push(xx);sy.push(yy)}}
  if(sx.length<10)return null;const so=sx.slice().sort((a,b)=>a-b),pp=(so.length-1)*.6,lo=Math.floor(pp),p60=so[lo]+(so[Math.min(lo+1,so.length-1)]-so[lo])*(pp-lo);
  const ch=[[],[],[]];for(let i=0;i<sx.length;i++)if(sx[i]>=p60){const v=P(sx[i],sy[i]);for(let k=0;k<3;k++)ch[k].push(v[k])}
  const med=a=>{a.sort((p,q)=>p-q);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2},col=ch.map(med);
  const m=[];for(let yy=0;yy<RH;yy++){const row=new Uint8Array(RW);for(let xx=0;xx<RW;xx++){const v=P(xx,yy);row[xx]=(Math.abs(v[0]-col[0])+Math.abs(v[1]-col[1])+Math.abs(v[2]-col[2]))<70?1:0}m.push(row)}
- const rows=m.map(r=>r.reduce((a,b)=>a+b,0));let cy=0;for(let i=1;i<RH;i++)if(rows[i]>rows[cy])cy=i;const thr=rows[cy]*.3;let a=cy;while(a>0&&rows[a-1]>thr)a--;let b=cy+1;while(b<RH&&rows[b]>thr)b++;
+ const rows=m.map(r=>r.reduce((a,b)=>a+b,0));let cy=0;for(let i=1;i<RH;i++)if(rows[i]>rows[cy])cy=i;const thr=rows[cy]*.6;let a=RH,b=-1;for(let i=Math.max(0,cy-16);i<Math.min(RH,cy+17);i++)if(rows[i]>thr){a=Math.min(a,i);b=Math.max(b,i+1)}
  const hh=b-a,need=Math.max(1,hh*.3),gap=Math.max(3,Math.floor(hh*.6)),runs=[];let st=null,last=null;
  for(let xx=0;xx<RW;xx++){let s=0;for(let yy=a;yy<b;yy++)s+=m[yy][xx];if(s>=need){if(st===null)st=xx;else if(xx-last-1>gap){runs.push([st,last+1]);st=xx}last=xx}}
  if(st!==null)runs.push([st,last+1]);if(!runs.length)return null;const [r0,r1]=runs.reduce((p,q)=>(q[1]-q[0]>p[1]-p[0]?q:p));
@@ -590,7 +590,7 @@ async function pctLeerCaptura(im,k,cajas){const M=await pctModelo();if(!M||!caja
   const v=parseFloat(r.s.replace('%','').replace(',','.'));return{p:isFinite(v)&&v>0&&v<=100?v:null,conf:r.conf,txt:r.s,esc:f}}catch(e){return{p:null,conf:0}}})}
 // Controles: en el juego van de mayor a menor; lo dudoso o fuera de orden queda vacío
 function pctValida(L){const out=L.map(o=>({...o}));let prev=1e9;for(const o of out){if(o.p==null||o.conf<.3||(o.esc&&o.esc!==1&&o.conf<1)){o.p=null;continue}if(o.p>prev+1e-9){o.p=null;continue}prev=o.p}
- let ok=out.filter(o=>o.p!=null),sum=ok.reduce((a,o)=>a+o.p,0);const esc=L.some(o=>o.esc&&o.esc!==1);if(sum>100.25||(esc&&!(ok.length===out.length&&Math.abs(sum-100)<=.2))){out.forEach(o=>o.p=null);ok=[];sum=0}return{L:out,sum:Math.round(sum*100)/100,todos:ok.length===out.length}}
+ let ok=out.filter(o=>o.p!=null),sum=ok.reduce((a,o)=>a+o.p,0);if(!(ok.length===out.length&&Math.abs(sum-100)<=.2)){out.forEach(o=>o.p=null);ok=[];sum=0}/* solo si se leyeron todos y suman 100, con todas las páginas */return{L:out,sum:Math.round(sum*100)/100,todos:ok.length===out.length}}
 async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML='<p class="note">🔍 Leyendo las capturas…</p>';const C=await mxFeats();let padres=null,hijos=null;
  for(const f of files){let im;try{im=await mxLeer(f)}catch(e){continue}
   const k=Math.min(1,1400/Math.max(im.width,im.height)),W=Math.round(im.width*k),H=Math.round(im.height*k),cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,W,H);const px=x.getImageData(0,0,W,H).data;
@@ -634,7 +634,7 @@ async function mxAnaliza(files){const el=$('mxres');el.hidden=false;el.innerHTML
    if(ops[k].length>1&&(emp||!hs.length))p.R[0].sc=Math.min(p.R[0].sc,.69)})}}
  MXC.res={P,H:Hh};mxPinta()}
 function mxSel(it,cls){const pc=cls==='mxh'?`<span class="mxpct${it.pv!=null?'':' no'}" title="${it.pv!=null?'Leído de la captura':'No pude leer el % con seguridad'}">${it.pv!=null?String(it.pv).replace('.',',')+' %':'¿%?'}</span>`:'';return `<div class="mxi${it.R[0].sc<.7?' dud':''}">${pc}<img src="${it.foto}" alt=""><div class="mxc"><select class="${cls}">${it.R.map(r=>`<option value="${r.id}">${esc(U.get(r.id).n)}</option>`).join('')}<option value="?">🔎 Es otra… (escribir)</option>${cls==='mxh'?'<option value="x">❌ Quitar</option>':''}</select>${it.R[0].sc<.7?'<button type="button" class="mxconf" title="Toca si el nombre es correcto">⚠️ ¿Es esta? ✔</button>':''}</div></div>`}
-function mxPinta(){const {P,H}=MXC.res,el=$('mxres'),PV=pctValida(H.map(h=>h.pct||{p:null,conf:0}));H.forEach((h,i)=>h.pv=PV.L[i].p);const pinfo=H.length&&PV.L.some(o=>o.p!=null)?`<p class="note" style="text-align:left;margin:4px 0">📊 Porcentajes leídos: ${PV.L.filter(o=>o.p!=null).length} de ${H.length} · suman ${String(PV.sum).replace('.',',')} %${PV.todos&&Math.abs(PV.sum-100)<=.2?' ✅':(PV.todos?' (si hay otra página de resultados, súbela también)':' · los que no leí con seguridad quedan vacíos')}</p>`:'',ok=P.length===2&&H.length>0,dud=[...P,...H].some(x=>x.R[0]&&x.R[0].sc<.7);
+function mxPinta(){const {P,H}=MXC.res,el=$('mxres'),PV=pctValida(H.map(h=>h.pct||{p:null,conf:0}));H.forEach((h,i)=>h.pv=PV.L[i].p);const pinfo=!H.length?'':(PV.L.some(o=>o.p!=null)?`<p class="note" style="text-align:left;margin:4px 0">📊 Porcentajes leídos: ${H.length} de ${H.length} · suman ${String(PV.sum).replace('.',',')} % ✅</p>`:`<p class="note" style="text-align:left;margin:4px 0">📊 No pude leer todos los porcentajes con seguridad. Si los resultados tienen otra página, súbela; si no, ponlos en «✏️ Editar antes de enviar».</p>`),ok=P.length===2&&H.length>0,dud=[...P,...H].some(x=>x.R[0]&&x.R[0].sc<.7);
  const paso=(hecho,txt)=>`<span class="mxst${hecho?' ok':''}">${hecho?'✅':'⬜'} ${txt}</span>`,sube=t=>`<label class="b mxb mxfalta">📷 ${t}<input type="file" class="mxmas" accept="image/*" multiple hidden></label>`;
  el.innerHTML=(MXC.nada?'<p class="warn">Esa captura no la reconocí; sigo con lo que ya tenía.</p>':'')+
   `<div class="mxpasos">${paso(P.length===2,'Mezclador con tus 2 tropas')}${paso(H.length>0,'Posibles resultados'+(H.length?' ('+H.length+')':''))}</div>`+
