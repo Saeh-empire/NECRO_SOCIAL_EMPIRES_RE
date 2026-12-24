@@ -411,14 +411,19 @@ async function pkSend(){
 function genInfo(hi,lo){const g=genDe(hi),g0=lo==null?g:genDe(lo), r=(a,b,t)=>a===b?t(a):t(a)+' a '+t(b);
  return `<div class="leg">⏱️ Tarda <b>${r(g0,g,i=>GENS[i][2])} h</b> (Gen. ${r(g0,g,i=>GENS[i][0])}) · 💎 cristal para que vuelvan las dos tropas: <b>${r(g0,g,i=>i+1)}</b>. <i>Depende de la tropa que salga: cada generación tiene sus horas y su cristal fijos.</i></div>`}
 const RC={0:'N',1:'S',2:'R',3:'E',4:'L'};
-function juegoHtml(a,b){const J=juegoPred(a,b); if(!J.list.length)return '<p class="warn">Con las reglas del juego no encontramos tropas del Códice para esta pareja.</p>';
+function juegoHtml(a,b,GC,gm){GC=GC||new Map();gm=gm||[];const J=juegoPred(a,b);
  const pf=p=>p>=10?Math.round(p):p>=1?p.toFixed(1).replace('.',','):p.toFixed(2).replace('.',',');
- const rows=J.list.map(x=>{const g=genDe(x.u.eq&&x.u.pc?x.u.pc:x.u.pw), r=x.r!=null?RC[x.r]:'';return `<span class="cf ${r}" title="${r?RN[r]:'Rareza sin confirmar'} · Gen. ${GENS[g][0]}: ${horasTxt(g)}, ${g+1} 💎">${esc(x.u.n)} <b>${pf(x.p)} %</b> <i style="opacity:.65;font-style:normal;font-size:.85em">gen ${GENS[g][0]}</i></span>`}).join('');
+ const P=u=>u.eq&&u.pc?u.pc:u.pw, on=id=>typeof PK!=='undefined'&&PK.set&&PK.set.has(id);
+ const chip=(u,p,r,gre)=>{const g=genDe(P(u)), k=r!=null?RC[r]:(KR[u.id]||''), c=GC.has(u.id);
+  return `<span class="pk ${k}${on(u.id)?' on':''}${c?' cf':''}" data-id="${u.id}" title="${k?RN[k]:'Rareza sin confirmar'} · Gen. ${GENS[g][0]}: ${horasTxt(g)}, ${g+1} 💎${c?' · confirmada por el gremio':''} · toca para marcar">${on(u.id)?'✔ ':c?'✅ ':''}${esc(u.n)} ${p!=null?`<b>${pf(p)} %</b>`:'<b>gremio</b>'} <i style="opacity:.65;font-style:normal;font-size:.85em">gen ${GENS[g][0]}</i></span>`};
+ const rows=J.list.map(x=>chip(x.u,x.p,x.r)).concat([...GC.keys()].filter(id=>!J.list.some(x=>x.id===id)).map(id=>U.get(id)).filter(Boolean).map(u=>chip(u,null,null))).join('');
  const rs=new Set(J.list.map(x=>x.r)), mass=r=>J.list.filter(x=>x.r===r).reduce((s,x)=>s+x.p,0), parts=[[4,'Legendaria'],[3,'Épica'],[1,'Especial'],[0,'Normal']].filter(([r])=>rs.has(r)).map(([r,n])=>`${pf(mass(r))} % ${n}`);
- return `<div class="${J.conf?'ok':'pkbar'}" style="margin-top:8px">${J.conf?'✅ <b>Lista exacta del juego</b> (probabilidades reales capturadas)':'🎲 <b>Lo que debería salir según las reglas del juego</b> (estimado)'} · ${parts.join(' · ')}<div class="cand" style="margin-top:6px">${rows}</div>`+
+ const who=[...new Set(gm.map(x=>x.jugador).filter(Boolean))], nota=gm.length&&gm[gm.length-1].notas;
+ if(!rows)return '<p class="warn">Con las reglas del juego no encontramos tropas conocidas para esta pareja. Si la haces, regístrala abajo.</p>';
+ return `<div class="${J.conf?'ok':'pkbar'}" style="margin-top:8px">${J.conf?'✅ <b>Lista exacta del juego</b>':'🎲 <b>Lo que debería salir según las reglas del juego</b> (estimado)'}${parts.length?' · '+parts.join(' · '):''}${gm.length?`<div class="leg">✅ = confirmada por el gremio (${gm.length} registro${gm.length>1?'s':''}${who.length?', de '+who.map(esc).join(', '):''})</div>`:''}<div class="cand" style="margin-top:6px">${rows}</div>`+
+  (nota?`<div class="leg">Nota: ${esc(nota)}</div>`:'')+
   (J.cond.length?`<div class="leg">Quizá también: ${J.cond.map(u=>esc(u.n)).join(', ')} (el juego a veces las deja fuera aunque encajen).</div>`:'')+
-  (J.otras&&J.otras.length?`<div class="leg">Caben por poder pero nunca las vimos salir de una mezcla (sin %): ${J.otras.slice(0,25).map(u=>esc(u.n)).join(', ')}${J.otras.length>25?` y ${J.otras.length-25} más`:''}.</div>`:'')+
-  (J.conf?'':`<div class="leg">«gen» es la generación de la tropa (fija sus horas y su cristal). Si haces esta mezcla, regístrala: así pasa a «lista exacta».</div>`)+'</div>'}
+  `<div class="leg">«gen» = generación de la tropa (fija sus horas y su cristal). 👆 Si hiciste esta mezcla, toca las que te salieron y regístralas abajo.</div></div>`}
 function sim(){
  const a=byName.get($('s1').value.trim().toLowerCase()), b=byName.get($('s2').value.trim().toLowerCase());
  if(!a||!b){$('sres').textContent='Elige dos unidades.';return}
@@ -431,38 +436,28 @@ function sim(){
  if(nomix(a,b)){h+=`<p class="warn">Las almas se rechazan: el juego no deja mezclar ${a.n} con ${b.n} (comprobado en el juego).</p>`;$('sres').innerHTML=h;return}
  if(!mixable(a,b)){const hi=a.pw>=b.pw?a:b,lo=hi===a?b:a;h+=`<p class="warn">Las almas se rechazan: la diferencia de poder es demasiado grande. Con ${hi.n} (${f(hi.pw)}), la otra tropa necesita al menos ${f(minPareja(hi.pw))} de poder, y ${lo.n} tiene ${f(lo.pw)}.</p>`;$('sres').innerHTML=h;return}
  [a,b].forEach(u=>{if(u.g==='DragonRider'&&!u.dr) h+=`<div class="leg">🐉 <b>${u.n}</b>: no encontramos su dragón sin jinete, así que aquí usamos su poder real (${u.pw.toLocaleString('es')}). Su valor de mezcla está pendiente.</div>`});
- h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder (centro ~${f(c)}).</div>`;
+ h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder${(()=>{const e=juegoEsp(a,b);return e?` (en promedio ~${f(e.pw)})`:''})()}.</div>`;
  h+=genInfo(hi,lo);
- const mode=$('sr').value, LL= mode==='LL' || (mode==='auto' && ra==='L' && rb==='L');
+ const LL= ra==='L' && rb==='L';
  const known = ra&&rb;
- h+=juegoHtml(a,b);
  const t=TESTS.find(x=>(x[0][0]==a.id&&x[0][1]==b.id)||(x[0][0]==b.id&&x[0][1]==a.id));
  if(t) h+=`<p class="ok">Ya probada en el juego: ${t[1]}.</p><div>${t[2]}</div>`;
  const key=[a.id,b.id].sort().join('+'), gm=GUILD.filter(m=>m.pareja===key);
- if(gm.length){const m=gm[gm.length-1];
-  const who=[...new Set(gm.map(x=>x.jugador).filter(Boolean))];
-  h+=`<p class="ok">Registrada por el gremio (${gm.length} reporte${gm.length>1?'s':''}${who.length?', de '+who.map(esc).join(', '):''}):</p><div class="cand">`+m.resultados.slice().sort((x,y)=>y.pct-x.pct).map(r=>`<span class="cf ${r.r||''}" title="${r.r?RN[r.r]:'Rareza sin indicar'}">${esc(r.n)}${r.pct?` <b>${Number(r.pct).toLocaleString('es')} %</b>`:''}</span>`).join('')+'</div>'+(m.notas?`<div class="leg">Nota: ${esc(m.notas)}</div>`:'');}
- let cand=[...U.values()].filter(u=>u.pw>=lo&&u.pw<=hi&&u.id!==a.id&&u.id!==b.id&&u.g!=='DragonRider'&&!u.nest);
- if(LL) cand=cand.filter(u=>KR[u.id]!=='E'&&KR[u.id]!=='S');
- {const JP=juegoPred(a,b),ok=new Set(JP.list.map(x=>x.id)); cand.sort((x,y)=>ok.has(y.id)-ok.has(x.id)); sim.ok=ok}
- cand.sort((x,y)=>Math.abs(x.pw-c)-Math.abs(y.pw-c));
- const drg=cand.filter(u=>['Dragon','Draggy'].includes(u.g)).length;
- h+=`<p style="margin:10px 0 2px"><b>${cand.length}</b> unidades del Códice caben en esa franja${drg?` (${drg} ${drg>1?'son dragones o draggies':'es dragón o draggy'})`:''}. Las más cercanas al centro:</p>`;
- const CONF=new Set(); gm.forEach(m=>(m.resultados||[]).forEach(r=>CONF.add(String(r.n).trim().toLowerCase())));
- const isC=u=>CONF.has(u.n.toLowerCase());
- if(CONF.size) cand.sort((x,y)=>isC(y)-isC(x));
  if(PK.key!==key)PK={key:key,set:new Set(),all:false};
- const extra=[...PK.set].map(id=>U.get(id)).filter(u=>u&&!cand.includes(u));
- const shown=(PK.all?cand:cand.slice(0,60)).concat(extra);
- h+='<div class="cand">'+shown.map(u=>{const on=PK.set.has(u.id);const cf=isC(u);return `<span class="pk ${KR[u.id]||''}${on?' on':''}${cf?' cf':''}" data-id="${u.id}" title="${(cf?'Confirmada por el gremio · ':'')+(KR[u.id]?RN[KR[u.id]]:'Rareza sin confirmar')+' · toca para marcar'}">${on?'✔ ':cf?'✅ ':''}${['Dragon','Draggy'].includes(u.g)?'🐉 ':''}${u.n} <b>${f(u.pw)}</b></span>`}).join('')+(!PK.all&&cand.length>60?`<span class="pkall" id="pkall">… ver las ${cand.length} </span>`:'')+'</div>';
- h+=`<div class="pkbar"><div>👆 <b>¿Hiciste esta mezcla?</b> Toca las tropas que te aparecen en «Probabilidades» del juego y regístralas para el gremio. No hace falta poner porcentajes.</div>
+ const GC=new Map(); gm.forEach(m=>(m.resultados||[]).forEach(r=>{const u=r.id?U.get(String(r.id)):byName.get(String(r.n).trim().toLowerCase()); if(u&&!atipico(a,b,u))GC.set(u.id,r)}));
+ h+=juegoHtml(a,b,GC,gm);
+ const J=juegoPred(a,b), inJ=new Set(J.list.map(x=>x.id).concat([...GC.keys()]));
+ const cand=[...U.values()].filter(u=>u.pw>=lo&&u.pw<=hi&&u.id!==a.id&&u.id!==b.id&&u.g!=='DragonRider'&&!u.nest&&!inJ.has(u.id)).sort((x,y)=>Math.abs(x.pw-c)-Math.abs(y.pw-c));
+ const chip=u=>{const on=PK.set.has(u.id);return `<span class="pk ${KR[u.id]||''}${on?' on':''}" data-id="${u.id}" title="${(KR[u.id]?RN[KR[u.id]]:'Rareza sin confirmar')} · toca para marcar">${on?'✔ ':''}${['Dragon','Draggy'].includes(u.g)?'🐉 ':''}${esc(u.n)} <b>${f(u.pw)}</b></span>`};
+ const extra=[...PK.set].map(id=>U.get(id)).filter(u=>u&&!inJ.has(u.id)&&!cand.includes(u));
+ if(cand.length) h+=PK.all?`<p style="margin:10px 0 2px">Otras ${cand.length} tropas del Códice que caben por poder (toca la que te salió):</p><div class="cand">${cand.concat(extra).map(chip).join('')}</div>`:`<div style="margin:8px 0">${extra.length?`<div class="cand">${extra.map(chip).join('')}</div>`:''}<span class="pkall" id="pkall" style="cursor:pointer;text-decoration:underline">¿Te salió otra que no está arriba? Ver las ${cand.length} que caben por poder</span></div>`;
+ h+=`<div class="pkbar"><div>👆 <b>¿Hiciste esta mezcla?</b> Toca arriba las tropas que te aparecen en «Probabilidades» del juego y regístralas para el gremio. No hace falta poner porcentajes.</div>
   ${PK.set.size?`<div class="pksel"><b>Vas a registrar:</b> ${[...PK.set].map(id=>{const u=U.get(id);return u?`<span class="pks">${esc(u.n)}<button type="button" class="pkx" data-id="${id}" title="Quitar">✕</button></span>`:''}).join('')} <button type="button" id="pkclr" class="pkc">Limpiar todo</button></div>`:''}
   <div class="pkrow"><input id="pkadd" list="dla" placeholder="¿Falta alguna? Escríbela aquí…"><button class="b" id="pksend" ${PK.set.size?'':'disabled'}>Registrar ${PK.set.size||''} resultado${PK.set.size===1?'':'s'}</button><span id="pkmsg"></span></div></div>`;
  h+=`<div class="leg">Color: <span style="color:#b63e52">■</span> Legendaria · <span style="color:#b46d30">■</span> Épica · <span style="color:#7b4fc0">■</span> Rara · <span style="color:#398dbe">■</span> Especial · <span style="color:#4f8f3f">■</span> Normal · sin color = rareza sin confirmar · <span style="border:2px solid #4bd57f;padding:0 5px;border-radius:4px">✅ marco verde</span> = resultado confirmado por el gremio${LL?' (con dos Legendarias se ocultan las Épicas y Especiales conocidas)':''}.</div>`;
- h+=`<div class="warn">La lista real del juego es un subconjunto fijo de esta franja: confírmala en «Posibles resultados» antes de mezclar.</div>`;
  $('sres').innerHTML=h;
 }
-['s1','s2','sr'].forEach(i=>$(i).addEventListener('input',sim));
+['s1','s2'].forEach(i=>$(i).addEventListener('input',sim));
 function spv(){[['s1','p1'],['s2','p2']].forEach(([i,p])=>{const u=byName.get($(i).value.trim().toLowerCase()),b=u&&(u.base||u.id); $(p).innerHTML=u&&u.m!==0&&b?`<img src="mini/${b}.webp" alt="" onerror="this.remove()">`:''})}
 ['s1','s2'].forEach(i=>$(i).addEventListener('input',spv)); document.addEventListener('click',e=>{if(e.target.closest('.hsim'))setTimeout(spv,0)});
 

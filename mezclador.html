@@ -320,9 +320,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
   <h5>Primera tropa</h5><div class="spick"><div class="sph" id="p1"></div><input id="s1" list="dla" placeholder="Escribe una tropa…" autocomplete="off"></div>
   <div class="splus">＋</div>
   <h5>Segunda tropa</h5><div class="spick"><div class="sph" id="p2"></div><input id="s2" list="dla" placeholder="Escribe una tropa…" autocomplete="off"></div>
-  <details class="mas"><summary>Más opciones</summary><h5 style="margin-top:8px">Rareza de las dos</h5>
-  <select id="sr" style="width:100%"><option value="auto">Automática (según lo conocido)</option><option value="LL">Las dos son Legendarias</option><option value="X">Al menos una no es Legendaria</option></select>
-  <div class="rules">Los jinetes de dragón sí entran al mezclador: no mezclan con su poder real: en el Soul Mixer cuentan como su dragón sin jinete + 20 %. Aquí usamos ese valor. Aún no sabemos si pueden salir como resultado, así que no aparecen en las listas. El juego elige un subconjunto fijo de la franja para cada pareja: la lista real puede ser más corta. Las tropas que metes no salen como resultado.</div></details>
+  <details class="mas"><summary>Notas</summary>  <div class="rules">Los jinetes de dragón sí entran al mezclador: no mezclan con su poder real: en el Soul Mixer cuentan como su dragón sin jinete + 20 %. Aquí usamos ese valor. Aún no sabemos si pueden salir como resultado, así que no aparecen en las listas. El juego elige un subconjunto fijo de la franja para cada pareja: la lista real puede ser más corta. Las tropas que metes no salen como resultado.</div></details>
  </div>
  <div><h5>Lo que te puede salir</h5><div class="out" id="sres">Escribe las dos tropas a la izquierda.</div></div>
 </div>
@@ -358,7 +356,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 <p class="note">Todas las mezclas que el gremio ya hizo, con los resultados confirmados en el juego. Busca una tropa para ver con qué se mezcló y de qué mezclas salió. Toca «Simular» para probar esa pareja en el Soul Mixer.</p>
 <div class="hbar"><input id="hq" placeholder="Buscar una tropa (en la pareja o en los resultados)…"><span id="hn"></span></div>
 <div id="hl"><p class="note">Cargando…</p></div></details></section></main>
-<script src="soulmixer.js?v=1"></script><script>{const hn=location.hash.match(/simn=([^|]+)\|(.+)$/); if(hn)setTimeout(()=>{$('s1').value=decodeURIComponent(hn[1]);$('s2').value=decodeURIComponent(hn[2]);sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
+<script src="soulmixer.js?v=2"></script><script>{const hn=location.hash.match(/simn=([^|]+)\|(.+)$/); if(hn)setTimeout(()=>{$('s1').value=decodeURIComponent(hn[1]);$('s2').value=decodeURIComponent(hn[2]);sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
 {if(document.documentElement.classList.contains('vb')){$('histd').open=true;setTimeout(()=>$('hq').focus(),300)}}
 {if(document.documentElement.classList.contains('vs'))$('silz').open=true}
 {const hs=location.hash.match(/sim=(\w+),(\w+)/); if(hs&&U.get(hs[1])&&U.get(hs[2]))setTimeout(()=>{$('s1').value=U.get(hs[1]).n;$('s2').value=U.get(hs[2]).n;sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
