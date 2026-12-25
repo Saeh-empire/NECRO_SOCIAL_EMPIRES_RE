@@ -533,6 +533,11 @@ function hist(){
  GUILD.forEach((m,i)=>{let g=G.get(m.pareja); if(!g){g={k:m.pareja,a:m.u1_id,an:m.u1,b:m.u2_id,bn:m.u2,res:new Map(),who:new Set(),n:0,last:i};G.set(m.pareja,g)}
   g.n++; g.last=i; if(m.jugador)g.who.add(m.jugador);
   (m.resultados||[]).forEach(r=>{const key=String(r.n).trim().toLowerCase(); const o=g.res.get(key)||{n:String(r.n).trim(),c:0,pct:0,r:''}; o.c++; if(r.pct>o.pct)o.pct=+r.pct; if(r.r)o.r=r.r; g.res.set(key,o)})});
+ // Listas del juego capturadas por Saeh: entran como mezclas normales (con su % exacto); si el gremio ya registró esa pareja, se completan sus resultados.
+ if(GUILD.length&&typeof JG!=='undefined'&&JG.REC)Object.entries(JG.REC).forEach(([k,list])=>{const [a,b]=k.split('+'), ua=U.get(a), ub=U.get(b); if(!ua||!ub)return;
+  const key=[a,b].sort().join('+'); let g=G.get(key); if(!g){g={k:key,a:a,an:ua.n,b:b,bn:ub.n,res:new Map(),who:new Set(),n:0,last:-1};G.set(key,g)}
+  if(!g.who.has('Saeh')){g.who.add('Saeh'); g.n++}
+  list.forEach(([id,p])=>{const u=U.get(String(id)); if(!u)return; const kk=u.n.toLowerCase(), o=g.res.get(kk)||{n:u.n,c:0,pct:0,r:''}; o.c++; if(!(o.pct>0))o.pct=Math.round(p*100)/100; g.res.set(kk,o)})});
  const all=[...G.values()].sort((x,y)=>y.last-x.last), q=($('hq').value||'').trim().toLowerCase();
  const L=q?all.filter(g=>[g.an,g.bn,...[...g.res.values()].map(r=>r.n)].some(n=>String(n).toLowerCase().includes(q))):all;
  $('hn').textContent=`${L.length} pareja${L.length!==1?'s':''}${q?' de '+all.length:''}`;
