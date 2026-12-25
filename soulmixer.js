@@ -50,7 +50,7 @@ const horasTxt=i=>GENS[i][2]+' h'+(i===3?' (por confirmar)':'');
 const _it=(T,S)=>{if(S<=T[0][0])return T[0][1];const n=T.length;if(S>=T[n-1][0])return T[n-1][1];for(let i=1;i<n;i++)if(S<=T[i][0]){const s0=T[i-1][0],u0=T[i-1][1],s1=T[i][0],u1=T[i][1],t=Math.log(S/s0)/Math.log(s1/s0);return u0+t*(u1-u0)}};
 // Franja de poder del resultado (parte de la suma S). Hasta ~86.000 sale de las listas del juego; más arriba, de la hoja del gremio (por confirmar).
 // Arriba de 86.000 se mantiene 58–67,5 %: lo confirmó Dios Génesis de la tierra + Coloso Génesis de la sombra (suma 113.280 → 67.600–75.900; Saeh, 24/12/2026).
-const LOT=[[4000,.552],[12600,.58]], UPT=[[4000,.90],[9300,.795],[16590,.775],[19060,.735],[29510,.73],[50000,.69],[60000,.675],[72000,.668],[76000,.675]];
+const LOT=[[4000,.552],[12600,.58],[200000,.58],[230000,.525]] /* desde 200.000 el mínimo baja: dragones salvajes registrados por el gremio (25/12/2026) */, UPT=[[4000,.90],[9300,.795],[16590,.775],[19060,.735],[29510,.73],[50000,.69],[60000,.675],[72000,.668],[76000,.675]];
 const bandLo=(S,mx)=>Math.max(S*_it(LOT,S),mx+1), bandHi=S=>S*_it(UPT,S);
 // Sin rareza conocida: por encima de 12.000 todo es Legendaria (la Épica más fuerte que da el juego tiene 11.440).
 const rarJ=u=>{const r=JG.R[u.id];if(r!=null)return r;const k=typeof KR!=='undefined'?KR[u.id]:null;return k==='L'?4:k==='E'?3:k==='S'||k==='R'?1:k==='N'?0:(u.pw>12000?4:null)};
