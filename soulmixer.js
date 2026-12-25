@@ -27,8 +27,8 @@ const ETAPAS=[['2269','2295'],['2299','2302'],['2305','2324'],['2308','2315'],['
 const ETAPA_DE={}; ETAPAS.forEach((e,i)=>e.forEach(id=>ETAPA_DE[id]=i));
 const comoDragon=u=>{if(u&&u.g==='DragonRider'&&u.dr){const d=byName.get(String(u.dr).toLowerCase()); if(d)return d} return u};
 const etapa=u=>{const d=comoDragon(u); return d&&d.id!=null&&ETAPA_DE[String(d.id)]!=null?ETAPA_DE[String(d.id)]:null};
-const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))),
- mixable=(a,b)=>{const ea=etapa(a), eb=etapa(b); if(ea!=null||eb!=null)return ea!=null&&ea===eb&&ea<ETAPAS.length-1; return comp(a.pw,b.pw)&&!nomix(a,b)};
+/* Tropas que el juego no deja poner en el Soul Mixer (Trol devastador: confirmado por Saeh, 24/12/2026) */ const NOMEZ=new Set(['547']); const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))),
+ mixable=(a,b)=>{if(NOMEZ.has(String(a.id))||NOMEZ.has(String(b.id)))return false; const ea=etapa(a), eb=etapa(b); if(ea!=null||eb!=null)return ea!=null&&ea===eb&&ea<ETAPAS.length-1; return comp(a.pw,b.pw)&&!nomix(a,b)};
 function drawInv(){if(!$('inv'))return; $('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 if($('addb'))$('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
@@ -438,7 +438,7 @@ function juegoHtml(a,b,GC,gm){GC=GC||new Map();gm=gm||[];const J=juegoPred(a,b);
 function sim(){
  const a=byName.get($('s1').value.trim().toLowerCase()), b=byName.get($('s2').value.trim().toLowerCase());
  if(!a||!b){$('sres').textContent='Elige dos unidades.';return}
- const jin=[a,b].filter(u=>u.g==='DragonRider'); if(false){$('sres').innerHTML=`<div class="big">${a.n} + ${b.n}</div><p class="warn">Los jinetes de dragón no entran al Soul Mixer: ${jin.map(u=>u.n).join(' y ')} no se puede${jin.length>1?'n':''} mezclar.</p>`;return}
+ const jin=[a,b].filter(u=>u.g==='DragonRider'); {const nm=[a,b].filter(u=>NOMEZ.has(String(u.id))); if(nm.length){$('sres').innerHTML=`<div class="big">${a.n} + ${b.n}</div><p class="warn">${nm.map(u=>u.n).join(' y ')} no se puede${nm.length>1?'n':''} poner en el Soul Mixer del juego.</p>`;return}} if(false){$('sres').innerHTML=`<div class="big">${a.n} + ${b.n}</div><p class="warn">Los jinetes de dragón no entran al Soul Mixer: ${jin.map(u=>u.n).join(' y ')} no se puede${jin.length>1?'n':''} mezclar.</p>`;return}
  const ra=KR[a.id], rb=KR[b.id], S=a.pw+b.pw, mx=Math.max(a.pw,b.pw), lo=bandLo(S,mx), hi=Math.max(bandHi(S),lo), c=Math.min(hi,Math.max(ESP(S,mx),lo));
  let h=`<div class="big">${a.n} + ${b.n}</div>`;
  [a,b].forEach(u=>{if(u.nest) h+=`<div class="leg">🥚 <b>${u.n}</b>: salió del Nido de ${u.nk}, así que el juego lo mezcla con <b>2.500</b> de poder, no con su poder real ${f(u.pc)}. El propio juego avisa que no conviene: saldrá una tropa mucho peor. Si el tuyo salió del Soul Mixer, elige la versión normal.</div>`});
