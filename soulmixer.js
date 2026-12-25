@@ -419,7 +419,7 @@ async function pkSend(){
 // Se calcula con el poder máximo que puede salir (hi del simulador), con cortes ajustados a 10 mezclas vistas en el juego.
 // Horas confirmadas en el juego (Saeh y el gremio, 04/12/2026); todas confirmadas.
 function genInfo(hi,lo){const g=genDe(hi),g0=lo==null?g:genDe(lo), r=(a,b,t)=>a===b?t(a):t(a)+' a '+t(b);
- return `<div class="leg">⏱️ Tarda <b>${r(g0,g,i=>GENS[i][2])} h</b> (Gen. ${r(g0,g,i=>GENS[i][0])}) · 💎 cristal para que vuelvan las dos tropas: <b>${r(g0,g,i=>i+1)}</b>. <i>Depende de la tropa que salga: cada generación tiene sus horas y su cristal fijos.</i></div>`}
+ return `<div class="leg">⏱️ Tarda <b>${r(g0,g,i=>GENS[i][2])} h</b> (Gen. ${r(g0,g,i=>GENS[i][0])}) · 💎 cristal para que vuelvan las dos tropas: <b>${r(g0,g,i=>i+1)}</b>. <i>Depende de la tropa que salga: cada generación tiene sus horas y su cristal fijos.</i>${g===GENS.length-1?' Las mezclas más fuertes pueden tardar <b>120 h</b> (falta saber desde qué poder).':''}</div>`}
 const RC={0:'N',1:'S',2:'R',3:'E',4:'L'};
 function juegoHtml(a,b,GC,gm){GC=GC||new Map();gm=gm||[];const J=juegoPred(a,b);
  const pf=p=>p>=10?Math.round(p):p>=1?p.toFixed(1).replace('.',','):p.toFixed(2).replace('.',',');
