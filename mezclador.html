@@ -351,7 +351,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
 <p class="note">Todas las mezclas que el gremio ya hizo, con los resultados confirmados en el juego. Busca una tropa para ver con qué se mezcló y de qué mezclas salió. Toca «Simular» para probar esa pareja en el Soul Mixer.</p>
 <div class="hbar"><input id="hq" placeholder="Buscar una tropa (en la pareja o en los resultados)…"><span id="hn"></span></div>
 <div id="hl"><p class="note">Cargando…</p></div></details></section></main>
-<script src="soulmixer.js?v=16"></script><script>{const hn=location.hash.match(/simn=([^|]+)\|(.+)$/); if(hn)setTimeout(()=>{$('s1').value=decodeURIComponent(hn[1]);$('s2').value=decodeURIComponent(hn[2]);sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
+<script src="soulmixer.js?v=17"></script><script>{const hn=location.hash.match(/simn=([^|]+)\|(.+)$/); if(hn)setTimeout(()=>{$('s1').value=decodeURIComponent(hn[1]);$('s2').value=decodeURIComponent(hn[2]);sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
 {if(document.documentElement.classList.contains('vb')){$('histd').open=true;setTimeout(()=>$('hq').focus(),300)}}
 {if(document.documentElement.classList.contains('vs'))$('silz').open=true}
 {const hs=location.hash.match(/sim=(\w+),(\w+)/); if(hs&&U.get(hs[1])&&U.get(hs[2]))setTimeout(()=>{$('s1').value=U.get(hs[1]).n;$('s2').value=U.get(hs[2]).n;sim();$('sim').scrollIntoView({behavior:'smooth'})},0)}
