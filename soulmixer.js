@@ -18,7 +18,14 @@ const MINP=[[0,0],[346,100],[2000,700],[2600,1000],[4000,1700],[6000,2500],[1240
 const minPareja=x=>{ let m=0; for(const [t,v] of MINP) if(x>=t) m=v; return m};
 const comp=(a,b)=>Math.min(a,b)>=minPareja(Math.max(a,b));
 // Parejas que el juego rechaza aunque el poder encaje (Dragón dinastía + Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
-const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))), mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
+// Tanda por etapas (anuncio del juego, desde el 22/12/2026): dos tropas de la misma etapa (iguales o una de cada) dan una de la etapa siguiente.
+// Los jinetes cuentan como su dragón. Las de la cima no se mezclan más. La Diosa elemental de la luz (cima) todavía no está en el Códice.
+const ETAPAS=[['2269','2295'],['2299','2302'],['2305','2324'],['2308','2315'],['2318','2321'],['2339','2327']];
+const ETAPA_DE={}; ETAPAS.forEach((e,i)=>e.forEach(id=>ETAPA_DE[id]=i));
+const comoDragon=u=>{if(u&&u.g==='DragonRider'&&u.dr){const d=byName.get(String(u.dr).toLowerCase()); if(d)return d} return u};
+const etapa=u=>{const d=comoDragon(u); return d&&d.id!=null&&ETAPA_DE[String(d.id)]!=null?ETAPA_DE[String(d.id)]:null};
+const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))),
+ mixable=(a,b)=>{const ea=etapa(a), eb=etapa(b); if(ea!=null||eb!=null)return ea!=null&&ea===eb&&ea<ETAPAS.length-1; return comp(a.pw,b.pw)&&!nomix(a,b)};
 function drawInv(){if(!$('inv'))return; $('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
 if($('addb'))$('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
@@ -51,6 +58,10 @@ function juegoPred(a,b){
  const key=[String(a.id),String(b.id)].sort().join('+'), ck=key+'|'+a.pw+'|'+b.pw+'|'+(typeof GUILD!=='undefined'?GUILD.length:0);
  if(_jpc.has(ck))return _jpc.get(ck); const res=_juegoPred(a,b,key); if(_jpc.size>5000)_jpc.clear(); _jpc.set(ck,res); return res}
 function _juegoPred(a,b,key){
+ {const ea=etapa(a), eb=etapa(b); if(ea!=null||eb!=null){
+  if(ea==null||eb==null||ea!==eb||ea>=ETAPAS.length-1)return {conf:false,list:[],cond:[],otras:[],etapa:true};
+  const sig=ETAPAS[ea+1].map(id=>U.get(id)).filter(Boolean), cima=ea+1===ETAPAS.length-1, n=sig.length+(cima?1:0);
+  return {conf:false,etapa:true,list:sig.map(u=>({id:u.id,u,p:100/n,r:4})),cond:[],otras:[],nota:(cima?'También puede salir la <b>Diosa elemental de la luz</b> (todavía no está en el Códice). ':'')+'Tanda por etapas del juego: etapa '+(ea+1)+' → '+(ea+2)+'. El % exacto está por confirmar (aquí, repartido por igual).'}}}
  const R=JG.REC[key];
  if(R)return {conf:true,list:R.map(([id,p])=>({id,u:U.get(id),p,r:JG.R[id]})).filter(x=>x.u),cond:[]};
  const S=a.pw+b.pw,mx=Math.max(a.pw,b.pw),lo=bandLo(S,mx),hi=Math.max(bandHi(S),lo);
@@ -124,6 +135,7 @@ function topPairs(t){
  const P=t.pw, needL=KR[t.id]==='L', R=[], seen=new Set();
  // confirmadas por el gremio
  (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b)R.push({a,b,known:true,n:g.length,sc:-10+1/g.length})}});
+ {const et=etapa(t); if(et!=null&&et>0){const E=ETAPAS[et-1].map(id=>U.get(id)).filter(Boolean); for(let i=0;i<E.length;i++)for(let j=i;j<E.length;j++){const a=E[i],b=E[j],JP=juegoPred(a,b),hit=JP.list.find(x=>x.id===t.id); if(hit){seen.add([a.id,b.id].sort().join('+')); R.push({a,b,known:false,conf:false,pj:hit.p,etapa:true,n:Math.round(100/hit.p),sc:-(hit.p/100)-0.5})}}}}
  const A=[...U.values()].filter(u=>u.pw>0&&u.pw<P&&u.id!==t.id&&!u.nest).sort((a,b)=>a.pw-b.pw), Smin=P/0.905, Smax=P/0.55;
  for(let i=0;i<A.length;i++){const a=A[i];
   for(let j=i;j<A.length;j++){const b=A[j], S=a.pw+b.pw; if(S<Smin)continue; if(S>Smax)break; if(!mixable(a,b))continue;
@@ -145,7 +157,7 @@ function topHtml(t){const {L,needL}=topPairs(t); if(!L.length)return `<p class="
  const own=new Set((typeof inv!=='undefined'?inv:[]).map(String)), fn=u=>`${u.n} <b style="color:#e0b43a">${f(u.pw)}</b>`;
  const show=L.slice(0,TPK);
  return `<div class="pkbar" style="margin-top:10px"><b>🎯 Parejas que pueden darte ${t.n}</b> <span style="font-size:12.5px;opacity:.8">(${L.length} posibles · de más a menos probable)</span><ol style="margin:6px 0 0 20px;padding:0">`+
-  show.map(x=>`<li style="margin:3px 0">${x.known?'✅ ':''}${fn(x.a)} + ${fn(x.b)} → ${x.known?`<span style="color:#4bd57f">confirmada por el gremio: 1 de ${x.n} resultados</span>`:`${x.pj!=null?`~<b>${x.pj>=1?Math.round(x.pj):x.pj.toFixed(1).replace('.',',')} %</b> ${x.conf?'(lista exacta del juego)':x.nunca?'(estimado: nadie la ha visto salir todavía)':'según las reglas del juego'}`:`sin %: ${esc(t.n)} no se ha visto salir de una mezcla`}`}</li>`).join('')+
+  show.map(x=>`<li style="margin:3px 0">${x.known?'✅ ':''}${fn(x.a)} + ${fn(x.b)} → ${x.known?`<span style="color:#4bd57f">confirmada por el gremio: 1 de ${x.n} resultados</span>`:`${x.pj!=null?`~<b>${x.pj>=1?Math.round(x.pj):x.pj.toFixed(1).replace('.',',')} %</b> ${x.etapa?'(tanda por etapas; los jinetes también sirven)':x.conf?'(lista exacta del juego)':x.nunca?'(estimado: nadie la ha visto salir todavía)':'según las reglas del juego'}`:`sin %: ${esc(t.n)} no se ha visto salir de una mezcla`}`}</li>`).join('')+
   `</ol><div style="display:flex;gap:6px;margin-top:6px">${L.length>TPK?`<button type="button" class="b" id="tpmore">Ver ${Math.min(L.length,TPK+10)-TPK} más</button>`:''}${TPK>5?`<button type="button" class="b" id="tpless">Ver menos</button>`:''}</div>
   <div style="font-size:12.5px;opacity:.85;margin-top:6px">El % sale de las reglas del juego (franja de poder, tipo, rareza y pesos). Es exacto en las parejas ya capturadas del juego y aproximado en el resto.</div></div>`}
 document.addEventListener('click',e=>{if(e.target.id==='tpmore'){TPK+=10;route()} if(e.target.id==='tpless'){TPK=5;route()}});
@@ -412,9 +424,10 @@ function juegoHtml(a,b,GC,gm){GC=GC||new Map();gm=gm||[];const J=juegoPred(a,b);
  const rows=J.list.map(x=>chip(x.u,x.p,x.r)).concat([...GC.keys()].filter(id=>!J.list.some(x=>x.id===id)).map(id=>U.get(id)).filter(Boolean).map(u=>chip(u,null,null))).join('');
  const rs=new Set(J.list.map(x=>x.r)), mass=r=>J.list.filter(x=>x.r===r).reduce((s,x)=>s+x.p,0), parts=[[4,'Legendaria'],[3,'Épica'],[1,'Especial'],[0,'Normal']].filter(([r])=>rs.has(r)).map(([r,n])=>`${pf(mass(r))} % ${n}`);
  const who=[...new Set(gm.map(x=>x.jugador).filter(Boolean))], nota=gm.length&&gm[gm.length-1].notas;
- if(!rows)return '<p class="warn">Con las reglas del juego no encontramos tropas conocidas para esta pareja. Si la haces, regístrala abajo.</p>';
+ if(!rows)return J.etapa?'<p class="warn">🐉 Estas tropas son de la tanda por etapas: solo se mezclan con otra de su misma etapa (los jinetes cuentan como su dragón), y las de la cima ya no se mezclan.</p>':'<p class="warn">Con las reglas del juego no encontramos tropas conocidas para esta pareja. Si la haces, regístrala abajo.</p>';
  return `<div class="${J.conf?'ok':'pkbar'}" style="margin-top:8px">${J.conf?'✅ <b>Lista exacta del juego</b>':'🎲 <b>Lo que debería salir según las reglas del juego</b> (estimado)'}${parts.length?' · '+parts.join(' · '):''}${gm.length?`<div class="leg">✅ = confirmada por el gremio (${gm.length} registro${gm.length>1?'s':''}${who.length?', de '+who.map(esc).join(', '):''})</div>`:''}<div class="cand" style="margin-top:6px">${rows}</div>`+
   (nota?`<div class="leg">Nota: ${esc(nota)}</div>`:'')+
+  (J.nota?`<div class="leg">🐉 ${J.nota}</div>`:'')+
   (J.cond.length?`<div class="leg">Quizá también: ${J.cond.map(u=>esc(u.n)).join(', ')} (el juego a veces las deja fuera aunque encajen).</div>`:'')+
   `<div class="leg">«gen» = generación de la tropa (fija sus horas y su cristal). 👆 Si hiciste esta mezcla, toca las que te salieron y regístralas abajo.</div></div>`}
 function sim(){
@@ -427,9 +440,10 @@ function sim(){
  [a,b].forEach(u=>{if(u.eq) h+=`<div class="leg">🐴 <b>${u.n}</b>: si lo subiste al caballo desde un ${u.eq}, el juego lo mezcla con <b>${f(u.pw)}</b> de poder (el del ${u.eq}), no con su poder real ${f(u.pc)}. El juego mismo avisa que no conviene mezclarlo. Si salió del Soul Mixer, cuenta su poder real.</div>`});
  if(jin.length) h+=`<div class="leg">🐉 ${jin.map(u=>u.n+(u.dr?`: poder real <b>${f(u.pc)}</b>, pero en el Soul Mixer cuenta <b>${f(u.pw)}</b> (su dragón ${u.dr} + 20 %)`:'')).join(' · ')}.</div>`;
  if(nomix(a,b)){h+=`<p class="warn">Las almas se rechazan: el juego no deja mezclar ${a.n} con ${b.n} (comprobado en el juego).</p>`;$('sres').innerHTML=h;return}
+ if(!mixable(a,b)&&(etapa(a)!=null||etapa(b)!=null)){const ea=etapa(a),eb=etapa(b);h+=`<p class="warn">🐉 Tanda por etapas: ${ea!=null&&ea===eb?`las tropas de la cima (${ETAPAS[ea].map(id=>U.get(id)?U.get(id).n:'').join(', ')} y la Diosa elemental de la luz) ya no se mezclan.`:`solo se mezclan dos tropas de la <b>misma etapa</b>${ea!=null?` (${a.n}: etapa ${ea+1})`:''}${eb!=null?` (${b.n}: etapa ${eb+1})`:''}. Los jinetes cuentan como su dragón.`}</p>`;$('sres').innerHTML=h;return}
  if(!mixable(a,b)){const hi=a.pw>=b.pw?a:b,lo=hi===a?b:a;h+=`<p class="warn">Las almas se rechazan: la diferencia de poder es demasiado grande. Con ${hi.n} (${f(hi.pw)}), la otra tropa necesita al menos ${f(minPareja(hi.pw))} de poder, y ${lo.n} tiene ${f(lo.pw)}.</p>`;$('sres').innerHTML=h;return}
  [a,b].forEach(u=>{if(u.g==='DragonRider'&&!u.dr) h+=`<div class="leg">🐉 <b>${u.n}</b>: no encontramos su dragón sin jinete, así que aquí usamos su poder real (${u.pw.toLocaleString('es')}). Su valor de mezcla está pendiente.</div>`});
- h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder${(()=>{const e=juegoEsp(a,b);return e?` (en promedio ~${f(e.pw)})`:''})()}.</div>`;
+ if(etapa(a)!=null)h+=`<div>🐉 Tanda por etapas: sale una tropa de la <b>etapa ${etapa(a)+2}</b> (no depende de la suma de poder).</div>`; else h+=`<div>Suma <b>${f(S)}</b> → sale una tropa más fuerte que la mejor de las dos: de <b>${f(lo)}</b> a <b>${f(hi)}</b> de poder${(()=>{const e=juegoEsp(a,b);return e?` (en promedio ~${f(e.pw)})`:''})()}.</div>`;
  h+=genInfo(hi,lo);
  const LL= ra==='L' && rb==='L';
  const known = ra&&rb;
