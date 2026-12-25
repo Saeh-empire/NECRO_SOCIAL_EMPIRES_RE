@@ -4,7 +4,7 @@
 // Nunca se guarda: config.js, la base del gremio (Google), la música ni nada de otros sitios.
 // Al instalar solo se guarda lo mínimo para abrir sin conexión; el resto de páginas se guarda al visitarlas.
 // Las imágenes tienen tope: al pasarlo se borran las más antiguas (las animaciones van aparte, con tope más bajo).
-const V = 'necros-v3';
+const V = 'necros-v4';
 const PAGINAS = 'necros-paginas-' + V, IMAGENES = 'necros-imagenes-' + V, ANIMS = 'necros-anim-' + V;
 const BASE = ['./', './index.html', './404.html', './emblema.png', './icon-192.png'];
 const TOPE = { [IMAGENES]: 700, [ANIMS]: 40 };   // nº de archivos guardados como máximo
