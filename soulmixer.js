@@ -19,9 +19,9 @@ const minPareja=x=>{ let m=0; for(const [t,v] of MINP) if(x>=t) m=v; return m};
 const comp=(a,b)=>Math.min(a,b)>=minPareja(Math.max(a,b));
 // Parejas que el juego rechaza aunque el poder encaje (Dragón dinastía + Jinete de Dragón negro: comprobado por Saeh el 03/12/2026).
 const NOMIX=new Set(['2013+837']), nomix=(a,b)=>!!(a.id&&b.id&&NOMIX.has([String(a.id),String(b.id)].sort().join('+'))), mixable=(a,b)=>comp(a.pw,b.pw)&&!nomix(a,b);
-function drawInv(){$('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
+function drawInv(){if(!$('inv'))return; $('inv').innerHTML=inv.map((id,k)=>{const u=U.get(id);return u?`<span class="chip">${u.n}<b>${f(u.pw)}</b><button data-k="${k}" title="Quitar">×</button></span>`:''}).join('')||'<i>Sin tropas todavía</i>';
  $('inv').querySelectorAll('button').forEach(b=>b.onclick=()=>{inv.splice(+b.dataset.k,1);save();drawInv();route()})}
-$('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
+if($('addb'))$('addb').onclick=()=>{const u=byName.get($('addu').value.trim().toLowerCase());if(u){inv.push(u.id);save();$('addu').value='';drawInv();route()}};
 // «Centro» de respaldo (hoja de Saeh, 10/12/2026). Solo se usa si las reglas del juego no encuentran ninguna tropa conocida para la pareja.
 const ESP=(S,mx)=>S*(0.83-0.23*(S-mx)/mx);
 // ---- Reglas sacadas de las listas reales de «Probabilidades» del juego (55 mezclas capturadas por Saeh, 24/12/2026) ----
@@ -118,33 +118,34 @@ function plan(start,t,mode,cry,needL){
  return null}
 
 let TPK=5;
+// Parejas del Códice que pueden dar la tropa t, ordenadas por % según las reglas del juego (ya no se usan las tropas de cada uno).
 function topPairs(t){
- const P=t.pw, needL=KR[t.id]==='L', invL=(typeof inv!=='undefined'?inv:[]).map(String), cuenta=new Map(); invL.forEach(i=>cuenta.set(i,(cuenta.get(i)||0)+1));
- const A=[...cuenta.keys()].map(i=>U.get(i)).filter(u=>u&&u.pw>0&&u.id!==t.id).sort((a,b)=>a.pw-b.pw), PW=A.map(u=>u.pw); // solo tus tropas
- const pool=[...U.values()].filter(u=>u.pw>0&&u.g!=='DragonRider').map(u=>u.pw).sort((a,b)=>a-b);
- const cnt=(lo,hi)=>{let l=0,h=pool.length;while(l<h){const m=(l+h)>>1;pool[m]<lo?l=m+1:h=m}let a=l;l=a;h=pool.length;while(l<h){const m=(l+h)>>1;pool[m]<=hi?l=m+1:h=m}return Math.max(1,l-a-1)};
- const own=new Set((typeof inv!=='undefined'?inv:[]).map(String)), R=[];
+ if(topPairs.c&&topPairs.c.id===t.id&&topPairs.c.n===(typeof GUILD!=='undefined'?GUILD.length:0))return topPairs.c.r;
+ const P=t.pw, needL=KR[t.id]==='L', R=[], seen=new Set();
  // confirmadas por el gremio
- const seen=new Set();
- (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b&&cuenta.has(a.id)&&cuenta.has(b.id)&&(a.id!==b.id||cuenta.get(a.id)>1))R.push({a,b,known:true,n:g.length,sc:-10+1/g.length})}});
- for(let i=0;i<A.length;i++){const a=A[i]; if(a.pw>=P)break;
-  for(let j=i;j<A.length;j++){const b=A[j]; if(b.pw>=P)break; if(i===j&&cuenta.get(a.id)<2)continue; if(!mixable(a,b))continue;
-   const S=a.pw+b.pw, mx=b.pw, lo=bandLo(S,mx), hi=Math.max(bandHi(S),lo); if(P<lo||P>hi)continue;
+ (typeof GUILD!=='undefined'?GUILD:[]).forEach(m=>{if(seen.has(m.pareja))return; const g=gres({id:m.u1_id},{id:m.u2_id}); if(g&&g.some(u=>u.id===t.id)){seen.add(m.pareja); const a=U.get(String(m.u1_id)),b=U.get(String(m.u2_id)); if(a&&b)R.push({a,b,known:true,n:g.length,sc:-10+1/g.length})}});
+ const A=[...U.values()].filter(u=>u.pw>0&&u.pw<P&&u.id!==t.id&&!u.nest).sort((a,b)=>a.pw-b.pw), Smin=P/0.905, Smax=P/0.55;
+ for(let i=0;i<A.length;i++){const a=A[i];
+  for(let j=i;j<A.length;j++){const b=A[j], S=a.pw+b.pw; if(S<Smin)continue; if(S>Smax)break; if(!mixable(a,b))continue;
+   const mx=b.pw, lo=bandLo(S,mx), hi=Math.max(bandHi(S),lo); if(P<lo||P>hi)continue;
    const k=[a.id,b.id].sort().join('+'); if(seen.has(k))continue;
-   const JP=juegoPred(a,b), hit=JP.list.find(x=>x.id===t.id), tal=(JP.cond||[]).concat(JP.otras||[]).some(u=>u.id===t.id); if(JP.list.length&&!hit&&!tal)continue;
-   const c=Math.min(hi,Math.max(ESP(S,mx),lo)), n=hit?Math.max(1,Math.round(100/hit.p)):cnt(lo,hi), pj=hit?hit.p:null, Lok=!needL||(KR[a.id]==='L'&&KR[b.id]==='L');
-   R.push({a,b,known:false,n,pj,sc:-(pj!=null?pj/100:1/n)+Math.abs(P-c)/P*0.02+(pj==null&&!Lok?1:0)+(own.has(a.id)?-0.6:0)+(own.has(b.id)?-0.6:0),Lok})}}
+   const JP=juegoPred(a,b), hit=JP.list.find(x=>x.id===t.id), o=(JP.otras||[]).length;
+   let p;
+   if(hit)p=JP.conf?hit.p:hit.p*JP.list.length/(JP.list.length+o);   // si caben tropas nunca vistas, el % real puede ser menor
+   else if((JP.otras||[]).some(u=>u.id===t.id)){const r=rarJ(t)??3, mismo=JP.list.filter(x=>x.r===r), m=mismo.reduce((s2,x)=>s2+x.p,0)||(JP.list.length?(r===4?3:97):100);
+    p=m/(mismo.length+JP.otras.filter(u=>(rarJ(u)??3)===r).length)}
+   else continue;
+   R.push({a,b,known:false,conf:JP.conf,pj:p,nunca:!hit,n:Math.max(1,Math.round(100/p)),sc:-(p/100)-(JP.conf?0.001:0)})}}
  R.sort((x,y)=>x.sc-y.sc);
- // variedad: que una misma tropa no repita más de 2 veces en la lista
  const uses=new Map(), D=[], rest=[];
  R.forEach(x=>{const ua=uses.get(x.a.id)||0, ub=uses.get(x.b.id)||0; if(x.known||(ua<2&&ub<2)){D.push(x);uses.set(x.a.id,ua+1);uses.set(x.b.id,ub+1)}else rest.push(x)});
- return {L:D.concat(rest), needL};
+ const r={L:D.concat(rest), needL}; topPairs.c={id:t.id,n:(typeof GUILD!=='undefined'?GUILD.length:0),r}; return r;
 }
-function topHtml(t){if(!(typeof inv!=='undefined'&&inv.length))return '';const {L,needL}=topPairs(t); if(!L.length)return `<p class="warn">Ninguna pareja de tus tropas puede dar ${t.n} en una sola mezcla. Mira abajo el plan por pasos.</p>`;
+function topHtml(t){const {L,needL}=topPairs(t); if(!L.length)return `<p class="warn">Según las reglas del juego, ninguna pareja de tropas conocidas da ${t.n} en una sola mezcla. Puede que salga de una pareja que todavía nadie registró.</p>`;
  const own=new Set((typeof inv!=='undefined'?inv:[]).map(String)), fn=u=>`${u.n} <b style="color:#e0b43a">${f(u.pw)}</b>`;
  const show=L.slice(0,TPK);
- return `<div class="pkbar" style="margin-top:10px"><b>🎯 Parejas de tus tropas que pueden darte ${t.n}</b> <span style="font-size:12.5px;opacity:.8">(${L.length} posibles · de más a menos probable)</span><ol style="margin:6px 0 0 20px;padding:0">`+
-  show.map(x=>`<li style="margin:3px 0">${x.known?'✅ ':''}${fn(x.a)} + ${fn(x.b)} → ${x.known?`<span style="color:#4bd57f">confirmada por el gremio: 1 de ${x.n} resultados</span>`:`${x.pj!=null?`~<b>${x.pj>=1?Math.round(x.pj):x.pj.toFixed(1).replace('.',',')} %</b> según las reglas del juego`:`sin %: ${esc(t.n)} no se ha visto salir de una mezcla`}`}</li>`).join('')+
+ return `<div class="pkbar" style="margin-top:10px"><b>🎯 Parejas que pueden darte ${t.n}</b> <span style="font-size:12.5px;opacity:.8">(${L.length} posibles · de más a menos probable)</span><ol style="margin:6px 0 0 20px;padding:0">`+
+  show.map(x=>`<li style="margin:3px 0">${x.known?'✅ ':''}${fn(x.a)} + ${fn(x.b)} → ${x.known?`<span style="color:#4bd57f">confirmada por el gremio: 1 de ${x.n} resultados</span>`:`${x.pj!=null?`~<b>${x.pj>=1?Math.round(x.pj):x.pj.toFixed(1).replace('.',',')} %</b> ${x.conf?'(lista exacta del juego)':x.nunca?'(estimado: nadie la ha visto salir todavía)':'según las reglas del juego'}`:`sin %: ${esc(t.n)} no se ha visto salir de una mezcla`}`}</li>`).join('')+
   `</ol><div style="display:flex;gap:6px;margin-top:6px">${L.length>TPK?`<button type="button" class="b" id="tpmore">Ver ${Math.min(L.length,TPK+10)-TPK} más</button>`:''}${TPK>5?`<button type="button" class="b" id="tpless">Ver menos</button>`:''}</div>
   <div style="font-size:12.5px;opacity:.85;margin-top:6px">El % sale de las reglas del juego (franja de poder, tipo, rareza y pesos). Es exacto en las parejas ya capturadas del juego y aproximado en el resto.</div></div>`}
 document.addEventListener('click',e=>{if(e.target.id==='tpmore'){TPK+=10;route()} if(e.target.id==='tpless'){TPK=5;route()}});
@@ -160,10 +161,10 @@ function usoArena(cnt){const usa=new Map(); ALIG.forEach(L=>{const cap=L[1], poo
  pool.sort((x,y)=>y.pw-x.pw); const m=new Map(); pool.slice(0,20).forEach(u=>m.set(u.id,(m.get(u.id)||0)+1)); m.forEach((k,id)=>usa.set(id,Math.max(usa.get(id)||0,k)))}); return usa}
 function deltaArena(cnt,a,b,esp){const c2=new Map(cnt); [a,b].forEach(u=>c2.set(u.id,(c2.get(u.id)||0)-1));
  return ALIG.map(L=>({liga:L[0],d:Math.round(equipoPw(L,c2,esp)-equipoPw(L,cnt,0))}))}
-function mejores(){const el=$('mejores'); if(!el)return;
+function mejores(){const el=$('mejores'); if(!el||!$('addu'))return;
  const cuenta=new Map(); inv.forEach(i=>cuenta.set(String(i),(cuenta.get(String(i))||0)+1));
  const A=[...cuenta.keys()].map(i=>U.get(i)).filter(u=>u&&u.pw>0);
- if(A.length<2&&!(A.length===1&&cuenta.get(A[0].id)>1)){el.innerHTML='<p class="note" style="display:flex;gap:10px;align-items:center"><img src="mascota/pensando.webp" alt="" style="width:70px">Agrega tus tropas en <a href="herramientas.html#tropas">🎒 Mis tropas</a> y aquí verás qué mezclas te conviene hacer.</p>';return}
+ if(A.length<2&&!(A.length===1&&cuenta.get(A[0].id)>1)){el.innerHTML='<p class="note" style="display:flex;gap:10px;align-items:center"><img src="mascota/pensando.webp" alt="" style="width:70px">Agrega tus tropas en <a href="herramientas.html#tropas">🎒 Tus tropas</a> y aquí verás qué mezclas te conviene hacer.</p>';return}
  let cr=null; try{const v=localStorage.getItem('necros_cristales'); if(v!==null&&v!=='')cr=Math.max(0,parseInt(v)||0)}catch(e){}
  const tope=Math.max(...A.map(u=>u.pw)), usa=usoArena(cuenta);
  const sobra=(u,k)=>(cuenta.get(u.id)||0)-(usa.get(u.id)||0)>=k; // «sobrante»: no está en ningún equipo de Arena (o es copia de más)
@@ -358,26 +359,14 @@ document.addEventListener('dragover',e=>{if($('mxfile')&&e.dataTransfer&&[...e.d
 document.addEventListener('paste',e=>{if(!$('mxfile'))return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;const fs=[...(e.clipboardData&&e.clipboardData.files||[])].filter(f=>f.type.startsWith('image/'));if(fs.length){e.preventDefault();mxEncolar(fs)}});
 
 function route(){
- const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige una tropa para ver el plan.';return}
+ const t=byName.get($('tg').value.trim().toLowerCase()); if(!t){$('res').textContent='Elige una tropa.';return}
  if(route.last!==t.id){TPK=5;route.last=t.id}
  if(t.g==='DragonRider'){$('res').innerHTML=`<p class="warn">🐉 <b>${t.n}</b> no sale del Soul Mixer: los jinetes se consiguen <b>domando a su dragón</b>${t.dr?` (${t.dr})`:''}. Busca mejor cómo conseguir ese dragón.</p>`;return}
  const P=t.pw; if(!P){$('res').innerHTML=`<div class="big">${t.n}</div><p class="warn">Esta tropa no tiene poder conocido, así que no se puede planear.</p>`;return}
- const cry=$('cry')?$('cry').checked:true, needL=KR[t.id]==='L';
- const start=inv.map(id=>U.get(id)).filter(u=>u&&u.pw>0).map(u=>({id:u.id,n:u.n,pw:u.pw,L:KR[u.id]==='L'}));
- let h=`<div class="big">${t.n} · poder ${f(P)}${needL?' · <span style="color:#d8323c">Legendaria</span>':''}</div><div>Necesitas dos tropas compatibles que sumen entre <b>${f(P/0.90)}</b> y <b>${f(P/0.552)}</b> (lo ideal, cerca de <b>${f(P/0.68)}</b>).</div>`;
+ const needL=KR[t.id]==='L';
+ let h=`<div class="big">${t.n} · poder ${f(P)}${needL?' · <span style="color:#d8323c">Legendaria</span>':''}</div>`;
+ const g=genDe(P); h+=`<div class="leg">Gen. ${GENS[g][0]}: la mezcla que la da tarda ${horasTxt(g)} y pide ${g+1} 💎 para recuperar las dos tropas.</div>`;
  h+=topHtml(t);
- if(!start.length){$('res').innerHTML=h+'<p class="warn">Agrega tus tropas en el paso 2 para calcular el plan.</p>';return}
- plan.lento=false; const E=plan(start,t,'exp',cry,needL);
- if(!E){$('res').innerHTML=h+(plan.lento?`<p class="warn">El cálculo con tantas tropas tardaba demasiado y lo detuve. Prueba con una meta menor o quita tropas que no vayas a mezclar.</p>`:(P<Math.max(...start.map(x=>x.pw))?`<p class="warn">Con tus tropas actuales no encontré un camino a ${t.n}: para llegar hacen falta parejas compatibles más débiles que ${f(P)} y no tienes suficientes. Agrega más tropas o elige otra meta.</p>`:`<p class="warn">Con tus tropas actuales no se llega a ${t.n} en 9 mezclas o menos: está demasiado lejos de tu tropa más fuerte. Apunta primero a una meta intermedia.</p>`));return}
- const nm=u=>u.gen?`<i>${u.n}</i>`:u.n, fin=E.fin[0];
- if(!E.steps.length){h+=`<p class="ok">¡Ya puedes intentarlo!</p><ol>`+E.fin.map(x=>`<li>${x.known?'✅ ':''}<b>${x.a.n} + ${x.b.n}</b>${x.known?' (registrada por el gremio: '+t.n+' sale en su lista)':` (suma ${f(x.a.pw+x.b.pw)})`}${needL&&!(x.a.L&&x.b.L)?' · <span style="color:#e08a3c">no son dos Legendarias: solo 3 % de Legendaria</span>':''}</li>`).join('')+'</ol>'}
- else{
-  h+=`<p class="ok">Plan óptimo: ${E.steps.length+1} mezcla${E.steps.length?'s':''} en total.</p><ol>`+E.steps.map((x,i)=>`<li><b>${nm(x.a)} + ${nm(x.b)}</b> → ${x.o.known?`✅ registrada por el gremio: sale una de ${x.o.known.map(u=>u.n+' ('+f(u.pw)+')').join(', ')}`:`sale una tropa de <b>${f(x.o.lo)}</b> a <b>${f(x.o.hi)}</b> de poder (lo esperado, ~${f(x.nw.pw)})`} = <i>${x.nw.n}</i>${x.nw.L?' · Legendaria':''}</li>`).join('')
-   +`<li><b>${nm(fin.a)} + ${nm(fin.b)}</b> → aquí ya puede salir <b>${t.n}</b>${needL&&!(fin.a.L&&fin.b.L)?' · <span style="color:#e08a3c">ojo: no son dos Legendarias, solo 3 % de Legendaria</span>':''}</li></ol>`;
-  h+=`<div style="font-size:12.5px;opacity:.85;margin-top:6px">Después de cada mezcla, agrega en el paso 2 lo que te salió de verdad: el plan se recalcula con eso.</div>`;
-  h+=`<div>Cada mezcla pide de 1 a 8 cristales de almas y de 5 a 106 horas, según la generación de la tropa que salga: A 5 h · B 8 h · C 16 h · D 24 h · E 36 h · F 48 h · G 72 h · H 106 h. Los héroes (Thor, Valquiria…) se consumen y no van al Cementerio de Héroes.</div>`;
- }
- h+=`<div class="warn">Es una estimación por rango de poder. Las parejas con ✅ ya las registró el gremio y son seguras. En las demás, cada pareja tiene una lista fija: antes de mezclar, mira «Posibles resultados» y comprueba qué puede salir.</div>`;
  $('res').innerHTML=h;
 }
 $('tg').addEventListener('input',route); if($('cry')){try{$('cry').checked=localStorage.getItem('necros_cry')!=='0'}catch(e){} $('cry').addEventListener('change',()=>{try{localStorage.setItem('necros_cry',$('cry').checked?'1':'0')}catch(e){} route()})}
