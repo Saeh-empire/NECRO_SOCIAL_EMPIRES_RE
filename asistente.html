@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Asistente Necros · Empires Reborn</title><script>var RUTA_ON=true</script><script>if(/[?&]mini=1/.test(location.search))document.documentElement.classList.add("mini")</script><style>html.mini .guard,html.mini header.hd,html.mini footer.ft,html.mini #subir,html.mini #sug,html.mini #sugb,html.mini .frase,html.mini #nieblaw,html.mini .niebla,html.mini #nov,html.mini .wrapp>.intro,html.mini .cuenta{display:none!important}html.mini body{padding:0!important;margin:0!important;background:#0f0f11!important}html.mini main,html.mini .wrap,html.mini .wrapp{padding-top:6px!important;margin-top:0!important}</style><meta name="robots" content="noindex,nofollow"><script src="config.js"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151517"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Necros"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="emblema.png"><style>*{box-sizing:border-box}
+<title>Asistente Necros · Empires Reborn</title><script>var RUTA_ON=true</script><script>if(/[?&]mini=1/.test(location.search))document.documentElement.classList.add("mini")</script><style>html.mini .guard,html.mini header.hd,html.mini footer.ft,html.mini #subir,html.mini #sug,html.mini #sugb,html.mini .frase,html.mini #nieblaw,html.mini .niebla,html.mini #nov,html.mini .wrapp>.intro,html.mini .cuenta{display:none!important}html.mini body{padding:0!important;margin:0!important;background:#0f0f11!important}html.mini main,html.mini .wrap,html.mini .wrapp{padding-top:6px!important;margin-top:0!important}</style><meta name="robots" content="noindex,nofollow"><script src="config.js"></script><script src="arena.js?v=1"></script><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#151517"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Necros"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"><link rel="icon" href="emblema.png"><style>*{box-sizing:border-box}
 body{margin:0;font:15px/1.35 'Trebuchet MS',system-ui,sans-serif;color:#2a1a0c;
  background:repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 2px,transparent 2px 46px),#5a3417}
 header{text-align:center;padding:28px 16px 6px}
@@ -545,14 +545,17 @@ const F=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LISTA=[...U.values()].filter(u=>!u.nest&&u.n);
 const IDX=LISTA.map(u=>({u,k:N(u.n)})).sort((a,b)=>b.k.length-a.k.length);
-const STOP=new Set('que q se si me mi mis tu tus con y o de del la el los las un una unos unas al a en por para lo le les es son sale salen saldria puede pueden puedo podria mezclo mezclar mezcla mezclas mezclando mezclarlo combino combinar junto juntar hago hacer como cual cuales quien quienes donde cuando cuanto cuanta cuantos poder fuerza tiene tengo dame dime sobre info informacion datos tropa tropas unidad unidades esta este eso esa conviene mejor mejores consigo conseguir obtengo obtener saco sacar llego llegar ruta camino necesito quiero ver busca buscar sirve hola oye favor gracias contra cristal cristales'.split(' '));
+const STOP=new Set('que q se si me mi mis tu tus con y o de del la el los las un una unos unas al a en por para lo le les es son sale salen saldria puede pueden puedo podria mezclo mezclar mezcla mezclas mezclando mezclarlo combino combinar junto juntar hago hacer como cual cuales quien quienes donde cuando cuanto cuanta cuantos poder fuerza tiene tengo dame dime sobre info informacion datos tropa tropas unidad unidades esta este eso esa conviene mejor mejores consigo conseguir obtengo obtener saco sacar llego llegar ruta camino necesito quiero ver busca buscar sirve hola oye favor gracias contra cristal cristales arena liga ligas tier list tierlist recluta soldado comandante emperador temporada temporadas corona coronas entra entran entraria habilidad habilidades hace stats estadisticas ficha ataque vida alcance velocidad poblacion reglas regla funciona'.split(' '));
 const GEN=new Set(['dragon','draggy','jinete','mago','guerrero','caballero','golem','yeti','arquero','dragones','gigante','rey','reina','elfo','orco','trol','titan','fenix','tigre','espiritu','bahamut','epico','legendario']);
 function misIds(){return (typeof inv!=='undefined'&&Array.isArray(inv))?inv.map(String):[]}
 function preferir(c){const mios=new Set(misIds());return c.sort((a,b)=>(mios.has(b.id)-mios.has(a.id))||(a.n.length-b.n.length)||(b.pw-a.pw))[0]}
 function dice(a,b){if(a===b)return 1;const g=s=>{const r=new Map();for(let i=0;i<s.length-1;i++){const k=s.slice(i,i+2);r.set(k,(r.get(k)||0)+1)}return r};const A=g(a),B=g(b);let m=0;A.forEach((v,k)=>{m+=Math.min(v,B.get(k)||0)});return 2*m/Math.max(1,a.length+b.length-2)}
+// Apodos y formas cortas que usa el gremio → nombre del Códice
+const ALIAS=[['diosa de la luz','diosa elemental de la luz'],['diosa luz','diosa elemental de la luz'],['dios de la luz','dios elemental de la luz'],['dios luz','dios elemental de la luz'],['coloso de la luz','coloso elemental de la luz'],['coloso luz','coloso elemental de la luz'],['bahamut supremo','dragon bahamut supremo'],['faraon','dragon bahamut faraon'],['espartano','espadachin espartano']];
+function alias(n){let t=' '+n+' '; ALIAS.forEach(([a,b])=>{if(!t.includes(' '+b+' '))t=t.split(' '+a+' ').join(' '+b+' ')}); return t.trim()}
 // Busca tropas en el texto: nombre completo, luego parte del nombre, luego con faltas de ortografía.
 function tropas(q){
- let t=' '+N(q).replace(/\+/g,' + ')+' '; const out=[];
+ let t=' '+alias(N(q)).replace(/\+/g,' + ')+' '; const out=[];
  for(const e of IDX){let i; while((i=t.indexOf(' '+e.k+' '))>=0){out.push({u:e.u,p:i}); t=t.slice(0,i+1)+'#'.repeat(e.k.length)+t.slice(i+1+e.k.length)}}
  let w=t.trim().split(' ').map((x,i)=>({x,i}));
  const libres=()=>w.filter(o=>o.x&&!o.x.includes('#'));
@@ -562,6 +565,7 @@ function tropas(q){
    const pal=seg.map(o=>o.x); if(STOP.has(pal[0])||STOP.has(pal[n-1]))continue; if(n===1&&(GEN.has(pal[0])||pal[0].length<4||/^\d+$/.test(pal[0])))continue;
    const p=pal.join(' ');
    let c=LISTA.filter(u=>(' '+N(u.n)+' ').includes(' '+p+' '));
+   if(!c.length&&n===1&&p.length>=4){const pc=LISTA.filter(u=>N(u.n).split(' ').some(x=>x.length>p.length&&x.startsWith(p))); if(pc.length&&pc.length<=4)c=pc}   // nombre a medias: «neptu» → Neptuno
    if(!c.length&&p.length>=5){let best=0;LISTA.forEach(u=>{const k=N(u.n);const kw=k.split(' ');
      for(let j=0;j+n<=kw.length;j++){const d=dice(p,kw.slice(j,j+n).join(' '));if(d>best+.001){best=d;c=[u]}else if(Math.abs(d-best)<.001&&d>0)c.push(u)}});
      if(best<.78)c=[]}
@@ -571,12 +575,13 @@ function tropas(q){
  return out.sort((a,b)=>a.p-b.p).map(o=>o.u);
 }
 const RX={
- ruta:/\b(como|donde) (la |lo |los |las )?(consigo|obtengo|saco|llego|consigue|obtiene|consigues|saco)\b|\bconseguir\b|\bobtener\b|\bruta\b|\bllegar a\b|\bcamino (a|hacia|para)\b|\bplan para\b/,
+ ruta:/\b(como|donde) (la |lo |los |las )?(consigo|cosigo|consigno|obtengo|saco|llego|consigue|obtiene|consigues|saco)\b|\bconsig|\bobten|\bmejor(es)? mezcla(s)? para\b|\bconseguir\b|\bobtener\b|\bruta\b|\bllegar a\b|\bcamino (a|hacia|para)\b|\bplan para\b/,
  dedonde:/\bde (donde|que) (sale|salio|mezcla)\b|\bque mezcla (da|saca|sale)\b|\bquien da\b|\bsale de que\b|\bde que pareja\b/,
  conque:/\bcon (que|quien|quienes|cual|cuales)\b|\bpareja(s)?\b|\bcompatible(s)?\b|\bse mezcla\b|\bpuedo mezclar\b(?!.*\bcon\b)/,
  mejores:/\bque (mezclo|mezclar|me conviene|deberia mezclar|hago)\b|\bsugerencia|\brecomienda|\bmejorar\b|\bmejores mezclas\b|\bque me conviene\b/,
  mis:/\bmis tropas\b|\bque tropas tengo\b|\bque tengo\b|\bmi inventario\b|\bmi almacen\b/,
  reglas:/\bregla(s)?\b|\bcomo funciona\b|\bque se puede mezclar\b|\blimite(s)?\b|\bescalon/,
+ arena:/\barena\b|\bliga(s)?\b|\btier ?list\b|\btierlist\b|\brecluta\b|\bsoldado\b|\bcomandante\b|\bemperador\b|\btemporada(s)?\b|\bcorona(s)?\b|\bjcj\b|\bpvp\b/,
  hola:/^(hola|buenas|hey|ola|saludos|buenos dias|buenas tardes|buenas noches)\b/,
  ayuda:/\bayuda\b|\bque (puedes|sabes) hacer\b|\bque haces\b|\bcomo (te )?uso\b/
 };
@@ -584,10 +589,11 @@ function entender(q){
  const n=N(q), T=tropas(q);
  let it=null;
  if(RX.hola.test(n)&&!T.length)it='hola'; else if(RX.ayuda.test(n)&&!T.length)it='ayuda';
+ else if(RX.arena.test(n)&&T.length<=1)it='arena';
  else if(T.length>=2)it='mezcla';
  else if(T.length===1){it=RX.ruta.test(n)?'ruta':RX.dedonde.test(n)?'dedonde':RX.conque.test(n)?'conque':'info'}
  else it=RX.mis.test(n)?'mis':RX.mejores.test(n)?'mejores':RX.reglas.test(n)?'reglas':null;
- return {it,T};
+ return {it,T,q};
 }
 // ---- Capa 2: Gemini Nano (IA dentro de Chrome, sin servidores ni límites) ----
 const IA={ok:false,ses:null,estado:'no'};
@@ -596,9 +602,9 @@ async function iaEstado(){try{if(!('LanguageModel' in self))return IA.estado='no
  IA.estado=a; IA.ok=a==='available'; return a}catch(e){return IA.estado='no'}}
 async function iaSesion(monitor){if(IA.ses)return IA.ses; IA.ses=await LanguageModel.create({
   expectedInputs:[{type:'text',languages:['es']}],expectedOutputs:[{type:'text',languages:['es']}],monitor,
-  initialPrompts:[{role:'system',content:'Clasificas preguntas sobre el juego Empires Reborn para un asistente de gremio. Devuelve solo JSON. intencion: "mezcla" (qué sale de mezclar dos tropas), "conque" (con qué tropas se mezcla una), "ruta" (cómo conseguir una tropa), "dedonde" (de qué mezcla sale una tropa), "info" (datos o poder de una tropa), "mejores" (qué mezclas me conviene hacer), "mis" (mis tropas), "reglas" (reglas de mezcla), "hola", "ayuda" u "otra". tropas: los nombres de tropas tal como aparecen en la pregunta, sin inventar.'}]}); IA.ok=true; return IA.ses}
-async function iaEntender(q){try{const s=await iaSesion(); const r=await s.clone().then(c=>c.prompt(q,{responseConstraint:{type:'object',properties:{intencion:{type:'string',enum:['mezcla','conque','ruta','dedonde','info','mejores','mis','reglas','hola','ayuda','otra']},tropas:{type:'array',items:{type:'string'},maxItems:2}},required:['intencion','tropas']}}));
- const j=JSON.parse(r); let T=[]; (j.tropas||[]).forEach(x=>{const f=tropas(x);if(f.length)T.push(f[0])}); return {it:j.intencion==='otra'?null:j.intencion,T,ia:true}}catch(e){return null}}
+  initialPrompts:[{role:'system',content:'Clasificas preguntas sobre el juego Empires Reborn para un asistente de gremio. Devuelve solo JSON. intencion: "mezcla" (qué sale de mezclar dos tropas), "conque" (con qué tropas se mezcla una), "ruta" (cómo conseguir una tropa), "dedonde" (de qué mezcla sale una tropa), "info" (datos o poder de una tropa), "mejores" (qué mezclas me conviene hacer), "mis" (mis tropas), "reglas" (reglas de mezcla), "arena" (Arena, ligas, tier list, coronas, si una tropa entra en una liga), "hola", "ayuda" u "otra". tropas: los nombres de tropas tal como aparecen en la pregunta, sin inventar.'}]}); IA.ok=true; return IA.ses}
+async function iaEntender(q){try{const s=await iaSesion(); const r=await s.clone().then(c=>c.prompt(q,{responseConstraint:{type:'object',properties:{intencion:{type:'string',enum:['mezcla','conque','ruta','dedonde','info','mejores','mis','reglas','arena','hola','ayuda','otra']},tropas:{type:'array',items:{type:'string'},maxItems:2}},required:['intencion','tropas']}}));
+ const j=JSON.parse(r); let T=[]; (j.tropas||[]).forEach(x=>{const f=tropas(x);if(f.length)T.push(f[0])}); return {it:j.intencion==='otra'?null:j.intencion,T,q,ia:true}}catch(e){return null}}
 // ---- Capa 1: herramientas ----
 const img=u=>u&&u.m?`<img src="mini/${u.base||u.id}.webp" alt="" loading="lazy">`:'';
 const RNN={N:'Normal',S:'Especial',R:'Rara',E:'Épica',L:'Legendaria'};
@@ -608,31 +614,85 @@ const ir=(h,t)=>`<a class="ab" href="${h}" target="_top">${t}</a>`;
 function topeDe(p){let m=0;LISTA.forEach(u=>{if(u.pw>m&&comp(p,u.pw))m=u.pw});return m}
 function R_mezcla(a,b){$('s1').value=a.n;$('s2').value=b.n;sim();const h=$('sres').innerHTML;
  return `<div class="asr">${h}</div>${ir('mezclador.html#sim='+a.id+','+b.id,'🧪 Abrir en el Soul Mixer')}`}
-function R_ruta(t){$('tg').value=t.n;route();const sin=!misIds().length;
- return `<div class="asr">${$('res').innerHTML}</div>`}
-function R_conque(a){const mios=[...new Set(misIds())].map(i=>U.get(i)).filter(u=>u&&u.pw>0&&!u.nest);
- const ok=mios.filter(u=>(u.id!==a.id||misIds().filter(x=>x===a.id).length>1)&&mixable(a,u)).sort((x,y)=>y.pw-x.pw);
+// ---- Datos del Códice (ataque, vida, habilidades…): se leen de codice.html la primera vez que hacen falta ----
+let COD=null, CODP=null;
+function codice(){if(COD)return Promise.resolve(COD); if(CODP)return CODP;
+ CODP=fetch('codice.html').then(r=>r.text()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html'), M=new Map();
+  d.querySelectorAll('.card[data-id]').forEach(c=>{const st={}; c.querySelectorAll('.st>div').forEach(x=>{const k=x.querySelector('span'),v=x.querySelector('b'); if(k&&v)st[k.textContent.trim()]=v.textContent.trim()});
+   M.set(c.dataset.id,{pw:+c.dataset.pw||0,a:+c.dataset.a||0,l:+c.dataset.l||0,r:+c.dataset.r||0,v:+c.dataset.v||0,g:c.dataset.g||'',
+    tags:[...c.querySelectorAll('.tags .tag')].map(x=>x.textContent.trim()),hab:[...c.querySelectorAll('.ab .a')].map(x=>x.textContent.trim()),st})});
+  COD=M; return M}).catch(()=>{CODP=null; return null}); return CODP}
+const cod=u=>COD&&COD.get(String(u.base||u.id));
+const num=x=>+String(x||'').replace(/\./g,'').replace(',','.')||0;
+// ---- Arena (reglas en arena.js; la tier list del gremio se pide a la hoja) ----
+let TIERA=null; try{TIERA=JSON.parse(localStorage.getItem('necros_tier')||'null')}catch(e){}
+let TIERP=null;
+function tierGremio(){const api=(window.API_URL||'').trim(); if(!api||!window.necrosURL||!(window.necrosSesion&&necrosSesion()))return Promise.resolve(TIERA);
+ if(!TIERP)TIERP=fetch(necrosURL(api,'tier=1')).then(r=>r.json()).then(d=>{if(d&&d.ok){TIERA=d.tier||null; try{localStorage.setItem('necros_tier',JSON.stringify(TIERA))}catch(e){}} return TIERA}).catch(()=>TIERA);
+ return TIERP}
+const ligaEn=n=>{const L=LIGAS.find(l=>new RegExp('\\b'+l[0]+'\\b').test(n)); return L||null};
+const capTxt=L=>L[2]?`tropas de hasta <b>${F(L[2])}</b> de poder`:'todas las tropas, sin límite de poder';
+const esDragonA=u=>{const c=cod(u); return /dragon/i.test((c&&c.g)||u.g||'')||/^(Dios|Coloso|Pequeño dios)\b/.test(u.n)};
+function entraLiga(u,L){const c=cod(u), p=(c&&c.pw)||u.pc||u.pw, id=+(u.base||u.id); if(BAN[L[0]]&&BAN[L[0]].has(id))return {ok:false,p,ban:true}; return {ok:!L[2]||p<=L[2]||!!(PERM[L[0]]&&PERM[L[0]].has(id)),p}}
+function filaTier(u,L){const g=TIERA&&TIERA.ligas&&TIERA.ligas[L[0]]; if(!g||!g.filas)return null; for(const k of ['S','A','B','C','D'])if((g.filas[k]||[]).map(String).includes(String(u.base||u.id)))return k; return ''}
+async function R_arena(q,T){const n=N(q), L=ligaEn(n);
+ if(T&&T[0]){await codice(); await tierGremio(); return R_arenaTropa(T[0],L)}
+ if(/\btier|\bmejores\b|\btop\b|\branking\b|\bmejor equipo\b|\bque tropas\b/.test(n)||(L&&!/\bregla|\bcomo funciona|\bcorona|\btemporada/.test(n))){await tierGremio(); return R_tier(L||LIGAS[0])}
+ return R_arenaReglas()}
+function R_tier(L){const s=window.necrosSesion&&necrosSesion();
+ const g=TIERA&&TIERA.ligas&&TIERA.ligas[L[0]], otras=LIGAS.filter(x=>x!==L).map(x=>`<span class="ac" data-q="Tier list de ${x[1]}">🏆 ${x[1]}</span>`).join('');
+ if(!g||!g.filas)return `<p>🏆 <b>Tier list de ${L[1]}</b> (${capTxt(L)}): ${s?'todavía no hay una del gremio para esta liga. La arman los R4 en la página Arena, y cualquier miembro puede proponer cambios.':'🔒 la tier list del gremio solo se ve con sesión iniciada.'}</p><div class="acq">${otras}</div>${ir('herramientas.html','🏟️ Abrir la Arena')}`;
+ const fila=k=>{const ids=(g.filas[k]||[]).map(String); if(!ids.length)return ''; const us=ids.map(id=>U.get(id)||LISTA.find(u=>String(u.base)===id)).filter(Boolean);
+  return `<p><b>${k}:</b> ${us.map(u=>`<span class="ac" data-q="¿${E(u.n)} entra en ${L[1]}?">${img(u)}${E(u.n)}</span>`).join(' ')}</p>`};
+ let f=''; try{f=new Date(g.actualizado).toLocaleDateString('es',{day:'numeric',month:'long'})}catch(e){}
+ return `<p>🏆 <b>Tier list de ${L[1]}</b> del gremio (${capTxt(L)}).${f?` Actualizada el ${E(f)}${g.por?` por ${E(g.por)}`:''}.`:''}</p>${['S','A','B','C','D'].map(fila).join('')}<div class="acq">${otras}</div>${ir('herramientas.html','🏟️ Abrir la Arena')}`}
+function R_arenaTropa(u,L){const c=cod(u), ls=L?[L]:LIGAS;
+ const va=c?num(c.st['Vel. ataque'])||35:35, ap=c&&c.a&&c.l?Math.round(c.a*c.l/va):null;
+ const filas=ls.map(x=>{const e=entraLiga(u,x), t=e.ok?filaTier(u,x):null;
+  return `<li>${e.ok?'✅':'❌'} <b>${x[1]}</b>: ${e.ok?(x[2]&&e.p>x[2]?'entra (el juego la deja pasar del límite)':'entra'):e.ban?'prohibida en esta liga':`no entra (tiene ${F(e.p)} y el límite es ${F(x[2])})`}${t?` · en la tier list del gremio está en <b>${t}</b>`:''}</li>`}).join('');
+ const notas=[]; if(MAX1.has(+(u.base||u.id)))notas.push('Solo puedes llevar <b>1</b> por equipo.'); else notas.push('Puedes llevar hasta 3 por equipo.');
+ if(esDragonA(u))notas.push('Cuenta para el máximo de 10 entre dragones, dioses y colosos.');
+ return `${ficha(u)}<p>🏟️ <b>${E(u.n)} en la Arena</b>${ap?` · poder en Arena <b>${F(ap)}</b> (lo que suma para el tope del equipo)`:''}</p><ul class="al">${filas}</ul><p class="am">${notas.join(' ')}</p>${ir('herramientas.html','🏟️ Abrir la Arena')}`}
+function R_arenaReglas(){
+ return `<p>🏟️ <b>Cómo funciona la Arena</b></p><ul class="al">${ARENA_REGLAS.map(t=>`<li>${E(t)}</li>`).join('')}</ul>
+ <p><b>Límites de esta temporada:</b> ${LIGAS.map(L=>`${L[1]} ${L[2]?'hasta '+F(L[2]):'sin límite'}`).join(' · ')}. La temporada actual cierra el <b>${E(finTemp())}</b>.</p>
+ <div class="acq">${LIGAS.map(x=>`<span class="ac" data-q="Tier list de ${x[1]}">🏆 Tier list de ${x[1]}</span>`).join('')}</div>`}
+// ---- Soul Mixer ----
+// Mejores parejas para conseguir una tropa: mismo orden que el Buscador de mezclas, sin porcentajes.
+function mejoresPara(t){let r=null; try{r=topPairs(t)}catch(e){}
+ return ((r&&r.L)||[]).map(x=>{let p=x.pj; if(p==null){try{const JP=juegoPred(x.a,x.b), h=JP.list.find(y=>y.id===t.id); if(h)p=h.p}catch(e){}} return Object.assign({},x,{p})}).filter(x=>x.p>0).sort((x,y)=>y.p-x.p)}
+function R_ruta(t){const L=mejoresPara(t).slice(0,5);
+ if(!L.length)return `${ficha(t)}<p>Según las reglas del juego, ninguna pareja del Códice da ${E(t.n)} en una sola mezcla. Puede salir de una pareja que nadie ha registrado todavía.</p>`;
+ return `${ficha(t)}<p>🎯 <b>Mejores mezclas para conseguir ${E(t.n)}</b>, de más a menos probable:</p><ol class="al">${L.map((x,i)=>`<li>${i?'':'🥇 '}<span class="ac" data-q="${E(x.a.n)} + ${E(x.b.n)}">${E(x.a.n)} + ${E(x.b.n)}</span></li>`).join('')}</ol><p class="am">Toca una pareja para ver todo lo que puede salir.</p>${ir('mezclador.html?buscar','🔎 Abrir el Buscador de mezclas')}`}
+function R_conque(a){
+ if(NOMEZ.has(String(a.id)))return `${ficha(a)}<p>❌ ${E(a.n)} <b>no se puede poner en el Soul Mixer</b> del juego.</p>`;
  const lo=minPareja(a.pw), hi=topeDe(a.pw);
- let h=`${ficha(a)}<p>Se mezcla con tropas de <b>${F(lo)}</b> a <b>${F(hi)}</b> de poder.</p>`;
- return h}
-function R_info(a){const g=(typeof GUILD!=='undefined'?GUILD:[]);
- const da=new Set(), sale=new Set();
- g.forEach(m=>{if(String(m.u1_id)===a.id||String(m.u2_id)===a.id)da.add(m.pareja); (m.resultados||[]).forEach(r=>{if(String(r.id)===a.id||N(r.n)===N(a.n))sale.add(m.u1+' + '+m.u2)})});
- const tengo=misIds().filter(x=>x===a.id).length;
- return `${ficha(a)}<p>${tengo?`Tienes <b>${tengo}</b>. `:''}Se mezcla con tropas de <b>${F(minPareja(a.pw))}</b> a <b>${F(topeDe(a.pw))}</b> de poder.${sale.size?` El gremio la sacó de <b>${sale.size}</b> mezcla${sale.size>1?'s':''}.`:''}</p>
- <div class="acq"><span class="ac" data-q="¿Con qué mezclo ${E(a.n)}?">🤝 ¿Con qué la mezclo?</span><span class="ac" data-q="¿Cómo consigo ${E(a.n)}?">🗺️ ¿Cómo la consigo?</span>${sale.size?`<span class="ac" data-q="¿De qué mezcla sale ${E(a.n)}?">📜 ¿De dónde sale?</span>`:''}</div>${ir('codice.html#q='+encodeURIComponent(a.n),'📖 Ver en el Códice')}`}
+ const ej=LISTA.filter(u=>u.id!==a.id&&u.pw>0&&!u.nest&&mixable(a,u)).sort((x,y)=>y.pw-x.pw).slice(0,6);
+ return `${ficha(a)}<p>Se mezcla con tropas de <b>${F(Math.max(lo,1))}</b> a <b>${F(hi)}</b> de poder. Entre las dos tienen que sumar al menos ${F(SUMA_MIN)}.</p>${ej.length?`<p>Algunas con las que se puede mezclar (toca para ver qué sale):</p><div class="acq">${ej.map(u=>`<span class="ac" data-q="${E(a.n)} + ${E(u.n)}">${img(u)}${E(u.n)} <b>${F(u.pw)}</b></span>`).join('')}</div>`:''}`}
+async function R_info(a){await codice(); const c=cod(a), g=(typeof GUILD!=='undefined'?GUILD:[]);
+ const sale=new Set(); g.forEach(m=>{(m.resultados||[]).forEach(r=>{if(String(r.id)===a.id||N(r.n)===N(a.n))sale.add(m.u1+' + '+m.u2)})});
+ let h=ficha(a);
+ if(c){const st=c.st; h+=`<p class="afs">⚔️ Ataque <b>${E(st['Ataque']||c.a)}</b> · ❤️ Vida <b>${E(st['Vida']||c.l)}</b> · 🎯 Alcance <b>${E(st['Alcance']||c.r)}</b> · 👟 Velocidad <b>${E(st['Velocidad']||c.v)}</b>${st['Vel. ataque']?` · ⏱️ Vel. ataque <b>${E(st['Vel. ataque'])}</b>`:''}${st['Población']?` · 👥 Población <b>${E(st['Población'])}</b>`:''}</p>${c.tags.length?`<p class="am">${c.tags.map(E).join(' · ')}</p>`:''}`;
+  if(c.hab.length)h+=`<p><b>Habilidades</b></p><ul class="al">${c.hab.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`}
+ const gi=genDe(a.pw);
+ h+=`<p>🧪 ${NOMEZ.has(String(a.id))?'<b>No se puede poner en el Soul Mixer</b> del juego.':`Se mezcla con tropas de <b>${F(Math.max(minPareja(a.pw),1))}</b> a <b>${F(topeDe(a.pw))}</b> de poder.`} Si sale de una mezcla: Gen. ${GENS[gi][0]}, tarda ${horasTxt(gi)} y pide ${gi+1} 💎 para recuperar las dos tropas.${sale.size?` El gremio la sacó de <b>${sale.size}</b> mezcla${sale.size>1?'s':''}.`:''}</p>`;
+ const ls=LIGAS.filter(L=>entraLiga(a,L).ok).map(L=>L[1]); h+=`<p>🏟️ Arena: ${ls.length?'entra en '+ls.join(', '):'no entra en ninguna liga con límite'}${MAX1.has(+(a.base||a.id))?' · máximo 1 por equipo':''}.</p>`;
+ return h+`<div class="acq"><span class="ac" data-q="¿Con qué mezclo ${E(a.n)}?">🤝 ¿Con qué la mezclo?</span><span class="ac" data-q="¿Cómo consigo ${E(a.n)}?">🗺️ ¿Cómo la consigo?</span><span class="ac" data-q="¿${E(a.n)} entra en la arena?">🏟️ En la Arena</span>${sale.size?`<span class="ac" data-q="¿De qué mezcla sale ${E(a.n)}?">📜 ¿De dónde sale?</span>`:''}</div>${ir('codice.html#q='+encodeURIComponent(a.n),'📖 Ver en el Códice')}`}
 function R_dedonde(a){const g=(typeof GUILD!=='undefined'?GUILD:[]);
  if(!g.length)return (window.necrosSesion&&necrosSesion())?'<p>El gremio todavía no tiene mezclas registradas.</p>':'<p>🔒 Las mezclas del gremio solo se ven con sesión iniciada.</p>';
  const M=new Map(); g.forEach(m=>{if((m.resultados||[]).some(r=>String(r.id)===a.id||N(r.n)===N(a.n)))M.set(m.pareja,m)});
- if(!M.size)return `${ficha(a)}<p>Nadie del gremio ha registrado una mezcla de la que salga ${E(a.n)}. Te puedo decir cómo llegar: ${'<span class="ac" data-q="¿Cómo consigo '+E(a.n)+'?">🗺️ Ruta</span>'}</p>`;
+ if(!M.size)return `${ficha(a)}<p>Nadie del gremio ha registrado una mezcla de la que salga ${E(a.n)}. ${'<span class="ac" data-q="¿Cómo consigo '+E(a.n)+'?">🎯 Mejores mezclas para conseguirla</span>'}</p>`;
  return `${ficha(a)}<p>Sale de estas mezclas del gremio:</p><ul class="al">${[...M.values()].map(m=>`<li><span class="ac" data-q="${E(m.u1)} + ${E(m.u2)}">${E(m.u1)} + ${E(m.u2)}</span></li>`).join('')}</ul>`}
-function R_mejores(){return `<p>Ya no se cargan tropas en el portal, así que no armo nada con las tuyas. Dime qué tropa quieres conseguir (por ejemplo «¿Cómo consigo Dragón estelar?») y te digo qué parejas la dan, o pon dos tropas y te digo qué sale.</p>`}
-function R_mis(){return `<p>Ya no se cargan tropas en el portal, así que no armo nada con las tuyas. Dime qué tropa quieres conseguir (por ejemplo «¿Cómo consigo Dragón estelar?») y te digo qué parejas la dan, o pon dos tropas y te digo qué sale.</p>`}
-const R_reglas=()=>`<p>Dos tropas se mezclan si la más débil tiene al menos este poder, según la más fuerte:</p><table class="at"><tr><th>La más fuerte</th><th>La otra, mínimo</th></tr>${[['hasta 345','cualquiera'],['346 – 1.999','100'],['2.000 – 2.599','700'],['2.600 – 3.999','1.000'],['4.000 – 5.999','1.700'],['6.000 – 12.399','2.500'],['12.400 – 12.599','4.000'],['12.600 – 16.499','5.900'],['desde 16.500','7.000']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table><p class="am">Sale de las listas «Elegir» del juego y de las mezclas del gremio. Algunas parejas el juego las rechaza aunque el poder encaje.</p>`;
-const AYUDA=`<p>Pregúntame con tus palabras. Por ejemplo:</p><div class="acq"><span class="ac" data-q="¿Qué sale si mezclo Dragón Bahamut faraón con Dragón dinastía?">🧪 ¿Qué sale si mezclo faraón con dinastía?</span><span class="ac" data-q="¿Con qué mezclo Balrog?">🤝 ¿Con qué mezclo Balrog?</span><span class="ac" data-q="¿Cómo consigo Dragón estelar?">🗺️ ¿Cómo consigo el Dragón estelar?</span><span class="ac" data-q="Neptuno">📖 Neptuno</span></div>`;
+const SINTROPAS=`<p>Ya no se cargan tropas en el portal. Dime qué tropa quieres conseguir y te digo las mejores mezclas para sacarla, o pon dos tropas y te digo qué sale.</p><div class="acq"><span class="ac" data-q="¿Cómo consigo Momia?">🎯 ¿Cómo consigo la Momia?</span><span class="ac" data-q="Segador celestial + Arquero real elfo">🧪 Segador celestial + Arquero real elfo</span></div>`;
+function R_mejores(){return SINTROPAS}
+function R_mis(){return SINTROPAS}
+const R_reglas=()=>`<p>Dos tropas se mezclan si la más débil tiene al menos este poder, según la más fuerte:</p><table class="at"><tr><th>La más fuerte</th><th>La otra, mínimo</th></tr>${[['hasta 345','cualquiera'],['346 – 1.999','100'],['2.000 – 2.599','700'],['2.600 – 3.999','1.000'],['4.000 – 5.999','1.700'],['6.000 – 12.399','2.500'],['12.400 – 12.599','4.000'],['12.600 – 16.499','5.900'],['desde 16.500','7.000']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+ <ul class="al"><li>Entre las dos tienen que sumar al menos ${F(SUMA_MIN)} de poder.</li><li>Lo que sale es más fuerte que la mejor de las dos.</li><li>No entran al Soul Mixer: las tropas de asedio (menos el Ballestero élfico), Lancero, Trol pequeño, Trol grande, Trol devastador, Jinete de jabalí, Tamborilero, Sanador vudú, Pingüino y Devorador oscuro.</li><li>El tiempo depende de la tropa que sale: ${GENS.map((g,i)=>`Gen. ${g[0]} ${horasTxt(i)}`).join(' · ')}.</li></ul><p class="am">Sale de las listas del juego y de las mezclas del gremio. Algunas parejas el juego las rechaza aunque el poder encaje.</p>`;
+const AYUDA=`<p>Pregúntame con tus palabras. Por ejemplo:</p><div class="acq"><span class="ac" data-q="¿Cómo consigo Momia?">🎯 ¿Cómo consigo la Momia?</span><span class="ac" data-q="¿Qué sale si mezclo Segador celestial con Arquero real elfo?">🧪 ¿Qué sale de Segador + Arquero real elfo?</span><span class="ac" data-q="¿Con qué mezclo Neptuno?">🤝 ¿Con qué mezclo Neptuno?</span><span class="ac" data-q="Habilidades de la Diosa elemental de la luz">📖 Habilidades de la Diosa de la luz</span><span class="ac" data-q="Tier list de Recluta">🏆 Tier list de Recluta</span><span class="ac" data-q="¿La Momia entra en Recluta?">🏟️ ¿La Momia entra en Recluta?</span><span class="ac" data-q="¿Cómo funciona la arena?">📜 Reglas de la Arena</span></div>`;
 function responder(r){const {it,T}=r;
  switch(it){case 'mezcla':return T.length>=2?R_mezcla(T[0],T[1]):null; case 'ruta':return T[0]?R_ruta(T[0]):null; case 'conque':return T[0]?R_conque(T[0]):null;
   case 'dedonde':return T[0]?R_dedonde(T[0]):null; case 'info':return T[0]?R_info(T[0]):null; case 'mejores':return R_mejores(); case 'mis':return R_mis(); case 'reglas':return R_reglas();
+  case 'arena':return R_arena(r.q||'',T);
   case 'hola':return `<p>¡Hola${(window.necrosSesion&&necrosSesion())?', '+E(necrosSesion().usuario):''}! ${YO()}</p>`+AYUDA; case 'ayuda':return AYUDA}
  if(T.length===1)return R_info(T[0]); return null}
 // ---- Chat ----
@@ -640,8 +700,8 @@ const box=$('acm'), inp=$('aci');
 function burbuja(html,yo){const d=document.createElement('div');d.className='am2 '+(yo?'yo':'bot');d.innerHTML=yo?E(html):`<img class="aav" src="mascota/feliz.webp" alt="">`+`<div class="atx">${html}</div>`;box.appendChild(d);box.scrollTop=box.scrollHeight;return d}
 async function preguntar(q){q=String(q||'').trim(); if(!q)return; burbuja(q,true); inp.value='';
  const esp=burbuja('<span class="adot">…</span>');
- let r=entender(q), h=responder(r);
- if((!h||!r.it)&&IA.ok){const r2=await iaEntender(q); if(r2){const h2=responder(r2); if(h2){h=h2}}}
+ let r=entender(q), h=await responder(r);
+ if((!h||!r.it)&&IA.ok){const r2=await iaEntender(q); if(r2){const h2=await responder(r2); if(h2){h=h2}}}
  if(!h)h=`<p>No entendí bien la pregunta 😅. Escribe el nombre de la tropa tal como sale en el juego, o prueba con uno de estos:</p>`+AYUDA.replace(/^<p>.*?<\/p>/,'');
  esp.querySelector('.atx').innerHTML=h; box.scrollTop=box.scrollHeight;
  esp.querySelectorAll('.asr [id]').forEach(e=>e.removeAttribute('id'));
