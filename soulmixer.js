@@ -542,10 +542,16 @@ function hist(){
  const L=q?all.filter(g=>[g.an,g.bn,...[...g.res.values()].map(r=>r.n)].some(n=>String(n).toLowerCase().includes(q))):all;
  $('hn').textContent=`${L.length} pareja${L.length!==1?'s':''}${q?' de '+all.length:''}`;
  const tr=(id,n)=>{const u=U.get(String(id))||byName.get(String(n).toLowerCase()); return `<div class="ht"><div class="ph">${u&&u.m?`<img src="mini/${u.base||u.id}.webp" alt="" loading="lazy">`:''}</div>${esc(u?u.n:n)}${u?`<b style="color:#e0b43a;font-size:11px">${u.pw.toLocaleString('es')}${u.dr?' en mezcla':''}</b>${u.dr?`<span style="font-size:10.5px;opacity:.7">real ${u.pc.toLocaleString('es')}</span>`:''}`:''}</div>`};
- $('hl').innerHTML=L.length?L.map(g=>{const rs=[...g.res.values()].sort((x,y)=>(y.pct-x.pct)||(y.c-x.c)), rr=r=>{const u=byName.get(r.n.toLowerCase()); return r.r||(u&&KR[u.id])||''};
+ // 🎯 Si la búsqueda es una tropa, arriba va la mezcla con más probabilidad de darla (misma cuenta del buscador de parejas)
+ let best='';
+ if(q){const ex=byName.get(q), cand=ex?[ex]:[...U.values()].filter(u=>u.n.toLowerCase().includes(q)), t=cand.length===1?cand[0]:null;
+  if(t){if(!hist._c||hist._c.id!==t.id){let r=null; try{r=topPairs(t)}catch(e){} const Lr=((r&&r.L)||[]).map(x=>{let p=x.pj, ex=!!x.conf; if(p==null){try{const JP=juegoPred(x.a,x.b), h=JP.list.find(y=>y.id===t.id); if(h){p=h.p; ex=!!JP.conf}}catch(e){}} return Object.assign({},x,{p:p,ex:ex})}).filter(x=>x.p>0).sort((x,y)=>y.p-x.p); hist._c={id:t.id,L:Lr}}
+   const T=hist._c.L.slice(0,3), pct=x=>(x.ex?'':'~ ')+(x.p>=10?Math.round(x.p):Math.round(x.p*10)/10).toLocaleString('es')+' %';
+   if(T.length)best=`<div class="hbest"><h4>🎯 Mejores mezclas para conseguir ${esc(t.n)}</h4>${T.map((x,i)=>`<div class="hbr"><span class="hbn">${i?'':'🥇 '}<b>${esc(x.a.n)}</b> + <b>${esc(x.b.n)}</b></span><span class="hbp">${pct(x)}</span><button data-a="${esc(x.a.n)}" data-b="${esc(x.b.n)}" class="hsim">Simular ↑</button></div>`).join('')}<p class="hbx">De todo el Códice, con las reglas del juego, las listas capturadas y las mezclas del gremio.${T.some(x=>!x.ex)?' El ~ indica que se calcula con las reglas; sin ~, que es el % exacto del juego.':''}</p></div>`}}
+ $('hl').innerHTML=best+(L.length?L.map(g=>{const rs=[...g.res.values()].sort((x,y)=>(y.pct-x.pct)||(y.c-x.c)), rr=r=>{const u=byName.get(r.n.toLowerCase()); return r.r||(u&&KR[u.id])||''};
   return `<div class="hc"><div class="hp">${tr(g.a,g.an)}<span class="hplus">+</span>${tr(g.b,g.bn)}</div>
   <div class="hr"><div class="cand">${rs.map(r=>`<span class="${rr(r)}" title="Confirmada por ${r.c} reporte${r.c>1?'s':''}">✅ ${esc(r.n)}${r.pct?` <b>${Number(r.pct).toLocaleString('es')} %</b>`:''}</span>`).join('')}</div>
   <div class="hm"><span>${g.n} reporte${g.n>1?'s':''}${g.who.size?' · de '+[...g.who].map(esc).join(', '):''}</span><button data-a="${esc(g.an)}" data-b="${esc(g.bn)}" class="hsim">Simular ↑</button></div></div></div>`}).join('')
-  :`<p class="note">${all.length?'Ninguna mezcla coincide con la búsqueda.':((window.necrosSesion&&necrosSesion())?'Todavía no hay mezclas registradas. ¡Sé el primero!':'🔒 El historial del gremio solo se ve con sesión iniciada. <button type="button" class="lgb" onclick="window.necrosLogin&&necrosLogin()">Entrar</button>')}</p>`;
+  :`<p class="note">${all.length?'Ninguna mezcla coincide con la búsqueda.':((window.necrosSesion&&necrosSesion())?'Todavía no hay mezclas registradas. ¡Sé el primero!':'🔒 El historial del gremio solo se ve con sesión iniciada. <button type="button" class="lgb" onclick="window.necrosLogin&&necrosLogin()">Entrar</button>')}</p>`);
 }
 $('hq').addEventListener('input',hist);
