@@ -7048,7 +7048,7 @@ document.addEventListener('DOMContentLoaded',function(){gate(!ok())});document.a
    <div><span>Vel. ataque</span><b>35</b></div><div><span>Población</span><b>5</b></div>
   </div>
 </div><div class="card" data-id="2350" data-n="diosa elemental de la luz" data-pw="225720" data-a="228" data-l="9900" data-r="8" data-v="7" data-t="d" data-g="Specials" data-k="" data-f="0" data-h="" data-ht="habilidades por confirmar">
-  <div class="img"><img src="mini/2350.webp" loading="lazy" alt=""></div>
+  <div class="img"><img src="mini/2350.webp?v=2" loading="lazy" alt=""></div>
   <h4>Diosa elemental de la luz</h4>
   <div class="tags"><span class="tag">A distancia</span><span class="tag">Especial</span></div>
   <div class="ab"><span class="a pas" title="Pendiente">◆ Habilidades: por confirmar</span></div>
@@ -10035,7 +10035,7 @@ document.querySelectorAll('.card[data-id]').forEach(function(c){if(AN[c.getAttri
 </script>
 <div id="ulb" class="ulb" hidden><div class="ulbx"><button class="ulbc" aria-label="Cerrar">✕</button><div class="ulbi"><img alt=""></div><h3></h3><div class="ulbp"></div><div class="ulbb"></div></div></div>
 <script>(function(){const L=document.getElementById('ulb'),I=L.querySelector('img'),H=L.querySelector('h3'),P=L.querySelector('.ulbp'),B=L.querySelector('.ulbb');let id=null;
-function show(k){I.src=k==='q'?'mini/'+id+'.webp':'anim/'+id+'_'+k+'.webp';B.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
+function show(k){const MV={'2350':2};I.src=k==='q'?'mini/'+id+'.webp'+(MV[id]?'?v='+MV[id]:''):'anim/'+id+'_'+k+'.webp';B.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}
 function open(c){id=c.dataset.id;const a=(window.NECROS_AN||{})[id]||[0,0];H.textContent=c.querySelector('h4').textContent;
  const pw=c.querySelector('.pw b');P.innerHTML=(pw?'Poder <b>'+pw.textContent+'</b>':'')+(c.dataset.k?' · '+({L:'Legendaria',E:'Épica',R:'Rara',S:'Especial',N:'Normal'}[c.dataset.k]||''):'');
  B.innerHTML='<button data-k="q">🧍 Quieto</button>'+(a[0]?'<button data-k="andar">🚶 Andando</button>':'')+(a[1]?'<button data-k="atacar">⚔ Atacando</button>':'');
