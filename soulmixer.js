@@ -46,7 +46,7 @@ Object.assign(JG.REC,{'2148+2236':[['2186',25],['2183',25],['2180',25],['2177',2
 // Generación de la tropa que sale (listas del juego): A ≤1.022 5 h 1💎 · B 1.035–1.750 8 h 2💎 · C 1.782–3.290 16 h 3💎 · D sin datos (24 h y 4💎 por la serie) · E 6.600–9.600 36 h 5💎 · F 10.400–23.100 48 h 6💎 · G 24.180–51.520 72 h 7💎 · H 106 h 8💎. Los cortes exactos entre esos rangos están por confirmar.
 const GENS=[['A',1028,5],['B',1766,8],['C',3299,16],['D',6599,24],['E',9999,36],['F',23999,48],['G',51999,72],['H',1e12,106]];
 const genDe=p=>{for(let i=0;i<GENS.length;i++)if(p<=GENS[i][1])return i;return 7};
-const horasTxt=i=>GENS[i][2]+' h'+(i===3?' (por confirmar)':'');
+const horasTxt=i=>GENS[i][2]+' h'+(i===3?' (por confirmar)':i===GENS.length-1?' (las más fuertes, 120 h: falta saber desde qué poder)':''); /* Hay mezclas de 120 h (miembros del gremio, 25/12/2026); límite por confirmar */
 const _it=(T,S)=>{if(S<=T[0][0])return T[0][1];const n=T.length;if(S>=T[n-1][0])return T[n-1][1];for(let i=1;i<n;i++)if(S<=T[i][0]){const s0=T[i-1][0],u0=T[i-1][1],s1=T[i][0],u1=T[i][1],t=Math.log(S/s0)/Math.log(s1/s0);return u0+t*(u1-u0)}};
 // Franja de poder del resultado (parte de la suma S). Hasta ~86.000 sale de las listas del juego; más arriba, de la hoja del gremio (por confirmar).
 // Arriba de 86.000 se mantiene 58–67,5 %: lo confirmó Dios Génesis de la tierra + Coloso Génesis de la sombra (suma 113.280 → 67.600–75.900; Saeh, 24/12/2026).
